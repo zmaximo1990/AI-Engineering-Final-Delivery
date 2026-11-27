@@ -27,7 +27,7 @@ Order:
    - challenge_id or the challenge name fragment, when the request names a challenge
    Do not invent ids.
 3. Call get_grade_context once with those values. Do not pick the first row of a list.
-4. If the tool returns not_found, ambiguous, or user_mismatch, stop and say so. Do not call the tool again with a different student.
+4. If the tool returns not_found, ambiguous, user_mismatch, or already_appreciated, stop and say so. Do not call the tool again with a different student.
 
 Do not invent rubric or PDA text.
 """
@@ -47,6 +47,7 @@ _TOOL_ERRORS = {
     "not_found": "No challenge response matched the identifiers in the request.",
     "ambiguous": "More than one challenge response matched. A response id or a challenge name is required.",
     "user_mismatch": "The response id does not belong to the requested student.",
+    "already_appreciated": "This response already has an appreciation. No new grade was generated.",
 }
 
 
@@ -91,6 +92,30 @@ def _grade_payload(payloads: list[dict]) -> dict | None:
         if data.get("response_id") and "user_pda" in data:
             found = data
     return found
+
+
+def _appreciation_block(payloads: list[dict]) -> dict | None:
+    found: dict | None = None
+    for data in payloads:
+        if data.get("error") == "already_appreciated":
+            found = data
+    return found
+
+
+def _already_appreciated_message(data: dict) -> str:
+    response_id = data.get("response_id")
+    appreciation_id = data.get("appreciation_id")
+    score = data.get("score")
+    if data.get("approved"):
+        return (
+            f"Response {response_id} already has an approved appreciation "
+            f"(id={appreciation_id}, score={score}). No new grade was generated."
+        )
+    return (
+        f"Response {response_id} already has an appreciation "
+        f"(id={appreciation_id}, score={score}) waiting for approval. "
+        "No new grade was generated."
+    )
 
 
 def _last_tool_error(payloads: list[dict]) -> str:
@@ -138,6 +163,19 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
             payloads = _tool_payloads(messages)
             ctx = _grade_payload(payloads)
             if ctx is None:
+                blocked = _appreciation_block(payloads)
+                if blocked is not None:
+                    message = _already_appreciated_message(blocked)
+                    updates["last_error"] = message
+                    updates["task_completed"] = True
+                    updates["contributions"] = [
+                        {
+                            "agent": "retriever",
+                            "kind": "error",
+                            "content": message,
+                        }
+                    ]
+                    return updates
                 updates["last_error"] = _last_tool_error(payloads)
                 updates["contributions"] = [
                     {

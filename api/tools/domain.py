@@ -155,7 +155,7 @@ def get_grade_tools() -> list[StructuredTool]:
                 "Load the single ChallengeResponse to grade. Pass only identifiers written "
                 "in the user request: response_id, or user_id/email, plus challenge_id or "
                 "challenge_name when a challenge is named. Returns the response, rubric, and "
-                "PDA, or an error of not_found, ambiguous, or user_mismatch."
+                "PDA, or an error of not_found, ambiguous, user_mismatch, or already_appreciated."
             ),
             args_schema=GradeContextArgs,
         ),

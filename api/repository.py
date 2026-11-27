@@ -196,6 +196,10 @@ async def create_appreciation(
     score: int,
     approved: bool = False,
 ) -> Appreciation:
+    """
+    Create a new appreciation for a response. If the appreciation already exists, update it.
+    """
+
     existing = await session.execute(
         select(Appreciation).where(Appreciation.response_id == response_id)
     )
@@ -255,6 +259,23 @@ def _ilike_pattern(token: str) -> str:
     return f"%{escaped}%"
 
 
+def _already_appreciated(row: Appreciation, response_id: int) -> dict[str, Any]:
+    return {
+        "error": "already_appreciated",
+        "response_id": response_id,
+        "appreciation_id": row.id,
+        "score": row.score,
+        "approved": row.approved,
+    }
+
+
+async def _appreciation_for(session: AsyncSession, response_id: int) -> Appreciation | None:
+    result = await session.execute(
+        select(Appreciation).where(Appreciation.response_id == response_id)
+    )
+    return result.scalar_one_or_none()
+
+
 async def load_grade_context(session: AsyncSession, response_id: int) -> dict[str, Any] | None:
     """Load challenge + response + user/pda package for the grade path."""
     out = await get_response(session, response_id)
@@ -282,6 +303,9 @@ async def find_grade_context(
             return {"error": "user_mismatch"}
         if email_norm and out.user.email.strip().casefold() != email_norm.casefold():
             return {"error": "user_mismatch"}
+        existing = await _appreciation_for(session, out.id)
+        if existing is not None:
+            return _already_appreciated(existing, out.id)
         package = _grade_package(out)
         return package if package is not None else {"error": "not_found"}
 
@@ -324,5 +348,9 @@ async def find_grade_context(
                 for row in rows
             ],
         }
-    package = _grade_package(response_to_out(rows[0]))
+    row = rows[0]
+    existing = await _appreciation_for(session, row.id)
+    if existing is not None:
+        return _already_appreciated(existing, row.id)
+    package = _grade_package(response_to_out(row))
     return package if package is not None else {"error": "not_found"}

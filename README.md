@@ -41,6 +41,8 @@ Forzar retrieve de playbooks por similitud generaba falsos matches entre ejes al
 
 Hoy el nombre del desafío se resuelve en Postgres: `find_grade_context` parte el fragmento en palabras de 4 caracteres o más y las busca con `ILIKE` sobre `challenges.name` (por ejemplo, "fundamentos del PDA" queda en `fundamentos`). El TODO en ese método deja anotado que, en su lugar, se podría buscar el nombre por RAG con pgvector o un vectorstore como Chroma o Pinecone.
 
+Para `user.name` tambien se podria aplicar.
+
 ### Servicios Docker
 
 `api`, `postgres:16`, `redis`, `chromadb`.
@@ -71,7 +73,7 @@ flowchart TD
 ```
 
 - Edge fija `style_mapper` **→** `teacher` (el supervisor no elige `teacher` directo) ya que el teacher requiere del tone brief antes de armar el borrador.
-- Si el retriever deja `last_error` (`user_mismatch`, `not_found` o `ambiguous`), el grafo termina. La tarea queda `DONE` con el motivo en `error`, sin `Appreciation` y sin HITL.
+- Si el retriever deja `last_error` (`user_mismatch`, `not_found`, `ambiguous` o `already_appreciated`), el grafo termina. La tarea queda `DONE` con el motivo en `error`, sin `Appreciation` nueva y sin HITL. `already_appreciated` corta la calificación cuando la respuesta ya tiene apreciación (borrador pendiente o aprobada).
 - Validator: fail → supervisor hasta `MAX_SPECIALIST_RUNS`; si agota → synthesizer con `validation_passed=false`.
 - Sin `draft_body` y `draft_score`, el synthesizer también termina sin insertar.
 - HITL solo después de persistir la `Appreciation`.
