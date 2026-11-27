@@ -10,13 +10,13 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from api.agents.context import public_error
 from api.schemas import TeacherDraft, ToneBrief
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
 
 def make_teacher_node(get_model: Callable[[], BaseChatModel]):
-    async def teacher_node(state: MentorState) -> dict:
+    async def teacher_node(state: TeacherState) -> dict:
         runs = int(state.get("teacher_runs") or 0) + 1
         brief_raw = state.get("tone_brief") or {}
         try:

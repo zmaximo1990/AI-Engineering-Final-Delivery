@@ -10,7 +10,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from api.agents.context import public_error, user_question
 from api.rag.retriever import search_knowledge
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ Cite sources by filename when useful.
 
 
 def make_rag_direct_node(get_model: Callable[[], BaseChatModel]):
-    async def rag_direct(state: MentorState) -> dict:
+    async def rag_direct(state: TeacherState) -> dict:
         question = user_question(state)
         try:
             result = await search_knowledge(question)

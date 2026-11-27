@@ -23,7 +23,7 @@ from api.agents.validator import route_from_validator, validator_node
 from api.factory import LLMFactory
 from api.schemas import LLMConfig
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,7 @@ def compile_graph(
             cache["model"] = LLMFactory.create_client(config).get_llm_model()
         return cache["model"]
 
-    workflow = StateGraph(MentorState)
+    workflow = StateGraph(TeacherState)
     workflow.add_node("intent_classifier", make_intent_classifier(get_model))
     workflow.add_node("rag_direct", make_rag_direct_node(get_model))
     workflow.add_node("tool_agent", make_tool_agent_node(get_model))

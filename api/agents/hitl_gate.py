@@ -8,10 +8,10 @@ from langgraph.types import interrupt
 
 from api.db import session_scope
 from api import repository as repo
-from api.state import MentorState
+from api.state import TeacherState
 
 
-async def hitl_gate_node(state: MentorState) -> dict[str, Any]:
+async def hitl_gate_node(state: TeacherState) -> dict[str, Any]:
     """Pause until ``POST /tasks/{id}/approve`` resumes with approved=true."""
     decision = interrupt(
         {

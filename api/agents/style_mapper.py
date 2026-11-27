@@ -14,7 +14,7 @@ from api.db import session_scope
 from api import repository as repo
 from api.schemas import AxisReading, CoachingStyleOut, ToneAxes, ToneBrief
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
@@ -155,7 +155,7 @@ def _template_brief(axes: dict[str, int], playbooks: list[CoachingStyleOut]) -> 
 
 
 def make_style_mapper_node(get_model: Callable[[], BaseChatModel]):
-    async def style_mapper_node(state: MentorState) -> dict:
+    async def style_mapper_node(state: TeacherState) -> dict:
         runs = int(state.get("style_mapper_runs") or 0) + 1
         pda = state.get("user_pda") or ""
         axes = parse_repna(pda)

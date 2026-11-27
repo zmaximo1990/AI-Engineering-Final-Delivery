@@ -13,7 +13,7 @@ from langgraph.prebuilt import create_react_agent
 
 from api.agents.context import public_error, user_question
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 from api.tools.domain import get_grade_tools
 from api.trace_log import append_react, append_trace, format_failure, thread_id_from_config
 
@@ -131,7 +131,7 @@ def _last_tool_error(payloads: list[dict]) -> str:
 
 
 def make_retriever_node(get_model: Callable[[], BaseChatModel]):
-    async def retriever_node(state: MentorState, config: RunnableConfig) -> dict:
+    async def retriever_node(state: TeacherState, config: RunnableConfig) -> dict:
         runs = int(state.get("retriever_runs") or 0) + 1
         question = user_question(state)
         thread_id = thread_id_from_config(config)
@@ -218,7 +218,7 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
     return retriever_node
 
 
-def route_from_retriever(state: MentorState) -> str:
+def route_from_retriever(state: TeacherState) -> str:
     """Stop the grade path when context cannot be loaded."""
     if (state.get("last_error") or "").strip():
         return "end"

@@ -12,7 +12,7 @@ from langgraph.prebuilt import create_react_agent
 
 from api.agents.context import public_error, user_question
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 from api.tools.domain import get_tool_query_tools
 from api.trace_log import append_react, append_trace, format_failure, thread_id_from_config
 
@@ -26,7 +26,7 @@ Summarize tool results clearly in the user's language. Do not invent ids.
 
 
 def make_tool_agent_node(get_model: Callable[[], BaseChatModel]):
-    async def tool_agent(state: MentorState, config: RunnableConfig) -> dict:
+    async def tool_agent(state: TeacherState, config: RunnableConfig) -> dict:
         question = user_question(state)
         thread_id = thread_id_from_config(config)
         try:

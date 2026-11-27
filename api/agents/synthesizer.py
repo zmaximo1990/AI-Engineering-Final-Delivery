@@ -7,7 +7,7 @@ import logging
 from api.agents.context import public_error
 from api.db import session_scope
 from api import repository as repo
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 _INCOMPLETE = "A full refund could not be generated."
 
 
-async def synthesizer_node(state: MentorState) -> dict:
+async def synthesizer_node(state: TeacherState) -> dict:
     body = (state.get("draft_body") or "").strip()
     score = state.get("draft_score")
     response_id = state.get("response_id")
@@ -79,7 +79,7 @@ async def synthesizer_node(state: MentorState) -> dict:
     }
 
 
-def route_from_synthesizer(state: MentorState) -> str:
+def route_from_synthesizer(state: TeacherState) -> str:
     """HITL only after a real Appreciation row exists."""
     if state.get("appreciation_id") is not None:
         return "hitl_gate"

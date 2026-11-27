@@ -80,7 +80,7 @@ flowchart TD
 
 ### Estado del grafo
 
-El grafo comparte un `MentorState` (`api/state.py`), subclase de `MessagesState`. `initial_state(question)` abre la corrida con un `HumanMessage` y el resto de campos vacíos. Cada nodo devuelve solo los campos que cambia y LangGraph reemplaza el valor anterior.
+El grafo comparte un `TeacherState` (`api/state.py`), subclase de `MessagesState`. `initial_state(question)` abre la corrida con un `HumanMessage` y el resto de campos vacíos. Cada nodo devuelve solo los campos que cambia y LangGraph reemplaza el valor anterior.
 
 `contributions` es la excepción: el reducer `add_contributions` concatena. Cada entrada es un `Contribution` (`agent`, `kind`, `content`). `kind` es `intent`, `route`, `retrieve`, `style`, `draft`, `validation`, `synthesis`, `rag`, `tool` o `error`. Esa lista es la bitácora que después vuelca `api/trace.log`.
 

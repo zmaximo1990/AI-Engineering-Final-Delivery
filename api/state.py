@@ -32,7 +32,7 @@ def add_contributions(
     return [*(left or ()), *(right or ())]
 
 
-class MentorState(MessagesState):
+class TeacherState(MessagesState):
     """Conversation plus grade-path artifacts."""
 
     intent: str
@@ -67,7 +67,7 @@ class MentorState(MessagesState):
     contributions: Annotated[list[Contribution], add_contributions]
 
 
-def initial_state(question: str, *, response_id: int | None = None) -> MentorState:
+def initial_state(question: str, *, response_id: int | None = None) -> TeacherState:
     return {
         "messages": [HumanMessage(content=question)],
         "intent": "",

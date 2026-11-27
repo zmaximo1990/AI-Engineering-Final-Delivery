@@ -7,10 +7,10 @@ from pydantic import ValidationError
 from api.agents.context import has_grade_context, has_tone_brief
 from api.schemas import TeacherDraft, ToneBrief
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 
 
-def validator_node(state: MentorState) -> dict:
+def validator_node(state: TeacherState) -> dict:
     feedback: list[str] = []
 
     if not has_grade_context(state):
@@ -48,7 +48,7 @@ def validator_node(state: MentorState) -> dict:
     }
 
 
-def route_from_validator(state: MentorState) -> str:
+def route_from_validator(state: TeacherState) -> str:
     if state.get("validation_passed"):
         return "synthesizer"
     if int(state.get("step_count") or 0) >= settings.max_supervisor_steps:

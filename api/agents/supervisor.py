@@ -17,7 +17,7 @@ from api.agents.context import (
 )
 from api.schemas import SupervisorDecision
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,7 @@ Rules:
 """
 
 
-def normalize_route(choice: str, state: MentorState) -> str:
+def normalize_route(choice: str, state: TeacherState) -> str:
     """Rewrite invalid supervisor choices."""
     # Teacher is never chosen directly.
     if choice == "teacher":
@@ -73,7 +73,7 @@ def normalize_route(choice: str, state: MentorState) -> str:
     return choice
 
 
-def _summary(state: MentorState, step: int) -> str:
+def _summary(state: TeacherState, step: int) -> str:
     return (
         f"Step {step} of {settings.max_supervisor_steps}\n"
         f"response_id: {state.get('response_id')}\n"
@@ -95,7 +95,7 @@ def _summary(state: MentorState, step: int) -> str:
 
 
 def make_supervisor_node(get_model: Callable[[], BaseChatModel]):
-    async def supervisor_node(state: MentorState) -> dict:
+    async def supervisor_node(state: TeacherState) -> dict:
         step = int(state.get("step_count") or 0) + 1
         if step >= settings.max_supervisor_steps:
             return {
@@ -151,7 +151,7 @@ def make_supervisor_node(get_model: Callable[[], BaseChatModel]):
     return supervisor_node
 
 
-def route_from_supervisor(state: MentorState) -> str:
+def route_from_supervisor(state: TeacherState) -> str:
     if int(state.get("step_count") or 0) >= settings.max_supervisor_steps:
         return "synthesizer"
     next_agent = state.get("next_agent") or "retriever"

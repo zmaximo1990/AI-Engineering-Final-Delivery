@@ -11,7 +11,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from api.agents.context import public_error, user_question
 from api.schemas import Intent, IntentClassification
-from api.state import MentorState
+from api.state import TeacherState
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,7 @@ def _heuristic_intent(question: str) -> IntentClassification:
 
 
 def make_intent_classifier(get_model: Callable[[], BaseChatModel]):
-    async def intent_classifier(state: MentorState) -> dict:
+    async def intent_classifier(state: TeacherState) -> dict:
         question = user_question(state)
         try:
             decision = await get_model().with_structured_output(IntentClassification).ainvoke(
@@ -95,7 +95,7 @@ def make_intent_classifier(get_model: Callable[[], BaseChatModel]):
     return intent_classifier
 
 
-def route_from_intent(state: MentorState) -> str:
+def route_from_intent(state: TeacherState) -> str:
     intent = state.get("intent") or Intent.SEMANTIC_QUERY.value
     if intent == Intent.TOOL_QUERY.value:
         return "tool_agent"

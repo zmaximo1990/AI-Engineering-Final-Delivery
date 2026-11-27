@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from api.settings import settings
-from api.state import MentorState
+from api.state import TeacherState
 
 
-def user_question(state: MentorState) -> str:
+def user_question(state: TeacherState) -> str:
     messages = state.get("messages") or []
     for message in messages:
         content = getattr(message, "content", None)
@@ -27,7 +27,7 @@ def public_error(exc: BaseException) -> str:
     return f"{type(exc).__name__}: {exc}"
 
 
-def has_grade_context(state: MentorState) -> bool:
+def has_grade_context(state: TeacherState) -> bool:
     return bool(
         (state.get("challenge_rubric") or "").strip()
         and (state.get("response_body") or "").strip()
@@ -35,7 +35,7 @@ def has_grade_context(state: MentorState) -> bool:
     )
 
 
-def has_tone_brief(state: MentorState) -> bool:
+def has_tone_brief(state: TeacherState) -> bool:
     brief = state.get("tone_brief") or {}
     if not isinstance(brief, dict):
         return False
