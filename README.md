@@ -78,6 +78,38 @@ flowchart TD
 - Sin `draft_body` y `draft_score`, el synthesizer también termina sin insertar.
 - HITL solo después de persistir la `Appreciation`.
 
+### Estado del grafo
+
+El grafo comparte un `MentorState` (`api/state.py`), subclase de `MessagesState`. `initial_state(question)` abre la corrida con un `HumanMessage` y el resto de campos vacíos. Cada nodo devuelve solo los campos que cambia y LangGraph reemplaza el valor anterior.
+
+`contributions` es la excepción: el reducer `add_contributions` concatena. Cada entrada es un `Contribution` (`agent`, `kind`, `content`). `kind` es `intent`, `route`, `retrieve`, `style`, `draft`, `validation`, `synthesis`, `rag`, `tool` o `error`. Esa lista es la bitácora que después vuelca `api/trace.log`.
+
+| Grupo | Campos | Quién los escribe |
+|-------|--------|-------------------|
+| Conversación | `messages` | `initial_state` (la pregunta). Los nodos no reescriben el hilo; dejan su aporte en `contributions`. |
+| Ruteo | `intent`, `next_agent`, `instruction`, `step_count`, `task_completed` | `intent_classifier` fija `intent`. El supervisor fija `next_agent`, `instruction` y `step_count`. El nodo que cierra la corrida marca `task_completed`. |
+| Contexto de calificación | `response_id`, `response_body`, `challenge_id`, `challenge_name`, `challenge_description`, `challenge_rubric`, `user_id`, `user_pda` | `retriever`, desde Postgres. |
+| Artefactos | `tone_brief`, `draft_body`, `draft_score`, `appreciation_id` | `style_mapper` (`ToneBrief`), `teacher` (borrador y score 1..10), `synthesizer` (id de la `Appreciation`). |
+| Control | `validation_feedback`, `validation_passed`, `last_error`, `retriever_runs`, `style_mapper_runs`, `teacher_runs` | `validator` escribe el veredicto. Cada especialista incrementa su contador (tope `MAX_SPECIALIST_RUNS`). `last_error` lo dejan el retriever, el synthesizer o el HITL si la corrida no puede seguir. |
+| Salida | `final_answer`, `contributions` | `rag_direct`, `tool_agent`, `synthesizer` y `hitl_gate` escriben `final_answer`. Cada nodo del grafo agrega una `Contribution`, salvo `hitl_gate`. |
+
+### Agentes
+
+`context.py` no es un nodo: helpers compartidos (`user_question`, `has_grade_context`, `has_tone_brief`, `public_error`).
+
+| Nodo | Archivo | Qué hace |
+|------|---------|----------|
+| `intent_classifier` | `api/agents/intent_classifier.py` | Elige `semantic_query`, `tool_query` o `grade_response` (structured output, con heurística si el modelo falla). No llama tools. |
+| `rag_direct` | `api/agents/rag_direct.py` | Camino de `semantic_query`. Busca en el retriever híbrido y responde solo con ese contexto. Si no alcanza, lo dice. Termina en `END`. |
+| `tool_agent` | `api/agents/tool_agent.py` | Camino de `tool_query`. Agente ReAct con tools de Postgres y `search_knowledge`. Resume el resultado y no inventa ids. Termina en `END`. |
+| `supervisor` | `api/agents/supervisor.py` | Orquesta `grade_response`. Elige `retriever`, `style_mapper` o `validator` (`SupervisorDecision`: `next_agent` + `instruction`). No redacta. `normalize_route` reescribe una elección inválida (por ejemplo `teacher` directo, o `style_mapper` sin contexto). Al llegar a `MAX_SUPERVISOR_STEPS` manda al synthesizer. |
+| `retriever` | `api/agents/retriever.py` | Carga rúbrica, respuesta y PDA con `get_grade_context`. Sin RAG. Si deja `last_error` (`user_mismatch`, `not_found`, `ambiguous`, `already_appreciated`), el grafo termina. |
+| `style_mapper` | `api/agents/style_mapper.py` | Parsea el REPNA del PDA, rankea `CoachingStyle` (tope `STYLE_MAPPER_MAX_PLAYBOOKS`) y arma el `ToneBrief`. La arista siguiente es siempre `teacher`. |
+| `teacher` | `api/agents/teacher.py` | Redacta el `TeacherDraft` (`body` + `score` 1..10) con la rúbrica, la respuesta y `ToneBrief.summary`. Vuelve al supervisor. |
+| `validator` | `api/agents/validator.py` | Comprueba con Pydantic que haya contexto, `ToneBrief` y `TeacherDraft`. Válido → synthesizer. Rechazo con reintentos disponibles → supervisor. |
+| `synthesizer` | `api/agents/synthesizer.py` | Inserta la `Appreciation` (`approved=false`) y deja `appreciation_id` + `final_answer`. Sin `draft_body` y `draft_score`, termina sin insertar. |
+| `hitl_gate` | `api/agents/hitl_gate.py` | `interrupt` hasta `POST /tasks/{id}/approve`. Con `approved: true` marca la fila y prefija `[APPROVED]`. Con `false`, prefija `[REJECTED]` y deja `last_error`. |
+
 ### Corrida feliz para `grade_response`
 
 Pregunta de ejemplo: calificar la respuesta de Máximo Zarza al desafío de fundamentos. El Perfil Natural de su PDA es `R 3 bajo · E 3 bajo · P 94 alto · N 100 alto · A 10 bajo` ([data/pdas/pda_maximo_zarza.md](data/pdas/pda_maximo_zarza.md)).
@@ -136,7 +168,7 @@ Validación en API (`TaskCreate`, `TaskView`, `ApproveBody`, `HealthResponse`), 
 
 ```text
 api/                 # FastAPI + agents + RAG + jobs
-  agents/            # intent, supervisor, retriever, style_mapper, teacher, ...
+  agents/            # nodos del grafo (ver catálogo) + context.py
   rag/               # extraction, chunking, ingest, vectorstore, retriever
   tools/             # domain + search_knowledge
 app/                 # frontend placeholder

@@ -1,5 +1,172 @@
 ================================================================================
-2026-11-27T22:12:20Z  job=36d10638-02df-4164-a5fc-c7fdff0ef4b2  status=ok  node=retriever  tool_results=1
+2026-11-27T22:28:48Z  job=9e031235-d491-41ef-beb1-fa79bb2c960e  status=ok  node=retriever  tool_results=1
+--------------------------------------------------------------------------------
+USER
+User request: Corregí la respuesta id 10 del alumno según la rúbrica del desafío.
+Instruction: Cargar el desafío, la rúbrica y la respuesta del alumno con ID 10 desde Postgres.
+Known response_id: none
+
+ASSISTANT
+tool_calls:
+- get_grade_context
+{
+  "response_id": 10
+}
+
+TOOL get_grade_context
+{"response_id": 10, "response_body": "# Eje de la Paciencia\n\nLa Paciencia es la respuesta receptiva en un entorno favorable. La persona tiende a permanecer calma y a evitar cambios inesperados. El modelo lo resume como \"estabiliza para evitar la inseguridad\". No es \"tener o no paciencia con la gente\".\n\nTendencia baja (0-33): se mueve hacia el cambio, la variedad y la cantidad. La necesidad crítica es diversidad. Descriptores: dinámico, espontáneo, inquieto. Motivadores: varios temas a la vez, ritmo acelerado, ambigüedad. Bajo intenso ya es otra cosa: ansioso, disperso, irritable.\n\nTendencia alta (67-100): se mueve hacia la consistencia y la calidad. La necesidad crítica es predecir y entender el conjunto. Descriptores: metódico, paciente, orientado a hacer las cosas bien. Motivadores: tiempo suficiente, relaciones cercanas, saber qué sigue. No es falta de compromiso ni lentitud. Alto intenso sí cambia el matiz: imperturbable, frío, apático.\n\nA alguien con P = 94 no le comunicaría un cambio de prioridades el mismo día y por chat. Le anticiparía el cambio, explicaría por qué y qué parte del trabajo anterior sigue en pie, y le dejaría tiempo para reordenar el plan. La urgencia sin marco aumenta justo la inseguridad que el eje alto trata de evitar.\n", "challenge_id": 5, "challenge_name": "Eje de la Paciencia (P)", "challenge_description": "Interpretá el Eje de la Paciencia en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.", "challenge_rubric": "# Rúbrica: Eje de la Paciencia (P)\n\n## Objetivo de aprendizaje\n\nEl estudiante interpreta el Eje de la Paciencia en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.\n\n## Conceptos clave que la respuesta debe dominar\n\n- **Definición**: respuesta receptiva en un ambiente percibido como favorable. Tendencia a responder de forma paciente y pacífica; a permanecer calmo y evitar cambios inesperados. \"Estabiliza para evitar la inseguridad\".\n- **Rangos**: baja 0-33, alta 67-100.\n- **Tendencia baja**: se mueve hacia el cambio, la diversidad y la cantidad; necesidad crítica: variedad y cambio. Descriptores: dinámico, diverso, movedizo, cambiante, espontáneo, sensible, creativo, inquieto, impaciente. Motivadores: diversidad y variedad de situaciones y personas, viajes, manejar su tiempo libre de ataduras, varios temas a la vez, ritmo acelerado y ambigüedad.\n- **Tendencia alta**: se mueve hacia la consistencia, \"lo conocido\" y la calidad; necesidad crítica: predecir y entender \"el todo\". Descriptores: metódico, rutina, calidad, consistente, paciente, calmo, tranquilo, tolerante, orientado a la familia. Motivadores: relaciones amenas y cercanas, conversaciones profundas, conocimientos, transmitir consistencia y seguridad, tener tiempo suficiente para hacer bien las cosas, familia.\n- **Intensidad**: bajo intenso → acelerado, ansioso, disperso, irritable, apurado, tenso. Alto intenso → imperturbable, indiferente, sin emociones, frío, apacible, apático.\n- **Paso a Adaptado**: P baja en el Adaptado → siente que debe lograr resultados más rápido, con sentido de urgencia y varios temas a la vez; P sube → más paciente, metódico, más tiempo para detalles y escucha.\n\n## Criterios de evaluación (total 10 puntos)\n\n| # | Criterio | Peso | Qué se espera |\n|---|----------|------|---------------|\n| C1 | Definición del eje | 2 | Receptividad en entorno favorable; estabilidad vs. cambio. |\n| C2 | Lectura por tendencia | 3 | Baja (urgencia, variedad) vs. alta (consistencia, ritmo propio). |\n| C3 | Motivadores y lo que evita | 2 | Vincula con la inseguridad y con la necesidad de anticipar cambios. |\n| C4 | Intensidad | 2 | Distingue paciente de apático (alto intenso) y dinámico de ansioso (bajo intenso). |\n| C5 | Aplicación | 1 | Ej.: cómo comunicar un cambio según el nivel de P. |\n\n## Niveles de desempeño\n\n- **Excelente (9-10)**: lectura completa, incluye gestión del cambio y ritmo de trabajo.\n- **Satisfactorio (7-8)**: tendencias y motivadores correctos.\n- **En desarrollo (4-6)**: reduce el eje a \"tiene o no tiene paciencia\" con las personas.\n- **Insuficiente (1-3)**: interpreta P alta como lentitud o falta de compromiso.\n\n## Errores frecuentes a señalar\n\n- Leer P alta como \"pasividad\" sin considerar su orientación a la calidad y la consistencia.\n- No mencionar la necesidad de anticipar y explicar los cambios para P alta.\n\n## Ejemplos de consignas asociadas\n\n- \"¿Cómo le comunicarías un cambio de prioridades de último momento a alguien con P = 94?\"\n- \"Compará a una persona con P baja y otra con P alta frente a un proyecto con plazos ajustados.\"", "user_id": 2, "user_email": "maximo_zarza@demo.pda.local", "user_pda": "# PDA de demo: Maximo Zarza\n\nTexto pensado para el campo `User.pda` del alumno de demo. Es un extracto del Reporte de Perfil Conductual\n(PDA International, 08.11.2023); no forma parte del corpus RAG.\n\n## Consistencia\nReporte consistente (\"coherente y consistente\"), válido para interpretar.\n\n## Perfil Natural\nR 3 (bajo) · E 3 (bajo) · P 94 (alto) · N 100 (alto) · A 10 (bajo, emocional).\nIntensidad del eje: R 28% · E 28% · P 70% · N 74% · A 32%.\nToma de decisiones 12% (cauteloso) · Intensidad del perfil 49% (flexibilidad normal) · Energía 35%.\nPerfil de referencia más cercano: Receptivo (0-0-100-100).\n\n## Perfil Adaptado\nR 22 · E 0 · P 86 · N 92 · A 16. Toma de decisiones 13% · Intensidad del perfil 55% (flexibilidad normal) · Energía 35%.\n\n## Comparación\nEquilibrio de energía 50% (equilibrado) · Modificación del perfil 92% (no ajusta su estilo) · Tiempo del formulario 7 min.\n\n## Palabras descriptivas\nCuidadoso, sistemático, preciso, lógico, predecible, paciente, escéptico, mesurado, reservado, tranquilo,\nmeticuloso, estable, modesto, pacífico, pregunta por qué y cómo.\n\n## Descripción del Perfil Natural\n\n### Lectura por eje\n- **Riesgo (bajo)**: persona amable y no confrontativa; prefiere no asumir riesgos. Le motivan los ambientes\n  libres de tensiones y confrontaciones; suele mostrarse reservado y cauteloso.\n- **Extroversión (baja)**: más bien reservado y discreto. Interactúa sin dificultad, pero prefiere trabajar solo\n  o en grupos pequeños. Transmite autosuficiencia y escepticismo.\n- **Paciencia (alta)**: tranquilo y paciente, motivado por la seguridad, la consistencia y el foco en las\n  prioridades. Le incomoda la inconsistencia y puede frustrarse ante la urgencia. Es amable, llevadero y cálido;\n  no le incomoda la rutina.\n- **Normas (alta)**: metódico y exacto; disfruta del orden, los contextos bien definidos y el cumplimiento de\n  normas y políticas. Detallista, con tendencia a la perfección y la precisión; abierto a las ideas de otros,\n  cortés y cooperativo.\n- **Autocontrol (bajo)**: emotivo y emocional; suele guiarse por sus sentimientos al decidir y muestra y comparte\n  lo que siente, también al gestionar equipos.\n\n### Pensamiento y forma de trabajo\nTiene un pensamiento sistemático, lógico y analítico, con un estilo reflexivo; analiza al detalle hechos, datos\ny problemas. Trabaja con facilidad con datos o gestionando proyectos complejos. Destaca por simplificar lo\ncomplejo y poner orden en contextos ambiguos o caóticos, para lo cual busca establecer políticas y\nprocedimientos que le den una visión sistémica. Es curioso, analiza a fondo y le gusta desarrollar su propio\npunto de vista o sus teorías basadas en evidencias; usa los datos para apoyar su opinión y minimizar aquello\ncon lo que no está de acuerdo. Observa bien, llega con facilidad a la raíz de un problema y detecta patrones,\nlo que le permite entender lo que pasó y anticipar lo que podría ocurrir. Gracias a su alta concentración,\nmaneja grandes volúmenes de información.\n\n### Relaciones y comunicación\nEs introvertido y necesita tiempo para construir relaciones, siempre basadas en la confianza mutua. No se siente\ncómodo en grupos grandes. Crea relaciones directas, claras y equitativas con superiores y pares. Tiene una alta\ncapacidad de escucha y comprensión, que le permite detectar las necesidades de sus colaboradores. Su\ncomunicación es precisa, técnica y formal, basada en la lógica y los datos; es directo pero no confrontativo.\nPuede centrarse en los datos que se ajustan a su objetivo y dejar de lado otra información válida. Su estilo,\nque a veces parece distante, puede resultar complejo para interlocutores más informales o menos técnicos.\n\n### Calidad, normas y cambio\nBusca la excelencia y dedica tiempo a cumplir con los estándares de calidad; tiende a un enfoque\nperfeccionista. Prefiere procedimientos operativos claros y consistentes y evitar cambios repentinos. Se muestra\nabierto a nuevas ideas, pero en un proceso de cambio necesita tiempo para adaptarse y conocer los detalles que\njustifiquen que el cambio es necesario. Puede ejercer autoridad cuando cuenta con el respaldo de la\norganización y de las reglas, y se siente más cómodo apoyándose en políticas, hechos y procedimientos estándar.\n\n### Toma de decisiones\nDecide apoyándose en la lógica y el proceso; es reflexivo, pensativo y con poca tolerancia a la ambigüedad.\nCauteloso y conservador, recopila y analiza los datos antes de decidir y evalúa riesgos para asegurarse de\nelegir la mejor alternativa, por su alta autoexigencia y deseo de evitar errores. Necesita tiempo, coherencia y\norden en la información. En decisiones que afectan al equipo puede parecer distante, pero mantiene el método,\nla comparación y la objetividad.\n\n### Liderazgo\nLidera de forma directa y lógica; se gana el reconocimiento por su experiencia y pericia técnica. Es exigente\nconsigo mismo y con los demás e indaga hasta el mínimo detalle. Se enfoca más en resolver problemas y desarrollar\nideas, metodologías y procesos que en construir vínculos con el equipo, por lo que puede parecer insensible a las\nnecesidades emocionales de sus colaboradores. Busca desarrollar en su equipo el pensamiento crítico y lógico y la\norientación al método. Es estricto y claro en sus expectativas, y puede frustrarse con personas que percibe poco\nserias o ilógicas. Le cuesta delegar: antes analiza en detalle las competencias del equipo y luego supervisa de\ncerca.\n\n### Motivadores\nProyectos en los que pueda aplicar su pensamiento analítico, manejar muchos datos, concentrarse y desarrollar\nestrategias para mejorar procesos; trabajar solo o en grupos pequeños en tareas de precisión; sentirse útil y\nparte de un proyecto con un alcance claro y responsabilidades definidas; contar con procedimientos, políticas y\ndocumentación claros; un ambiente tranquilo, estable, armonioso y con el mínimo conflicto. Se orienta a\nresultados de forma más estratégica que competitiva, a mediano y largo plazo, y se siente cómodo en culturas\ncolaborativas e integradoras.\n\n### Fuentes de estrés y reacciones\n- **Presión de tiempos y urgencia**: le incomoda que lo presionen para decidir; los cambios de último momento le\n  generan tensión.\n- **Cambios repentinos o de estrategia**: su búsqueda de la solución ideal le crea tensión cuando se requiere\n  urgencia o un cambio de rumbo abrupto.\n- **Conflicto y disputas**: no le gustan los problemas ni las confrontaciones de ningún tipo.\n- **Exposición en grupo**: puede ser reticente a hacer preguntas en público para evitar ser el centro de atención.\n\n### Fortalezas que pueden volverse limitaciones\nPuede concentrarse tanto en la lógica de un argumento que subestime la importancia de construir relaciones; por\nsu orientación lógica puede mostrarse poco empático aun cuando sus respuestas sean correctas; puede dar más\ninformación de la necesaria; su estilo distante puede incomodarle en situaciones sociales exigentes; puede\nexcederse en aplicar políticas y normas; su temor a equivocarse puede inhibir la toma de riesgos y la\nproactividad; y ante un error puede buscar más datos para sostener su postura en lugar de reconocerlo. Su búsqueda\nde calidad puede llevarlo a invertir demasiado tiempo en detalles y afectar los plazos.\n\n### Cómo potenciarlo\nReducir al máximo las urgencias y darle tiempo para recabar información antes de decidir; proponer y explicar los\ncambios con claridad y anticipación; brindarle un entorno de confianza donde pueda exponer sus ideas y\nconclusiones; darle procedimientos y documentación claros y un alcance de responsabilidades bien definido; si\nlidera equipos, que sea en temas vinculados a su especialidad técnica. Su potencial reside en su persistencia para\nconcluir las tareas, su escucha activa y su concentración en el detalle.\n\n## Situación actual\nPercibe que su situación no le exige cambiar su estilo cauteloso de decisión ni su nivel de energía. No está\nhaciendo ajustes significativos (MP 92%): puede ser falta de flexibilidad o que siente que con su estilo natural\ncumple con lo que la situación requiere.\n\n## Autodescripción\n\"Soy una persona algo inquieta, que le gusta mucho el fútbol y la computación. Desea estar cerca de sus afectos y vivir en un equilibrio emocional entre el trabajo y el disfrute de la vida.\"\n"}
+
+ASSISTANT
+He cargado la respuesta del alumno con ID 10, así como el desafío y la rúbrica correspondiente. Aquí tienes la información:
+
+### Respuesta del Alumno (ID 10)
+```
+# Eje de la Paciencia
+
+La Paciencia es la respuesta receptiva en un entorno favorable. La persona tiende a permanecer calma y a evitar cambios inesperados. El modelo lo resume como "estabiliza para evitar la inseguridad". No es "tener o no paciencia con la gente".
+
+Tendencia baja (0-33): se mueve hacia el cambio, la variedad y la cantidad. La necesidad crítica es diversidad. Descriptores: dinámico, espontáneo, inquieto. Motivadores: varios temas a la vez, ritmo acelerado, ambigüedad. Bajo intenso ya es otra cosa: ansioso, disperso, irritable.
+
+Tendencia alta (67-100): se mueve hacia la consistencia y la calidad. La necesidad crítica es predecir y entender el conjunto. Descriptores: metódico, paciente, orientado a hacer las cosas bien. Motivadores: tiempo suficiente, relaciones cercanas, saber qué sigue. No es falta de compromiso ni lentitud. Alto intenso sí cambia el matiz: imperturbable, frío, apático.
+
+A alguien con P = 94 no le comunicaría un cambio de prioridades el mismo día y por chat. Le anticiparía el cambio, explicaría por qué y qué parte del trabajo anterior sigue en pie, y le dejaría tiempo para reordenar el plan. La urgencia sin marco aumenta justo la inseguridad que el eje alto trata de evitar.
+```
+
+### Desafío
+**Nombre:** Eje de la Paciencia (P)  
+**Descripción:** Interpretá el Eje de la Paciencia en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.
+
+### Rúbrica
+```
+# Rúbrica: Eje de la Paciencia (P)
+
+## Objetivo de aprendizaje
+El estudiante interpreta el Eje de la Paciencia en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.
+
+## Conceptos clave que la respuesta debe dominar
+- **Definición**: respuesta receptiva en un ambiente percibido como favorable. Tendencia a responder de forma paciente y pacífica; a permanecer calmo y evitar cambios inesperados. "Estabiliza para evitar la inseguridad".
+- **Rangos**: baja 0-33, alta 67-100.
+- **Tendencia baja**: se mueve hacia el cambio, la diversidad y la cantidad; necesidad crítica: variedad y cambio. Descriptores: dinámico, diverso, movedizo, cambiante, espontáneo, sensible, creativo, inquieto, impaciente. Motivadores: diversidad y variedad de situaciones y personas, viajes, manejar su tiempo libre de ataduras, varios temas a la vez, ritmo acelerado y ambigüedad.
+- **Tendencia alta**: se mueve hacia la consistencia, "lo conocido" y la calidad; necesidad crítica: predecir y entender "el todo". Descriptores: metódico, rutina, calidad, consistente, paciente, calmo, tranquilo, tolerante, orientado a la familia. Motivadores: relaciones amenas y cercanas, conversaciones profundas, conocimientos, transmitir consistencia y seguridad, tener tiempo suficiente para hacer bien las cosas, familia.
+- **Intensidad**: bajo intenso → acelerado, ansioso, disperso, irritable, apurado, tenso. Alto intenso → imperturbable, indiferente, sin emociones, frío, apacible, apático.
+- **Paso a Adaptado**: P baja en el Adaptado → siente que debe lograr resultados más rápido, con sentido de urgencia y varios temas a la vez; P sube → más paciente, metódico, más tiempo para detalles y escucha.
+
+## Criterios de evaluación (total 10 puntos)
+| # | Criterio | Peso | Qué se espera |
+|---|----------|------|---------------|
+| C1 | Definición del eje | 2 | Receptividad en entorno favorable; estabilidad vs. cambio. |
+| C2 | Lectura por tendencia | 3 | Baja (urgencia, variedad) vs. alta (consistencia, ritmo propio). |
+| C3 | Motivadores y lo que evita | 2 | Vincula con la inseguridad y con la necesidad de anticipar cambios. |
+| C4 | Intensidad | 2 | Distingue paciente de apático (alto intenso) y dinámico de ansioso (bajo intenso). |
+| C5 | Aplicación | 1 | Ej.: cómo comunicar un cambio según el nivel de P. |
+
+## Niveles de desempeño
+- **Excelente (9-10)**: lectura completa, incluye gestión del cambio y ritmo de trabajo.
+- **Satisfactorio (7-8)**: tendencias y motivadores correctos.
+- **En desarrollo (4-6)**: reduce el eje a "tiene o no tiene paciencia" con las personas.
+- **Insuficiente (1-3)**: interpreta P alta como lentitud o falta de compromiso.
+
+## Errores frecuentes a señalar
+- Leer P alta como "pasividad" sin considerar su orientación a la calidad y la consistencia.
+- No mencionar la necesidad de anticipar y explicar los cambios para P alta.
+```
+
+Si necesitas realizar alguna acción adicional o tienes alguna pregunta, házmelo saber.
+
+================================================================================
+2026-11-27T22:29:05Z  job=9e031235-d491-41ef-beb1-fa79bb2c960e  status=awaiting_approval
+--------------------------------------------------------------------------------
+USER
+Corregí la respuesta id 10 del alumno según la rúbrica del desafío.
+
+CONTRIBUTION intent_classifier intent
+grade_response: El usuario solicita corregir una respuesta específica de un alumno, lo que implica evaluar y proporcionar retroalimentación.
+
+CONTRIBUTION supervisor route
+retriever: Cargar el desafío, la rúbrica y la respuesta del alumno con ID 10 desde Postgres. (No hay contexto de calificación disponible, por lo que se debe cargar la información necesaria.)
+
+CONTRIBUTION retriever retrieve
+He cargado la respuesta del alumno con ID 10, así como el desafío y la rúbrica correspondiente. Aquí tienes la información:
+
+### Respuesta del Alumno (ID 10)
+```
+# Eje de la Paciencia
+
+La Paciencia es la respuesta receptiva en un entorno favorable. La persona tiende a permanecer calma y a evitar cambios inesperados. El modelo lo resume como "estabiliza para evitar la inseguridad". No es "tener o no paciencia con la gente".
+
+Tendencia baja (0-33): se mueve hacia el cambio, la variedad y la cantidad. La necesidad crítica es diversidad. Descriptores: dinámico, espontáneo, inquieto. Motivadores: varios temas a la vez, ritmo acelerado, ambigüedad. Bajo intenso ya es otra cosa: ansioso, disperso, irritable.
+
+Tendencia alta (67-100): se mueve hacia la consistencia y la calidad. La necesidad crítica es predecir y entender el conjunto. Descriptores: metódico, paciente, orientado a hacer las cosas bien. Motivadores: tiempo suficiente, relaciones cercanas, saber qué sigue. No es falta de compromiso ni lentitud. Alto intenso sí cambia el matiz: imperturbable, frío, apático.
+
+A alguien con P = 94 no le comunicaría un cambio de prioridades el mismo día y por chat. Le anticiparía el cambio, explicaría por qué y qué parte del trabajo anterior sigue en pie, y le dejaría tiempo para reordenar el plan. La urgencia sin marco aumenta justo la inseguridad que el eje alto trata de evitar.
+```
+
+### Desafío
+**Nombre:** Eje de la Paciencia (P)  
+**Descripción:** Interpretá el Eje de la Paciencia en su
+
+CONTRIBUTION supervisor route
+style_mapper: Parses REPNA axes from the PDA and builds a ToneBrief for the response. (Context is available but tone brief is missing.)
+
+CONTRIBUTION style_mapper style
+styles=['perfil_receptivo_analitico_estable', 'riesgo_bajo', 'autocontrol_bajo'] axes=R=AxisReading(value=3, band='bajo') E=AxisReading(value=3, band='bajo') P=AxisReading(value=94, band='alto') N=AxisReading(value=100, band='alto') A=AxisReading(value=10, band='bajo')
+
+CONTRIBUTION teacher draft
+score=9
+### Apreciación
+
+¡Excelente trabajo! Has demostrado una comprensión clara del Eje de la Paciencia y sus diferentes tendencias. Tu definición inicial es precisa y refleja bien la idea de receptividad en un entorno favorable. Además, has logrado distinguir claramente entre las tendencias baja y alta, lo que es fundamental para entender cómo se manifiestan en el comportamiento de las personas.
+
+Me gusta cómo has descrito los motivadores y lo que evita cada tendencia. Has captado la esencia de la necesidad de anticipar cambios para aquellos con alta paciencia, lo cual es crucial para una comunicación efectiva. También es notable que hayas mencionado la diferencia entre la intensidad baja y alta, lo que añade profundidad a tu análisis.
+
+Para mejorar aún más, podrías considerar incluir ejemplos adicionales sobre cómo gestionar el cambio en diferentes contextos, lo que enriquecería tu respuesta. Por ejemplo, podrías explorar cómo una persona con baja paciencia podría reaccionar ante un cambio inesperado en comparación con alguien con alta paciencia.
+
+Confío en que seguirás profundizando en estos conceptos y aplicándolos en situaciones prácticas. Si necesitas más orientación o ejemplos, no dudes en contactarme. ¡Sigue así!
+
+CONTRIBUTION supervisor route
+validator: Verifica que el borrador de la apreciación sea válido. (Se cuenta con un borrador de apreciación y un tono breve.)
+
+CONTRIBUTION validator validation
+ok
+
+CONTRIBUTION synthesizer synthesis
+Appreciation draft ready (id=1, score=9, validation_passed=True). Waiting for human approval.
+
+### Apreciación
+
+¡Excelente trabajo! Has demostrado una comprensión clara del Eje de la Paciencia y sus diferentes tendencias. Tu definición inicial es precisa y refleja bien la idea de receptividad en un entorno favorable. Además, has logrado distinguir claramente entre las tendencias baja y alta, lo que es fundamental para entender cómo se manifiestan en el comportamiento de las personas.
+
+Me gusta cómo has descrito los motivadores y lo que evita cada tendencia. Has captado la esencia de la necesidad de anticipar cambios para aquellos con alta paciencia, lo cual es crucial para una comunicación efectiva. También es notable que hayas mencionado la diferencia entre la intensidad baja y alta, lo que añade profundidad a tu análisis.
+
+Para mejorar aún más, podrías considerar incluir ejemplos adicionales sobre cómo gestionar el cambio en diferentes contextos, lo que enriquecería tu respuesta. Por ejemplo, podrías explorar cómo una persona con baja paciencia podría reaccionar ante un cambio inesperado en comparación con alguien con alta paciencia.
+
+Confío en que seguirás profundizando en estos conceptos y aplicándolos en situaciones prácticas. Si necesitas más orientación o ejemplos, no dudes en contactarme. ¡Sigue así!
+
+ANSWER
+Appreciation draft ready (id=1, score=9, validation_passed=True). Waiting for human approval.
+
+### Apreciación
+
+¡Excelente trabajo! Has demostrado una comprensión clara del Eje de la Paciencia y sus diferentes tendencias. Tu definición inicial es precisa y refleja bien la idea de receptividad en un entorno favorable. Además, has logrado distinguir claramente entre las tendencias baja y alta, lo que es fundamental para entender cómo se manifiestan en el comportamiento de las personas.
+
+Me gusta cómo has descrito los motivadores y lo que evita cada tendencia. Has captado la esencia de la necesidad de anticipar cambios para aquellos con alta paciencia, lo cual es crucial para una comunicación efectiva. También es notable que hayas mencionado la diferencia entre la intensidad baja y alta, lo que añade profundidad a tu análisis.
+
+Para mejorar aún más, podrías considerar incluir ejemplos adicionales sobre cómo gestionar el cambio en diferentes contextos, lo que enriquecería tu respuesta. Por ejemplo, podrías explorar cómo una persona con baja paciencia podría reaccionar ante un cambio inesperado en comparación con alguien con alta paciencia.
+
+Confío en que seguirás profundizando en estos conceptos y aplicándolos en situaciones prácticas. Si necesitas más orientación o ejemplos, no dudes en contactarme. ¡Sigue así!
+
+INTERRUPT
+{
+  "type": "approve_appreciation",
+  "reason": "Human must approve the Appreciation before it is marked approved.",
+  "response_id": 10,
+  "appreciation_id": 1,
+  "score": 9,
+  "preview": "### Apreciación\n\n¡Excelente trabajo! Has demostrado una comprensión clara del Eje de la Paciencia y sus diferentes tendencias. Tu definición inicial es precisa y refleja bien la idea de receptividad en un entorno favorable. Además, has logrado distinguir claramente entre las tendencias baja y alta, lo que es fundamental para entender cómo se manifiestan en el comportamiento de las personas.\n\nMe gusta cómo has descrito los motivadores y lo que evita cada tendencia. Has captado la esencia de la ne"
+}
+
+================================================================================
+2026-11-27T22:37:16Z  job=d06d6fe5-85b7-4b43-a3eb-b8fff25e7b59  status=ok  node=retriever  tool_results=1
 --------------------------------------------------------------------------------
 USER
 User request: Califica la respuesta del 'agus_de_nicola@demo.pda.local' para el desafio 'eje del riesgo'
@@ -15,26 +182,377 @@ tool_calls:
 }
 
 TOOL get_grade_context
-{"error": "already_appreciated", "response_id": 5, "appreciation_id": 3, "score": 6, "approved": true}
+{"response_id": 5, "response_body": "# Eje del Riesgo\n\nRiesgo alto es la persona que empuja resultados, compite y se hace cargo. Con R = 90 la necesidad es el control: desafíos, poder y temas importantes. Es el mejor perfil para liderar, porque no espera instrucciones y evita el fracaso ganando.\n\nRiesgo bajo, por ejemplo R = 10, es alguien con poca seguridad en sí mismo. Necesita que le suban la autoestima y que lo animen a animarse. Si no confronta, el equipo se queda sin dirección.\n\nEn la práctica yo miro el Riesgo junto con la Extroversión: si los dos están altos, la persona influye y decide. Si el Riesgo está bajo, aunque la Extroversión sea alta, le falta carácter.\n", "challenge_id": 3, "challenge_name": "Eje del Riesgo (R)", "challenge_description": "Interpretá el Eje del Riesgo en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.", "challenge_rubric": "# Rúbrica: Eje del Riesgo (R)\n\n## Objetivo de aprendizaje\n\nEl estudiante interpreta el Eje del Riesgo en sus tendencias baja, alta e intensa, con sus descriptores, necesidades y motivadores.\n\n## Conceptos clave que la respuesta debe dominar\n\n- **Definición**: respuesta proactiva en un ambiente percibido como desfavorable o antagónico. Mide el deseo de lograr resultados, la iniciativa, el deseo de manejar situaciones y el grado de asunción de riesgos. \"Supera para evitar el fracaso\".\n- **Rangos**: tendencia baja 0-33, alta 67-100 (entre ambas, situacional).\n- **Tendencia baja**: se mueve hacia la comprensión profunda y completa; necesidad crítica: dirección explícita. Descriptores: cuidadoso, cauteloso, modesto, moderado, reservado, poco arriesgado, amable, pacífico. Motivadores: situaciones armoniosas sin presión ni confrontación, sentirse cómodo, estructura que brinde dirección y seguridad, evitar riesgos, consistencia y paso firme.\n- **Tendencia alta**: se mueve hacia el poder y la autoridad; necesidad crítica: control. Descriptores: directo, competitivo, confrontativo, exigente, arriesgado, orientado a resultados, decidido, orientado a desafíos. Motivadores: desafíos, competir y ganar, poder y prestigio, posesiones de valor, riesgo, hacerse cargo de temas importantes.\n- **Intensidad**: bajo intenso → indiferente, apacible, sentimiento de fracaso, sosegado, aislado. Alto intenso → luchador, soberbio, dominante, autoritario, autócrata.\n- **Rol en Toma de Decisiones**: R más alto que N → estilo proactivo; R más bajo que N → estilo cauteloso.\n- **Paso a Adaptado**: si R sube en el Adaptado, la persona siente que debe asumir más riesgos, confrontar y mostrar más iniciativa; si baja, que debe moderarse y volverse más cooperativa.\n\n## Criterios de evaluación (total 10 puntos)\n\n| # | Criterio | Peso | Qué se espera |\n|---|----------|------|---------------|\n| C1 | Definición del eje | 2 | Proactividad en entorno desfavorable; orientación a resultados. |\n| C2 | Lectura por tendencia | 3 | Describe correctamente baja/alta con descriptores y necesidad crítica. |\n| C3 | Motivadores | 2 | Relaciona la tendencia con lo que motiva y lo que evita (el fracaso). |\n| C4 | Intensidad y matices | 2 | Diferencia alto normal de alto intenso (riesgo de autoritarismo) y no lo juzga. |\n| C5 | Aplicación a un caso | 1 | Usa el eje para explicar una conducta concreta. |\n\n## Niveles de desempeño\n\n- **Excelente (9-10)**: lectura completa y matizada, incluye intensidad y relación con TD o con el Autocontrol.\n- **Satisfactorio (7-8)**: tendencias y motivadores correctos, sin intensidad.\n- **En desarrollo (4-6)**: descriptores sueltos o mezclados con otro eje; sin motivadores.\n- **Insuficiente (1-3)**: interpreta R bajo como \"falta de capacidad\" o R alto como \"mejor líder\".\n\n## Errores frecuentes a señalar\n\n- Confundir Riesgo bajo con baja autoestima (eso aparece solo en combinación con Autocontrol bajo intenso).\n- Valorar el Riesgo alto como intrínsecamente positivo.\n- Ignorar que el eje es independiente de la Extroversión.\n\n## Ejemplos de consignas asociadas\n\n- \"Describí a una persona con R = 90 y otra con R = 10: ¿qué las motiva y qué necesitan de su líder?\"\n- \"¿Cómo se relaciona el Eje del Riesgo con el estilo de Toma de Decisiones?\"", "user_id": 1, "user_email": "agus_de_nicola@demo.pda.local", "user_pda": "# PDA de demo: Agus De Nicola\n\nTexto pensado para el campo `User.pda` de una segunda alumna de demo. Es un extracto traducido al español del\nBehavioral Profile Report (PDA International, 05.01.2026); no forma parte del corpus RAG.\n\n## Consistencia\nReporte consistente (\"coherente y consistente\"), válido para interpretar.\n\n## Perfil Natural\nR 96 (alto) · E 87 (alto) · P 0 (bajo) · N 17 (bajo) · A 0 (bajo, emocional).\nIntensidad del eje: R 63% · E 59% · P 34% · N 42% · A 34%.\nToma de decisiones 84% (arriesgado) · Intensidad del perfil 38% (flexibilidad normal) · Energía 37%.\nPerfil de referencia más cercano: Proactivo (100-100-0-0).\n\n## Perfil Adaptado\nR 100 · E 73 · P 7 · N 20 · A 20. Toma de decisiones 82% · Intensidad del perfil 25% (muy flexible) · Energía 39%.\n\n## Comparación\nEquilibrio de energía 55% (equilibrado) · Modificación del perfil 96% (no ajusta su estilo) · Tiempo del formulario 5 min.\n\n## Palabras descriptivas\nActiva, enérgica, influyente, amigable, decidida, segura, emprendedora, persuasiva, dinámica, versátil,\nágil, independiente, persistente, obstinada, determinada.\n\n## Descripción del Perfil Natural\n\n### Orientación a las personas y liderazgo\nTiene un interés extrovertido por las personas y la capacidad de ganarse el respeto y la confianza de perfiles\nmuy diversos. Disfruta la responsabilidad, la autoridad y la iniciativa social que exige un rol de liderazgo.\nLidera de forma integradora y con carisma: empuja hacia los objetivos y busca que se acepte su punto de vista.\nSe acerca a los demás con espontaneidad y usa su confianza, su carisma y sus habilidades interpersonales para\ninfluir y persuadir. Es una gran motivadora, sabe tratar con distintos perfiles, delega con facilidad y muestra\naplomo y seguridad en la mayoría de las situaciones.\n\n### Comunicación e influencia\nSe comunica con un estilo entusiasta y optimista que suele impactar positivamente; se siente cómoda frente a\naudiencias muy diversas y busca una comunicación fluida y frecuente. Responde con rapidez y seguridad a\npreguntas y objeciones. Una vez que forma una opinión, cuesta hacerla cambiar de perspectiva, por lo que a veces\nse la percibe como temperamental. Su ritmo rápido y su estilo conversador pueden limitar la escucha y, en\nocasiones, impedir que otros expresen sus ideas.\n\n### Independencia y forma de trabajo\nFija metas, organiza, proyecta e implementa planes de manera natural, con preferencia por objetivos prácticos y\nrealistas. Es muy independiente: necesita libertad para organizar su día y prefiere guiar a otros antes que\nrecibir instrucciones. Busca cambiar el statu quo mejorando métodos, sistemas, procesos y resultados, y se\norienta a un cambio permanente que le permita progresar. Tiende a tener una visión global y sistémica, por lo\nque puede omitir detalles que no considera relevantes.\n\n### Toma de decisiones y sentido de urgencia\nAsume riesgos con facilidad y tiene un fuerte sentido de urgencia: decide rápido con la información disponible,\napoyándose en experiencias previas e intuición. Es impaciente y tenaz en la búsqueda de objetivos. Rara vez\nsiente indecisión; por el contrario, a veces decide de forma impulsiva o apresurada. Le pueden costar las\ndecisiones impopulares que afecten al equipo.\n\n### Motivadores\nLos desafíos, el contacto con personas, el control de las situaciones, el riesgo, diseñar estrategias para\nlograr resultados, la libertad frente a la rutina y las normas estrictas, y el reconocimiento de sus logros\n(individuales y de equipo). Su principal fortaleza es lograr resultados tangibles motivando a las personas a\nactuar por voluntad propia y no por autoridad. No le motivan el análisis detallado de información, la\nelaboración de informes ni el registro minucioso de datos.\n\n### Fuentes de estrés y reacciones\n- **Ceder el control**: al ser dominante y competitiva, busca la autoridad; entregar el control le genera mucho\n  estrés y puede reaccionar de forma confrontativa y discutidora.\n- **Rechazo o exclusión**: por su fuerte orientación a las personas, puede desmotivarse y sentirse herida ante el\n  rechazo, la desaprobación o la exclusión de un grupo o proyecto; en momentos de mayor sensibilidad puede dejar\n  de lado su estilo cordial y volverse emocional e incluso explosiva.\n- **Demoras, rutina e indecisión**: su urgencia y su búsqueda de variedad hacen que los retrasos, la inactividad,\n  la rutina o tener muchos proyectos de largo plazo la estresen; puede reaccionar con impaciencia y mal humor,\n  tomar decisiones impulsivas y abandonar por frustración.\n- **Control estricto**: se incomoda bajo supervisión cercana y reglas muy rígidas; puede ignorar las normas o\n  buscar la forma de operar por su cuenta.\n\n### Fortalezas que pueden volverse limitaciones\nPuede perder detalles por su mirada global; su estilo enérgico y directo puede incomodar a perfiles más\nintrovertidos; puede apresurarse a anunciar conclusiones salteando pasos del proceso; comprometerse a más de lo\nque puede cumplir; asumir que los demás entienden sin explicar; tomar demasiados frentes y descuidar el\nseguimiento; no escuchar con atención; y presionar o irritarse si percibe que el equipo no rinde lo suficiente.\n\n### Cómo potenciarla\nInvolucrarla activamente y hacerla sentir tenida en cuenta; darle entornos dinámicos y desafiantes con autonomía\ny metas claras de las que pueda hacerse responsable; presentarle la información de forma abierta y dejarla\nopinar; definir con claridad el alcance de su intervención y el impacto de un posible error; ayudarla a notar que\nlos tiempos de los demás no siempre coinciden con los suyos; y reconocer sus logros.\n\n## Situación actual\nNo percibe que su situación requiera cambiar su estilo de decisión ni su nivel de energía. No está haciendo\najustes significativos (MP 96%): puede ser falta de flexibilidad o que no siente necesidad de adaptarse. Como su\nintensidad de perfil no es muy marcada, tendría potencial para adaptarse si el entorno lo requiriera.\n\n## Autodescripción\n\"Creo que soy una persona sobre todo valiente, a veces demasiado. Me arriesgo, creo que siempre puedo, y no\nsiempre es así, pero sigue valiendo la pena intentarlo. Soy emprendedora, inquieta pero calma, con interés de\ndestacar y ser líder natural, basándome en qué hago, no en qué digo. Soy impulsiva, alegre, arriesgada y a veces\ncabeza dura, pero luego reflexiono. Creo que me caracteriza la aventura, los cambios constantes, las relaciones\nsociales y amigos. Los intereses diversos en lo que pasa en el mundo, en el mercado, y el riesgo. Soy muy\nautónoma, madura y segura de mí misma.\"\n"}
 
 ASSISTANT
-La respuesta del estudiante 'agus_de_nicola@demo.pda.local' para el desafío 'eje del riesgo' ya ha sido calificada.
+He cargado la respuesta del estudiante 'agus_de_nicola@demo.pda.local' para el desafío 'Eje del Riesgo'. Aquí están los detalles:
+
+### Respuesta del Estudiante
+**ID de Respuesta:** 5  
+**Cuerpo de la Respuesta:**
+```
+# Eje del Riesgo
+
+Riesgo alto es la persona que empuja resultados, compite y se hace cargo. Con R = 90 la necesidad es el control: desafíos, poder y temas importantes. Es el mejor perfil para liderar, porque no espera instrucciones y evita el fracaso ganando.
+
+Riesgo bajo, por ejemplo R = 10, es alguien con poca seguridad en sí mismo. Necesita que le suban la autoestima y que lo animen a animarse. Si no confronta, el equipo se queda sin dirección.
+
+En la práctica yo miro el Riesgo junto con la Extroversión: si los dos están altos, la persona influye y decide. Si el Riesgo está bajo, aunque la Extroversión sea alta, le falta carácter.
+```
+
+### Descripción del Desafío
+**ID del Desafío:** 3  
+**Nombre del Desafío:** Eje del Riesgo (R)  
+**Descripción del Desafío:**
+```
+Interpretá el Eje del Riesgo en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.
+```
+
+### Rúbrica del Desafío
+```
+# Rúbrica: Eje del Riesgo (R)
+
+## Objetivo de aprendizaje
+El estudiante interpreta el Eje del Riesgo en sus tendencias baja, alta e intensa, con sus descriptores, necesidades y motivadores.
+
+## Criterios de evaluación (total 10 puntos)
+| # | Criterio | Peso | Qué se espera |
+|---|----------|------|---------------|
+| C1 | Definición del eje | 2 | Proactividad en entorno desfavorable; orientación a resultados. |
+| C2 | Lectura por tendencia | 3 | Describe correctamente baja/alta con descriptores y necesidad crítica. |
+| C3 | Motivadores | 2 | Relaciona la tendencia con lo que motiva y lo que evita (el fracaso). |
+| C4 | Intensidad y matices | 2 | Diferencia alto normal de alto intenso (riesgo de autoritarismo) y no lo juzga. |
+| C5 | Aplicación a un caso | 1 | Usa el eje para explicar una conducta concreta. |
+```
+
+### PDA del Estudiante
+```
+# PDA de demo: Agus De Nicola
+Texto pensado para el campo `User.pda` de una segunda alumna de demo. Es un extracto traducido al español del Behavioral Profile Report (PDA International, 05.01.2026); no forma parte del corpus RAG.
+...
+```
+
+Si necesitas más información o deseas proceder con la calificación, házmelo saber.
 
 ================================================================================
-2026-11-27T22:12:20Z  job=36d10638-02df-4164-a5fc-c7fdff0ef4b2  status=error
+2026-11-27T22:37:35Z  job=d06d6fe5-85b7-4b43-a3eb-b8fff25e7b59  status=awaiting_approval
 --------------------------------------------------------------------------------
 USER
 Califica la respuesta del 'agus_de_nicola@demo.pda.local' para el desafio 'eje del riesgo'
 
 CONTRIBUTION intent_classifier intent
-grade_response: The user is asking to grade a specific student's response to a challenge.
+grade_response: User requested to grade a specific student's response to a challenge.
 
 CONTRIBUTION supervisor route
 retriever: Cargar el desafío 'eje del riesgo', la respuesta del estudiante 'agus_de_nicola@demo.pda.local' y el PDA desde Postgres. (No hay contexto de calificación disponible, por lo que se debe cargar la información necesaria.)
 
-CONTRIBUTION retriever error
-Response 5 already has an approved appreciation (id=3, score=6). No new grade was generated.
+CONTRIBUTION retriever retrieve
+He cargado la respuesta del estudiante 'agus_de_nicola@demo.pda.local' para el desafío 'Eje del Riesgo'. Aquí están los detalles:
 
-ERROR
-Response 5 already has an approved appreciation (id=3, score=6). No new grade was generated.
+### Respuesta del Estudiante
+**ID de Respuesta:** 5  
+**Cuerpo de la Respuesta:**
+```
+# Eje del Riesgo
+
+Riesgo alto es la persona que empuja resultados, compite y se hace cargo. Con R = 90 la necesidad es el control: desafíos, poder y temas importantes. Es el mejor perfil para liderar, porque no espera instrucciones y evita el fracaso ganando.
+
+Riesgo bajo, por ejemplo R = 10, es alguien con poca seguridad en sí mismo. Necesita que le suban la autoestima y que lo animen a animarse. Si no confronta, el equipo se queda sin dirección.
+
+En la práctica yo miro el Riesgo junto con la Extroversión: si los dos están altos, la persona influye y decide. Si el Riesgo está bajo, aunque la Extroversión sea alta, le falta carácter.
+```
+
+### Descripción del Desafío
+**ID del Desafío:** 3  
+**Nombre del Desafío:** Eje del Riesgo (R)  
+**Descripción del Desafío:**
+```
+Interpretá el Eje del Riesgo en sus tendencias baja, alta e intensa, con descriptores, necesidades y motivadores.
+```
+
+### Rúbrica del Desafío
+```
+# Rúbrica: Eje del Riesgo (R)
+
+## Objetivo de aprendizaje
+El estudiante interpreta el Eje del Riesgo en sus tendencias baja, alta e intensa, con sus descriptores, necesidades y motivadores.
+
+## Criterios de evaluación (total 10 puntos)
+| # | Criterio | Peso | Qué se espera |
+|---|----------|------|---------------|
+| C1 | Definición del eje | 2 | Proactivida
+
+CONTRIBUTION supervisor route
+style_mapper: Parses REPNA axes from the PDA and builds a ToneBrief. (Context is available but tone brief is missing.)
+
+CONTRIBUTION style_mapper style
+styles=['riesgo_alto', 'autocontrol_bajo', 'ajustes_por_indicadores_situacionales'] axes=R=AxisReading(value=96, band='alto') E=AxisReading(value=87, band='alto') P=AxisReading(value=0, band='bajo') N=AxisReading(value=17, band='bajo') A=AxisReading(value=0, band='bajo')
+
+CONTRIBUTION teacher draft
+score=6
+### Score: 6
+Tu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más profundidad y precisión.
+
+- **Define claramente el eje**: Aunque mencionas que el Riesgo alto se relaciona con el control y los resultados, falta una definición más completa que incluya la proactividad en entornos desfavorables. 
+- **Describí las tendencias**: La descripción del Riesgo bajo como "poca seguridad en sí mismo" es confusa y no refleja correctamente la tendencia. Necesitás incluir los descriptores y la necesidad crítica de dirección explícita. 
+- **Motivadores y consecuencias**: No relacionaste adecuadamente los motivadores de cada tendencia con sus comportamientos. Es importante mencionar cómo el Riesgo bajo evita situaciones de presión y cómo el Riesgo alto busca desafíos.
+
+Para la próxima entrega, te desafío a que profundices en la intensidad del Riesgo y cómo se relaciona con la Toma de Decisiones. Esto enriquecerá tu análisis y te permitirá abordar el tema con mayor claridad.
+
+CONTRIBUTION supervisor route
+validator: Verifica que el borrador de apreciación sea válido. (Se cuenta con un borrador, un tono breve y se debe validar la apreciación.)
+
+CONTRIBUTION validator validation
+ok
+
+CONTRIBUTION synthesizer synthesis
+Appreciation draft ready (id=2, score=6, validation_passed=True). Waiting for human approval.
+
+### Score: 6
+Tu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más profundidad y precisión.
+
+- **Define claramente el eje**: Aunque mencionas que el Riesgo alto se relaciona con el control y los resultados, falta una definición más completa que incluya la proactividad en entornos desfavorables. 
+- **Describí las tendencias**: La descripción del Riesgo bajo como "poca seguridad en sí mismo" es confusa y no refleja correctamente la tendencia. Necesitás incluir los descriptores y la necesidad crítica de dirección explícita. 
+- **Motivadores y consecuencias**: No relacionaste adecuadamente los motivadores de cada tendencia con sus comportamientos. Es importante mencionar cómo el Riesgo bajo evita situaciones de presión y cómo el Riesgo alto busca desafíos.
+
+Para la próxima entrega, te desafío a que profundices en la intensidad del Riesgo y cómo se relaciona con la Toma de Decisiones. Esto enriquecerá tu análisis y te permitirá abordar el tema con mayor claridad.
+
+ANSWER
+Appreciation draft ready (id=2, score=6, validation_passed=True). Waiting for human approval.
+
+### Score: 6
+Tu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más profundidad y precisión.
+
+- **Define claramente el eje**: Aunque mencionas que el Riesgo alto se relaciona con el control y los resultados, falta una definición más completa que incluya la proactividad en entornos desfavorables. 
+- **Describí las tendencias**: La descripción del Riesgo bajo como "poca seguridad en sí mismo" es confusa y no refleja correctamente la tendencia. Necesitás incluir los descriptores y la necesidad crítica de dirección explícita. 
+- **Motivadores y consecuencias**: No relacionaste adecuadamente los motivadores de cada tendencia con sus comportamientos. Es importante mencionar cómo el Riesgo bajo evita situaciones de presión y cómo el Riesgo alto busca desafíos.
+
+Para la próxima entrega, te desafío a que profundices en la intensidad del Riesgo y cómo se relaciona con la Toma de Decisiones. Esto enriquecerá tu análisis y te permitirá abordar el tema con mayor claridad.
+
+INTERRUPT
+{
+  "type": "approve_appreciation",
+  "reason": "Human must approve the Appreciation before it is marked approved.",
+  "response_id": 5,
+  "appreciation_id": 2,
+  "score": 6,
+  "preview": "### Score: 6\nTu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más profundidad y precisión.\n\n- **Define claramente el eje**: Aunque mencionas que el Riesgo alto se relaciona con el control y los resultados, falta una definición más completa que incluya la proactividad en entornos desfavorables. \n- **Describí las tendencias**: La descripción del Riesgo bajo como \"poca seguridad en sí mismo\" es confusa y no refleja correctamente la tendencia. Neces"
+}
+
+================================================================================
+2026-11-27T22:40:52Z  job=58801175-009d-487d-ad99-49e15b36332c  status=ok  node=retriever  tool_results=1
+--------------------------------------------------------------------------------
+USER
+User request: Califica la respuesta del alumno 'maximo_zarza@demo.pda.local' para el desafio 'fundamentos del PDA'
+Instruction: Cargar el desafío 'fundamentos del PDA', la respuesta del alumno 'maximo_zarza@demo.pda.local' y el PDA desde Postgres.
+Known response_id: none
+
+ASSISTANT
+tool_calls:
+- get_grade_context
+{
+  "email": "maximo_zarza@demo.pda.local",
+  "challenge_name": "fundamentos del PDA"
+}
+
+TOOL get_grade_context
+{"response_id": 2, "response_body": "# Fundamentos teóricos del PDA\n\nEl PDA Assessment se apoya en la teoría de la personalidad de William M. Marston (*Emotions of Normal People*, 1928). El modelo es geométrico, esférico y unipolar: cuatro factores independientes, no polos de una misma escala. Cada eje se mide de 0 a 100 por separado.\n\nLas tres proposiciones son la percepción del entorno (favorable o desfavorable), la respuesta del individuo (acercamiento o evitación, nunca neutra) y un quantum de energía relativamente constante. Los cuatro cuadrantes dan origen a Riesgo, Extroversión, Paciencia y Normas.\n\nLo que el formulario registra son rasgos de superficie: conductas observables y reportables. No infiere rasgos de origen. Eso favorece la fiabilidad, porque no hay que adivinar causas internas. Las teorías de apoyo —autoconcepto de Lecky, autoconsistencia y percepción selectiva— explican por qué, hacia los 16-18 años, la persona ya puede marcar adjetivos de forma estable. El estudio semántico redujo miles de palabras a 86 adjetivos núcleo.\n\nEl PDA no mide patologías, inteligencia ni desempeño laboral. Describe el cómo, no si se alcanzan objetivos. No hay perfiles buenos o malos. Confundirlo con un test de aptitud es un error de alcance.\n", "challenge_id": 1, "challenge_name": "Fundamentos teóricos del PDA (modelo de Marston)", "challenge_description": "Explicá en qué teoría se apoya el PDA Assessment, qué mide y qué no mide, y por qué es una herramienta descriptiva y no evaluativa.", "challenge_rubric": "# Rúbrica: Fundamentos teóricos del PDA (modelo de Marston)\n\n## Objetivo de aprendizaje\n\nEl estudiante explica en qué teoría se apoya el PDA Assessment, qué mide y qué no mide, y por qué es una herramienta descriptiva y no evaluativa.\n\n## Conceptos clave que la respuesta debe dominar\n\n- **Base teórica**: teoría de la personalidad de William M. Marston, *Emotions of Normal People* (1928). Modelo \"geométrico esférico unipolar\": cuatro factores unipolares, conceptual y estadísticamente independientes.\n- **Tres proposiciones del modelo**:\n  1. Percepción del entorno: favorable (no amenazante) o desfavorable (antagónico).\n  2. Respuesta del individuo: acercamiento (proactiva) o evitación/acomodación (reactiva). Nunca neutra.\n  3. Nivel de energía: cada persona dispone de un quantum de energía relativamente constante para actuar.\n- **Cuatro cuadrantes → cuatro ejes**: Riesgo (proactivo + desfavorable), Extroversión (proactivo + favorable), Paciencia (reactivo + favorable), Normas (reactivo + desfavorable). Más tarde se agrega el **Autocontrol** como quinto eje, que \"tiñe\" a los otros cuatro.\n- **Rasgos de superficie vs. rasgos de origen**: el PDA mide rasgos de superficie (comportamientos observables y reportables), no rasgos de origen (causas internas inferidas).\n- **Teorías de apoyo**: Autoconcepto (Lecky: entre los 16-18 años se forma una percepción estable de sí mismo y de lo que el entorno espera), Autoconsistencia (aceptamos ideas coherentes con lo que creemos ser y rechazamos las incoherentes), Percepción (atención selectiva, organización e interpretación de estímulos) y Estudio semántico (de 3000 palabras a 86 palabras núcleo).\n- **Qué NO mide**: patologías de la personalidad, inteligencia, desempeño o rendimiento laboral. Describe el \"cómo\", no si la persona alcanza objetivos. No califica perfiles como buenos o malos.\n- **Historia**: Geier simplificó el modelo y dio origen al DiSC, perdiendo información (intensidad de ejes, nivel de energía, autocontrol). Desde los 90, con la informatización, resurgen las herramientas \"puras\" como el PDA.\n\n## Criterios de evaluación (total 10 puntos)\n\n| # | Criterio | Peso | Qué se espera |\n|---|----------|------|---------------|\n| C1 | Identifica la base teórica | 2 | Nombra a Marston y el modelo de cuadrantes (percepción favorable/desfavorable × respuesta proactiva/reactiva). |\n| C2 | Explica los ejes como derivados de los cuadrantes | 2 | Asocia correctamente cada eje con su cuadrante y menciona el Autocontrol como quinto eje transversal. |\n| C3 | Distingue rasgos de superficie y de origen | 2 | Explica que el PDA mide conducta observable y por qué eso favorece la fiabilidad. |\n| C4 | Delimita alcances y límites | 2 | Aclara qué no mide (inteligencia, patologías, desempeño) y que no hay perfiles buenos/malos. |\n| C5 | Claridad y uso de ejemplos | 2 | Redacción ordenada, vocabulario preciso, al menos un ejemplo propio. |\n\n## Niveles de desempeño\n\n- **Excelente (9-10)**: cubre C1-C5 con precisión, conecta las teorías de apoyo (autoconcepto, autoconsistencia) con el funcionamiento del formulario.\n- **Satisfactorio (7-8)**: explica el modelo y los ejes correctamente; omite matices (rasgos de superficie o teorías de apoyo).\n- **En desarrollo (4-6)**: describe los ejes de manera aislada, sin vincularlos al modelo de cuadrantes, o confunde alcances.\n- **Insuficiente (1-3)**: errores conceptuales graves (p. ej. afirma que el PDA mide inteligencia o desempeño, o que hay perfiles \"mejores\").\n\n## Errores frecuentes a señalar\n\n- Presentar el PDA como un test de aptitud o de rendimiento.\n- Decir que un perfil es \"bueno\" o \"malo\".\n- Confundir el PDA con el DiSC o afirmar que son idénticos.\n- Tratar los ejes como polos opuestos de una misma dimensión (son unipolares e independientes).\n\n## Ejemplos de consignas asociadas\n\n- \"Explicá con tus palabras el modelo de cuadrantes de Marston y cómo da origen a los ejes del PDA.\"\n- \"¿Qué diferencia hay entre medir rasgos de superficie y rasgos de origen? ¿Por qué importa para la validez del PDA?\"", "user_id": 2, "user_email": "maximo_zarza@demo.pda.local", "user_pda": "# PDA de demo: Maximo Zarza\n\nTexto pensado para el campo `User.pda` del alumno de demo. Es un extracto del Reporte de Perfil Conductual\n(PDA International, 08.11.2023); no forma parte del corpus RAG.\n\n## Consistencia\nReporte consistente (\"coherente y consistente\"), válido para interpretar.\n\n## Perfil Natural\nR 3 (bajo) · E 3 (bajo) · P 94 (alto) · N 100 (alto) · A 10 (bajo, emocional).\nIntensidad del eje: R 28% · E 28% · P 70% · N 74% · A 32%.\nToma de decisiones 12% (cauteloso) · Intensidad del perfil 49% (flexibilidad normal) · Energía 35%.\nPerfil de referencia más cercano: Receptivo (0-0-100-100).\n\n## Perfil Adaptado\nR 22 · E 0 · P 86 · N 92 · A 16. Toma de decisiones 13% · Intensidad del perfil 55% (flexibilidad normal) · Energía 35%.\n\n## Comparación\nEquilibrio de energía 50% (equilibrado) · Modificación del perfil 92% (no ajusta su estilo) · Tiempo del formulario 7 min.\n\n## Palabras descriptivas\nCuidadoso, sistemático, preciso, lógico, predecible, paciente, escéptico, mesurado, reservado, tranquilo,\nmeticuloso, estable, modesto, pacífico, pregunta por qué y cómo.\n\n## Descripción del Perfil Natural\n\n### Lectura por eje\n- **Riesgo (bajo)**: persona amable y no confrontativa; prefiere no asumir riesgos. Le motivan los ambientes\n  libres de tensiones y confrontaciones; suele mostrarse reservado y cauteloso.\n- **Extroversión (baja)**: más bien reservado y discreto. Interactúa sin dificultad, pero prefiere trabajar solo\n  o en grupos pequeños. Transmite autosuficiencia y escepticismo.\n- **Paciencia (alta)**: tranquilo y paciente, motivado por la seguridad, la consistencia y el foco en las\n  prioridades. Le incomoda la inconsistencia y puede frustrarse ante la urgencia. Es amable, llevadero y cálido;\n  no le incomoda la rutina.\n- **Normas (alta)**: metódico y exacto; disfruta del orden, los contextos bien definidos y el cumplimiento de\n  normas y políticas. Detallista, con tendencia a la perfección y la precisión; abierto a las ideas de otros,\n  cortés y cooperativo.\n- **Autocontrol (bajo)**: emotivo y emocional; suele guiarse por sus sentimientos al decidir y muestra y comparte\n  lo que siente, también al gestionar equipos.\n\n### Pensamiento y forma de trabajo\nTiene un pensamiento sistemático, lógico y analítico, con un estilo reflexivo; analiza al detalle hechos, datos\ny problemas. Trabaja con facilidad con datos o gestionando proyectos complejos. Destaca por simplificar lo\ncomplejo y poner orden en contextos ambiguos o caóticos, para lo cual busca establecer políticas y\nprocedimientos que le den una visión sistémica. Es curioso, analiza a fondo y le gusta desarrollar su propio\npunto de vista o sus teorías basadas en evidencias; usa los datos para apoyar su opinión y minimizar aquello\ncon lo que no está de acuerdo. Observa bien, llega con facilidad a la raíz de un problema y detecta patrones,\nlo que le permite entender lo que pasó y anticipar lo que podría ocurrir. Gracias a su alta concentración,\nmaneja grandes volúmenes de información.\n\n### Relaciones y comunicación\nEs introvertido y necesita tiempo para construir relaciones, siempre basadas en la confianza mutua. No se siente\ncómodo en grupos grandes. Crea relaciones directas, claras y equitativas con superiores y pares. Tiene una alta\ncapacidad de escucha y comprensión, que le permite detectar las necesidades de sus colaboradores. Su\ncomunicación es precisa, técnica y formal, basada en la lógica y los datos; es directo pero no confrontativo.\nPuede centrarse en los datos que se ajustan a su objetivo y dejar de lado otra información válida. Su estilo,\nque a veces parece distante, puede resultar complejo para interlocutores más informales o menos técnicos.\n\n### Calidad, normas y cambio\nBusca la excelencia y dedica tiempo a cumplir con los estándares de calidad; tiende a un enfoque\nperfeccionista. Prefiere procedimientos operativos claros y consistentes y evitar cambios repentinos. Se muestra\nabierto a nuevas ideas, pero en un proceso de cambio necesita tiempo para adaptarse y conocer los detalles que\njustifiquen que el cambio es necesario. Puede ejercer autoridad cuando cuenta con el respaldo de la\norganización y de las reglas, y se siente más cómodo apoyándose en políticas, hechos y procedimientos estándar.\n\n### Toma de decisiones\nDecide apoyándose en la lógica y el proceso; es reflexivo, pensativo y con poca tolerancia a la ambigüedad.\nCauteloso y conservador, recopila y analiza los datos antes de decidir y evalúa riesgos para asegurarse de\nelegir la mejor alternativa, por su alta autoexigencia y deseo de evitar errores. Necesita tiempo, coherencia y\norden en la información. En decisiones que afectan al equipo puede parecer distante, pero mantiene el método,\nla comparación y la objetividad.\n\n### Liderazgo\nLidera de forma directa y lógica; se gana el reconocimiento por su experiencia y pericia técnica. Es exigente\nconsigo mismo y con los demás e indaga hasta el mínimo detalle. Se enfoca más en resolver problemas y desarrollar\nideas, metodologías y procesos que en construir vínculos con el equipo, por lo que puede parecer insensible a las\nnecesidades emocionales de sus colaboradores. Busca desarrollar en su equipo el pensamiento crítico y lógico y la\norientación al método. Es estricto y claro en sus expectativas, y puede frustrarse con personas que percibe poco\nserias o ilógicas. Le cuesta delegar: antes analiza en detalle las competencias del equipo y luego supervisa de\ncerca.\n\n### Motivadores\nProyectos en los que pueda aplicar su pensamiento analítico, manejar muchos datos, concentrarse y desarrollar\nestrategias para mejorar procesos; trabajar solo o en grupos pequeños en tareas de precisión; sentirse útil y\nparte de un proyecto con un alcance claro y responsabilidades definidas; contar con procedimientos, políticas y\ndocumentación claros; un ambiente tranquilo, estable, armonioso y con el mínimo conflicto. Se orienta a\nresultados de forma más estratégica que competitiva, a mediano y largo plazo, y se siente cómodo en culturas\ncolaborativas e integradoras.\n\n### Fuentes de estrés y reacciones\n- **Presión de tiempos y urgencia**: le incomoda que lo presionen para decidir; los cambios de último momento le\n  generan tensión.\n- **Cambios repentinos o de estrategia**: su búsqueda de la solución ideal le crea tensión cuando se requiere\n  urgencia o un cambio de rumbo abrupto.\n- **Conflicto y disputas**: no le gustan los problemas ni las confrontaciones de ningún tipo.\n- **Exposición en grupo**: puede ser reticente a hacer preguntas en público para evitar ser el centro de atención.\n\n### Fortalezas que pueden volverse limitaciones\nPuede concentrarse tanto en la lógica de un argumento que subestime la importancia de construir relaciones; por\nsu orientación lógica puede mostrarse poco empático aun cuando sus respuestas sean correctas; puede dar más\ninformación de la necesaria; su estilo distante puede incomodarle en situaciones sociales exigentes; puede\nexcederse en aplicar políticas y normas; su temor a equivocarse puede inhibir la toma de riesgos y la\nproactividad; y ante un error puede buscar más datos para sostener su postura en lugar de reconocerlo. Su búsqueda\nde calidad puede llevarlo a invertir demasiado tiempo en detalles y afectar los plazos.\n\n### Cómo potenciarlo\nReducir al máximo las urgencias y darle tiempo para recabar información antes de decidir; proponer y explicar los\ncambios con claridad y anticipación; brindarle un entorno de confianza donde pueda exponer sus ideas y\nconclusiones; darle procedimientos y documentación claros y un alcance de responsabilidades bien definido; si\nlidera equipos, que sea en temas vinculados a su especialidad técnica. Su potencial reside en su persistencia para\nconcluir las tareas, su escucha activa y su concentración en el detalle.\n\n## Situación actual\nPercibe que su situación no le exige cambiar su estilo cauteloso de decisión ni su nivel de energía. No está\nhaciendo ajustes significativos (MP 92%): puede ser falta de flexibilidad o que siente que con su estilo natural\ncumple con lo que la situación requiere.\n\n## Autodescripción\n\"Soy una persona algo inquieta, que le gusta mucho el fútbol y la computación. Desea estar cerca de sus afectos y vivir en un equilibrio emocional entre el trabajo y el disfrute de la vida.\"\n"}
+
+ASSISTANT
+He cargado la respuesta del alumno Maximo Zarza para el desafío "Fundamentos del PDA". Aquí están los detalles:
+
+### Respuesta del Alumno
+**Contenido:**
+```
+# Fundamentos teóricos del PDA
+
+El PDA Assessment se apoya en la teoría de la personalidad de William M. Marston (*Emotions of Normal People*, 1928). El modelo es geométrico, esférico y unipolar: cuatro factores independientes, no polos de una misma escala. Cada eje se mide de 0 a 100 por separado.
+
+Las tres proposiciones son la percepción del entorno (favorable o desfavorable), la respuesta del individuo (acercamiento o evitación, nunca neutra) y un quantum de energía relativamente constante. Los cuatro cuadrantes dan origen a Riesgo, Extroversión, Paciencia y Normas.
+
+Lo que el formulario registra son rasgos de superficie: conductas observables y reportables. No infiere rasgos de origen. Eso favorece la fiabilidad, porque no hay que adivinar causas internas. Las teorías de apoyo —autoconcepto de Lecky, autoconsistencia y percepción selectiva— explican por qué, hacia los 16-18 años, la persona ya puede marcar adjetivos de forma estable. El estudio semántico redujo miles de palabras a 86 adjetivos núcleo.
+
+El PDA no mide patologías, inteligencia ni desempeño laboral. Describe el cómo, no si se alcanzan objetivos. No hay perfiles buenos o malos. Confundirlo con un test de aptitud es un error de alcance.
+```
+
+### Desafío
+**Nombre:** Fundamentos teóricos del PDA (modelo de Marston)  
+**Descripción:** Explicá en qué teoría se apoya el PDA Assessment, qué mide y qué no mide, y por qué es una herramienta descriptiva y no evaluativa.
+
+### Rúbrica de Evaluación
+- **Criterios de evaluación (total 10 puntos):**
+  - C1: Identifica la base teórica
+  - C2: Explica los ejes como derivados de los cuadrantes
+  - C3: Distingue rasgos de superficie y de origen
+  - C4: Delimita alcances y límites
+  - C5: Claridad y uso de ejemplos
+
+### PDA del Alumno
+**Perfil Natural:**
+- Riesgo: 3 (bajo)
+- Extroversión: 3 (bajo)
+- Paciencia: 94 (alto)
+- Normas: 100 (alto)
+- Autocontrol: 10 (bajo, emocional)
+
+**Descripción del Perfil Natural:** 
+El alumno es cuidadoso, sistemático, preciso, lógico, predecible, paciente, escéptico, mesurado, reservado, tranquilo, meticuloso, estable, modesto y pacífico.
+
+Si necesitas más información o deseas proceder con la calificación, házmelo saber.
+
+================================================================================
+2026-11-27T22:41:06Z  job=d06d6fe5-85b7-4b43-a3eb-b8fff25e7b59  status=done  phase=resume  approved=true
+--------------------------------------------------------------------------------
+ANSWER
+[APPROVED]
+Appreciation draft ready (id=2, score=6, validation_passed=True). Waiting for human approval.
+
+### Score: 6
+Tu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más profundidad y precisión.
+
+- **Define claramente el eje**: Aunque mencionas que el Riesgo alto se relaciona con el control y los resultados, falta una definición más completa que incluya la proactividad en entornos desfavorables. 
+- **Describí las tendencias**: La descripción del Riesgo bajo como "poca seguridad en sí mismo" es confusa y no refleja correctamente la tendencia. Necesitás incluir los descriptores y la necesidad crítica de dirección explícita. 
+- **Motivadores y consecuencias**: No relacionaste adecuadamente los motivadores de cada tendencia con sus comportamientos. Es importante mencionar cómo el Riesgo bajo evita situaciones de presión y cómo el Riesgo alto busca desafíos.
+
+Para la próxima entrega, te desafío a que profundices en la intensidad del Riesgo y cómo se relaciona con la Toma de Decisiones. Esto enriquecerá tu análisis y te permitirá abordar el tema con mayor claridad.
+
+================================================================================
+2026-11-27T22:41:10Z  job=58801175-009d-487d-ad99-49e15b36332c  status=awaiting_approval
+--------------------------------------------------------------------------------
+USER
+Califica la respuesta del alumno 'maximo_zarza@demo.pda.local' para el desafio 'fundamentos del PDA'
+
+CONTRIBUTION intent_classifier intent
+grade_response: The user is asking to grade a student's response.
+
+CONTRIBUTION supervisor route
+retriever: Cargar el desafío 'fundamentos del PDA', la respuesta del alumno 'maximo_zarza@demo.pda.local' y el PDA desde Postgres. (No hay contexto de calificación disponible, por lo que se debe cargar la información necesaria.)
+
+CONTRIBUTION retriever retrieve
+He cargado la respuesta del alumno Maximo Zarza para el desafío "Fundamentos del PDA". Aquí están los detalles:
+
+### Respuesta del Alumno
+**Contenido:**
+```
+# Fundamentos teóricos del PDA
+
+El PDA Assessment se apoya en la teoría de la personalidad de William M. Marston (*Emotions of Normal People*, 1928). El modelo es geométrico, esférico y unipolar: cuatro factores independientes, no polos de una misma escala. Cada eje se mide de 0 a 100 por separado.
+
+Las tres proposiciones son la percepción del entorno (favorable o desfavorable), la respuesta del individuo (acercamiento o evitación, nunca neutra) y un quantum de energía relativamente constante. Los cuatro cuadrantes dan origen a Riesgo, Extroversión, Paciencia y Normas.
+
+Lo que el formulario registra son rasgos de superficie: conductas observables y reportables. No infiere rasgos de origen. Eso favorece la fiabilidad, porque no hay que adivinar causas internas. Las teorías de apoyo —autoconcepto de Lecky, autoconsistencia y percepción selectiva— explican por qué, hacia los 16-18 años, la persona ya puede marcar adjetivos de forma estable. El estudio semántico redujo miles de palabras a 86 adjetivos núcleo.
+
+El PDA no mide patologías, inteligencia ni desempeño laboral. Describe el cómo, no si se alcanzan objetivos. No hay perfiles buenos o malos. Confundirlo con un test de aptitud es un error de alcance.
+```
+
+### Desafío
+**Nombre:** Fundamentos teóricos del PDA (modelo de Marston)  
+**Descripción:** Explicá en qué teoría se
+
+CONTRIBUTION supervisor route
+style_mapper: Parses REPNA axes from the PDA and builds a ToneBrief from CoachingStyle playbooks. (Context is available but tone brief is missing.)
+
+CONTRIBUTION style_mapper style
+styles=['perfil_receptivo_analitico_estable', 'riesgo_bajo', 'autocontrol_bajo'] axes=R=AxisReading(value=3, band='bajo') E=AxisReading(value=3, band='bajo') P=AxisReading(value=94, band='alto') N=AxisReading(value=100, band='alto') A=AxisReading(value=10, band='bajo')
+
+CONTRIBUTION teacher draft
+score=9
+### Apreciación
+
+¡Excelente trabajo! Has logrado explicar de manera clara y precisa la base teórica del PDA Assessment, mencionando correctamente a William M. Marston y su obra *Emotions of Normal People*. La forma en que presentaste las tres proposiciones del modelo y cómo se relacionan con los cuadrantes es muy efectiva. 
+
+Además, has hecho un buen trabajo al diferenciar entre rasgos de superficie y de origen, lo cual es fundamental para entender la fiabilidad del PDA. También es notable que hayas incluido las teorías de apoyo, como el autoconcepto de Lecky, lo que enriquece tu respuesta y muestra un entendimiento profundo del tema.
+
+Sin embargo, te propongo que en futuras respuestas, puedas incluir ejemplos concretos que ilustren cómo se aplican estos conceptos en situaciones reales. Esto podría ayudar a reforzar tu explicación y hacerla aún más accesible. 
+
+Confío en que seguirás avanzando en tu comprensión de estos temas. Si tienes alguna duda o necesitas más aclaraciones, no dudes en contactarme. ¡Sigue así!
+
+CONTRIBUTION supervisor route
+validator: Verifica que el borrador de la apreciación sea válido. (Se cuenta con un borrador de apreciación y un tono breve.)
+
+CONTRIBUTION validator validation
+ok
+
+CONTRIBUTION synthesizer synthesis
+Appreciation draft ready (id=3, score=9, validation_passed=True). Waiting for human approval.
+
+### Apreciación
+
+¡Excelente trabajo! Has logrado explicar de manera clara y precisa la base teórica del PDA Assessment, mencionando correctamente a William M. Marston y su obra *Emotions of Normal People*. La forma en que presentaste las tres proposiciones del modelo y cómo se relacionan con los cuadrantes es muy efectiva. 
+
+Además, has hecho un buen trabajo al diferenciar entre rasgos de superficie y de origen, lo cual es fundamental para entender la fiabilidad del PDA. También es notable que hayas incluido las teorías de apoyo, como el autoconcepto de Lecky, lo que enriquece tu respuesta y muestra un entendimiento profundo del tema.
+
+Sin embargo, te propongo que en futuras respuestas, puedas incluir ejemplos concretos que ilustren cómo se aplican estos conceptos en situaciones reales. Esto podría ayudar a reforzar tu explicación y hacerla aún más accesible. 
+
+Confío en que seguirás avanzando en tu comprensión de estos temas. Si tienes alguna duda o necesitas más aclaraciones, no dudes en contactarme. ¡Sigue así!
+
+ANSWER
+Appreciation draft ready (id=3, score=9, validation_passed=True). Waiting for human approval.
+
+### Apreciación
+
+¡Excelente trabajo! Has logrado explicar de manera clara y precisa la base teórica del PDA Assessment, mencionando correctamente a William M. Marston y su obra *Emotions of Normal People*. La forma en que presentaste las tres proposiciones del modelo y cómo se relacionan con los cuadrantes es muy efectiva. 
+
+Además, has hecho un buen trabajo al diferenciar entre rasgos de superficie y de origen, lo cual es fundamental para entender la fiabilidad del PDA. También es notable que hayas incluido las teorías de apoyo, como el autoconcepto de Lecky, lo que enriquece tu respuesta y muestra un entendimiento profundo del tema.
+
+Sin embargo, te propongo que en futuras respuestas, puedas incluir ejemplos concretos que ilustren cómo se aplican estos conceptos en situaciones reales. Esto podría ayudar a reforzar tu explicación y hacerla aún más accesible. 
+
+Confío en que seguirás avanzando en tu comprensión de estos temas. Si tienes alguna duda o necesitas más aclaraciones, no dudes en contactarme. ¡Sigue así!
+
+INTERRUPT
+{
+  "type": "approve_appreciation",
+  "reason": "Human must approve the Appreciation before it is marked approved.",
+  "response_id": 2,
+  "appreciation_id": 3,
+  "score": 9,
+  "preview": "### Apreciación\n\n¡Excelente trabajo! Has logrado explicar de manera clara y precisa la base teórica del PDA Assessment, mencionando correctamente a William M. Marston y su obra *Emotions of Normal People*. La forma en que presentaste las tres proposiciones del modelo y cómo se relacionan con los cuadrantes es muy efectiva. \n\nAdemás, has hecho un buen trabajo al diferenciar entre rasgos de superficie y de origen, lo cual es fundamental para entender la fiabilidad del PDA. También es notable que h"
+}
+
+================================================================================
+2026-11-27T22:44:24Z  job=8909af31-1934-43eb-b211-d760bef94212  status=done
+--------------------------------------------------------------------------------
+USER
+que es el nivel de energia de un individuo?'
+
+CONTRIBUTION intent_classifier intent
+semantic_query: El usuario está haciendo una pregunta conceptual sobre el nivel de energía de un individuo en el contexto de la teoría PDA.
+
+CONTRIBUTION rag_direct rag
+El nivel de energía de un individuo se refiere a la cantidad de energía o intensidad que posee para ejecutar su estilo de conducta en un período de tiempo. Este nivel de energía actúa como una fuerza motivacional que influye en las conductas de la persona. Se mide a través de un indicador que se basa en la cantidad de palabras marcadas en un formulario específico, donde una mayor cantidad de palabras indica un mayor nivel de energía disponible. Este indicador refleja tanto la energía física como mental que el individuo tiene para responder a las situaciones que se le presentan (Manual de Analista 2023.pdf).
+
+ANSWER
+El nivel de energía de un individuo se refiere a la cantidad de energía o intensidad que posee para ejecutar su estilo de conducta en un período de tiempo. Este nivel de energía actúa como una fuerza motivacional que influye en las conductas de la persona. Se mide a través de un indicador que se basa en la cantidad de palabras marcadas en un formulario específico, donde una mayor cantidad de palabras indica un mayor nivel de energía disponible. Este indicador refleja tanto la energía física como mental que el individuo tiene para responder a las situaciones que se le presentan (Manual de Analista 2023.pdf).
+
+================================================================================
+2026-11-27T22:46:17Z  job=a1c82aee-46b4-4e11-b489-3579010525d0  status=ok  node=tool_agent  tool_results=1
+--------------------------------------------------------------------------------
+USER
+cuantos estudiantes hay?
+
+ASSISTANT
+tool_calls:
+- list_students
+{}
+
+TOOL list_students
+{"students": [{"id": 1, "first_name": "Agus", "last_name": "De Nicola", "email": "agus_de_nicola@demo.pda.local", "pda": "# PDA de demo: Agus De Nicola\n\nTexto pensado para el campo `User.pda` de una segunda alumna de demo. Es un extracto traducido al español del\nBehavioral Profile Report (PDA International, 05.01.2026); no forma parte del corpus RAG.\n\n## Consistencia\nReporte consistente (\"coherente y consistente\"), válido para interpretar.\n\n## Perfil Natural\nR 96 (alto) · E 87 (alto) · P 0 (bajo) · N 17 (bajo) · A 0 (bajo, emocional).\nIntensidad del eje: R 63% · E 59% · P 34% · N 42% · A 34%.\nToma de decisiones 84% (arriesgado) · Intensidad del perfil 38% (flexibilidad normal) · Energía 37%.\nPerfil de referencia más cercano: Proactivo (100-100-0-0).\n\n## Perfil Adaptado\nR 100 · E 73 · P 7 · N 20 · A 20. Toma de decisiones 82% · Intensidad del perfil 25% (muy flexible) · Energía 39%.\n\n## Comparación\nEquilibrio de energía 55% (equilibrado) · Modificación del perfil 96% (no ajusta su estilo) · Tiempo del formulario 5 min.\n\n## Palabras descriptivas\nActiva, enérgica, influyente, amigable, decidida, segura, emprendedora, persuasiva, dinámica, versátil,\nágil, independiente, persistente, obstinada, determinada.\n\n## Descripción del Perfil Natural\n\n### Orientación a las personas y liderazgo\nTiene un interés extrovertido por las personas y la capacidad de ganarse el respeto y la confianza de perfiles\nmuy diversos. Disfruta la responsabilidad, la autoridad y la iniciativa social que exige un rol de liderazgo.\nLidera de forma integradora y con carisma: empuja hacia los objetivos y busca que se acepte su punto de vista.\nSe acerca a los demás con espontaneidad y usa su confianza, su carisma y sus habilidades interpersonales para\ninfluir y persuadir. Es una gran motivadora, sabe tratar con distintos perfiles, delega con facilidad y muestra\naplomo y seguridad en la mayoría de las situaciones.\n\n### Comunicación e influencia\nSe comunica con un estilo entusiasta y optimista que suele impactar positivamente; se siente cómoda frente a\naudiencias muy diversas y busca una comunicación fluida y frecuente. Responde con rapidez y seguridad a\npreguntas y objeciones. Una vez que forma una opinión, cuesta hacerla cambiar de perspectiva, por lo que a veces\nse la percibe como temperamental. Su ritmo rápido y su estilo conversador pueden limitar la escucha y, en\nocasiones, impedir que otros expresen sus ideas.\n\n### Independencia y forma de trabajo\nFija metas, organiza, proyecta e implementa planes de manera natural, con preferencia por objetivos prácticos y\nrealistas. Es muy independiente: necesita libertad para organizar su día y prefiere guiar a otros antes que\nrecibir instrucciones. Busca cambiar el statu quo mejorando métodos, sistemas, procesos y resultados, y se\norienta a un cambio permanente que le permita progresar. Tiende a tener una visión global y sistémica, por lo\nque puede omitir detalles que no considera relevantes.\n\n### Toma de decisiones y sentido de urgencia\nAsume riesgos con facilidad y tiene un fuerte sentido de urgencia: decide rápido con la información disponible,\napoyándose en experiencias previas e intuición. Es impaciente y tenaz en la búsqueda de objetivos. Rara vez\nsiente indecisión; por el contrario, a veces decide de forma impulsiva o apresurada. Le pueden costar las\ndecisiones impopulares que afecten al equipo.\n\n### Motivadores\nLos desafíos, el contacto con personas, el control de las situaciones, el riesgo, diseñar estrategias para\nlograr resultados, la libertad frente a la rutina y las normas estrictas, y el reconocimiento de sus logros\n(individuales y de equipo). Su principal fortaleza es lograr resultados tangibles motivando a las personas a\nactuar por voluntad propia y no por autoridad. No le motivan el análisis detallado de información, la\nelaboración de informes ni el registro minucioso de datos.\n\n### Fuentes de estrés y reacciones\n- **Ceder el control**: al ser dominante y competitiva, busca la autoridad; entregar el control le genera mucho\n  estrés y puede reaccionar de forma confrontativa y discutidora.\n- **Rechazo o exclusión**: por su fuerte orientación a las personas, puede desmotivarse y sentirse herida ante el\n  rechazo, la desaprobación o la exclusión de un grupo o proyecto; en momentos de mayor sensibilidad puede dejar\n  de lado su estilo cordial y volverse emocional e incluso explosiva.\n- **Demoras, rutina e indecisión**: su urgencia y su búsqueda de variedad hacen que los retrasos, la inactividad,\n  la rutina o tener muchos proyectos de largo plazo la estresen; puede reaccionar con impaciencia y mal humor,\n  tomar decisiones impulsivas y abandonar por frustración.\n- **Control estricto**: se incomoda bajo supervisión cercana y reglas muy rígidas; puede ignorar las normas o\n  buscar la forma de operar por su cuenta.\n\n### Fortalezas que pueden volverse limitaciones\nPuede perder detalles por su mirada global; su estilo enérgico y directo puede incomodar a perfiles más\nintrovertidos; puede apresurarse a anunciar conclusiones salteando pasos del proceso; comprometerse a más de lo\nque puede cumplir; asumir que los demás entienden sin explicar; tomar demasiados frentes y descuidar el\nseguimiento; no escuchar con atención; y presionar o irritarse si percibe que el equipo no rinde lo suficiente.\n\n### Cómo potenciarla\nInvolucrarla activamente y hacerla sentir tenida en cuenta; darle entornos dinámicos y desafiantes con autonomía\ny metas claras de las que pueda hacerse responsable; presentarle la información de forma abierta y dejarla\nopinar; definir con claridad el alcance de su intervención y el impacto de un posible error; ayudarla a notar que\nlos tiempos de los demás no siempre coinciden con los suyos; y reconocer sus logros.\n\n## Situación actual\nNo percibe que su situación requiera cambiar su estilo de decisión ni su nivel de energía. No está haciendo\najustes significativos (MP 96%): puede ser falta de flexibilidad o que no siente necesidad de adaptarse. Como su\nintensidad de perfil no es muy marcada, tendría potencial para adaptarse si el entorno lo requiriera.\n\n## Autodescripción\n\"Creo que soy una persona sobre todo valiente, a veces demasiado. Me arriesgo, creo que siempre puedo, y no\nsiempre es así, pero sigue valiendo la pena intentarlo. Soy emprendedora, inquieta pero calma, con interés de\ndestacar y ser líder natural, basándome en qué hago, no en qué digo. Soy impulsiva, alegre, arriesgada y a veces\ncabeza dura, pero luego reflexiono. Creo que me caracteriza la aventura, los cambios constantes, las relaciones\nsociales y amigos. Los intereses diversos en lo que pasa en el mundo, en el mercado, y el riesgo. Soy muy\nautónoma, madura y segura de mí misma.\"\n"}, {"id": 2, "first_name": "Maximo", "last_name": "Zarza", "email": "maximo_zarza@demo.pda.local", "pda": "# PDA de demo: Maximo Zarza\n\nTexto pensado para el campo `User.pda` del alumno de demo. Es un extracto del Reporte de Perfil Conductual\n(PDA International, 08.11.2023); no forma parte del corpus RAG.\n\n## Consistencia\nReporte consistente (\"coherente y consistente\"), válido para interpretar.\n\n## Perfil Natural\nR 3 (bajo) · E 3 (bajo) · P 94 (alto) · N 100 (alto) · A 10 (bajo, emocional).\nIntensidad del eje: R 28% · E 28% · P 70% · N 74% · A 32%.\nToma de decisiones 12% (cauteloso) · Intensidad del perfil 49% (flexibilidad normal) · Energía 35%.\nPerfil de referencia más cercano: Receptivo (0-0-100-100).\n\n## Perfil Adaptado\nR 22 · E 0 · P 86 · N 92 · A 16. Toma de decisiones 13% · Intensidad del perfil 55% (flexibilidad normal) · Energía 35%.\n\n## Comparación\nEquilibrio de energía 50% (equilibrado) · Modificación del perfil 92% (no ajusta su estilo) · Tiempo del formulario 7 min.\n\n## Palabras descriptivas\nCuidadoso, sistemático, preciso, lógico, predecible, paciente, escéptico, mesurado, reservado, tranquilo,\nmeticuloso, estable, modesto, pacífico, pregunta por qué y cómo.\n\n## Descripción del Perfil Natural\n\n### Lectura por eje\n- **Riesgo (bajo)**: persona amable y no confrontativa; prefiere no asumir riesgos. Le motivan los ambientes\n  libres de tensiones y confrontaciones; suele mostrarse reservado y cauteloso.\n- **Extroversión (baja)**: más bien reservado y discreto. Interactúa sin dificultad, pero prefiere trabajar solo\n  o en grupos pequeños. Transmite autosuficiencia y escepticismo.\n- **Paciencia (alta)**: tranquilo y paciente, motivado por la seguridad, la consistencia y el foco en las\n  prioridades. Le incomoda la inconsistencia y puede frustrarse ante la urgencia. Es amable, llevadero y cálido;\n  no le incomoda la rutina.\n- **Normas (alta)**: metódico y exacto; disfruta del orden, los contextos bien definidos y el cumplimiento de\n  normas y políticas. Detallista, con tendencia a la perfección y la precisión; abierto a las ideas de otros,\n  cortés y cooperativo.\n- **Autocontrol (bajo)**: emotivo y emocional; suele guiarse por sus sentimientos al decidir y muestra y comparte\n  lo que siente, también al gestionar equipos.\n\n### Pensamiento y forma de trabajo\nTiene un pensamiento sistemático, lógico y analítico, con un estilo reflexivo; analiza al detalle hechos, datos\ny problemas. Trabaja con facilidad con datos o gestionando proyectos complejos. Destaca por simplificar lo\ncomplejo y poner orden en contextos ambiguos o caóticos, para lo cual busca establecer políticas y\nprocedimientos que le den una visión sistémica. Es curioso, analiza a fondo y le gusta desarrollar su propio\npunto de vista o sus teorías basadas en evidencias; usa los datos para apoyar su opinión y minimizar aquello\ncon lo que no está de acuerdo. Observa bien, llega con facilidad a la raíz de un problema y detecta patrones,\nlo que le permite entender lo que pasó y anticipar lo que podría ocurrir. Gracias a su alta concentración,\nmaneja grandes volúmenes de información.\n\n### Relaciones y comunicación\nEs introvertido y necesita tiempo para construir relaciones, siempre basadas en la confianza mutua. No se siente\ncómodo en grupos grandes. Crea relaciones directas, claras y equitativas con superiores y pares. Tiene una alta\ncapacidad de escucha y comprensión, que le permite detectar las necesidades de sus colaboradores. Su\ncomunicación es precisa, técnica y formal, basada en la lógica y los datos; es directo pero no confrontativo.\nPuede centrarse en los datos que se ajustan a su objetivo y dejar de lado otra información válida. Su estilo,\nque a veces parece distante, puede resultar complejo para interlocutores más informales o menos técnicos.\n\n### Calidad, normas y cambio\nBusca la excelencia y dedica tiempo a cumplir con los estándares de calidad; tiende a un enfoque\nperfeccionista. Prefiere procedimientos operativos claros y consistentes y evitar cambios repentinos. Se muestra\nabierto a nuevas ideas, pero en un proceso de cambio necesita tiempo para adaptarse y conocer los detalles que\njustifiquen que el cambio es necesario. Puede ejercer autoridad cuando cuenta con el respaldo de la\norganización y de las reglas, y se siente más cómodo apoyándose en políticas, hechos y procedimientos estándar.\n\n### Toma de decisiones\nDecide apoyándose en la lógica y el proceso; es reflexivo, pensativo y con poca tolerancia a la ambigüedad.\nCauteloso y conservador, recopila y analiza los datos antes de decidir y evalúa riesgos para asegurarse de\nelegir la mejor alternativa, por su alta autoexigencia y deseo de evitar errores. Necesita tiempo, coherencia y\norden en la información. En decisiones que afectan al equipo puede parecer distante, pero mantiene el método,\nla comparación y la objetividad.\n\n### Liderazgo\nLidera de forma directa y lógica; se gana el reconocimiento por su experiencia y pericia técnica. Es exigente\nconsigo mismo y con los demás e indaga hasta el mínimo detalle. Se enfoca más en resolver problemas y desarrollar\nideas, metodologías y procesos que en construir vínculos con el equipo, por lo que puede parecer insensible a las\nnecesidades emocionales de sus colaboradores. Busca desarrollar en su equipo el pensamiento crítico y lógico y la\norientación al método. Es estricto y claro en sus expectativas, y puede frustrarse con personas que percibe poco\nserias o ilógicas. Le cuesta delegar: antes analiza en detalle las competencias del equipo y luego supervisa de\ncerca.\n\n### Motivadores\nProyectos en los que pueda aplicar su pensamiento analítico, manejar muchos datos, concentrarse y desarrollar\nestrategias para mejorar procesos; trabajar solo o en grupos pequeños en tareas de precisión; sentirse útil y\nparte de un proyecto con un alcance claro y responsabilidades definidas; contar con procedimientos, políticas y\ndocumentación claros; un ambiente tranquilo, estable, armonioso y con el mínimo conflicto. Se orienta a\nresultados de forma más estratégica que competitiva, a mediano y largo plazo, y se siente cómodo en culturas\ncolaborativas e integradoras.\n\n### Fuentes de estrés y reacciones\n- **Presión de tiempos y urgencia**: le incomoda que lo presionen para decidir; los cambios de último momento le\n  generan tensión.\n- **Cambios repentinos o de estrategia**: su búsqueda de la solución ideal le crea tensión cuando se requiere\n  urgencia o un cambio de rumbo abrupto.\n- **Conflicto y disputas**: no le gustan los problemas ni las confrontaciones de ningún tipo.\n- **Exposición en grupo**: puede ser reticente a hacer preguntas en público para evitar ser el centro de atención.\n\n### Fortalezas que pueden volverse limitaciones\nPuede concentrarse tanto en la lógica de un argumento que subestime la importancia de construir relaciones; por\nsu orientación lógica puede mostrarse poco empático aun cuando sus respuestas sean correctas; puede dar más\ninformación de la necesaria; su estilo distante puede incomodarle en situaciones sociales exigentes; puede\nexcederse en aplicar políticas y normas; su temor a equivocarse puede inhibir la toma de riesgos y la\nproactividad; y ante un error puede buscar más datos para sostener su postura en lugar de reconocerlo. Su búsqueda\nde calidad puede llevarlo a invertir demasiado tiempo en detalles y afectar los plazos.\n\n### Cómo potenciarlo\nReducir al máximo las urgencias y darle tiempo para recabar información antes de decidir; proponer y explicar los\ncambios con claridad y anticipación; brindarle un entorno de confianza donde pueda exponer sus ideas y\nconclusiones; darle procedimientos y documentación claros y un alcance de responsabilidades bien definido; si\nlidera equipos, que sea en temas vinculados a su especialidad técnica. Su potencial reside en su persistencia para\nconcluir las tareas, su escucha activa y su concentración en el detalle.\n\n## Situación actual\nPercibe que su situación no le exige cambiar su estilo cauteloso de decisión ni su nivel de energía. No está\nhaciendo ajustes significativos (MP 92%): puede ser falta de flexibilidad o que siente que con su estilo natural\ncumple con lo que la situación requiere.\n\n## Autodescripción\n\"Soy una persona algo inquieta, que le gusta mucho el fútbol y la computación. Desea estar cerca de sus afectos y vivir en un equilibrio emocional entre el trabajo y el disfrute de la vida.\"\n"}]}
+
+ASSISTANT
+Hay un total de 2 estudiantes que tienen un informe PDA no vacío.
+
+================================================================================
+2026-11-27T22:46:17Z  job=a1c82aee-46b4-4e11-b489-3579010525d0  status=done
+--------------------------------------------------------------------------------
+USER
+cuantos estudiantes hay?
+
+CONTRIBUTION intent_classifier intent
+tool_query: User is asking for a list of students.
+
+CONTRIBUTION tool_agent tool
+Hay un total de 2 estudiantes que tienen un informe PDA no vacío.
+
+ANSWER
+Hay un total de 2 estudiantes que tienen un informe PDA no vacío.
 

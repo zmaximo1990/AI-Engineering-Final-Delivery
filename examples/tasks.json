@@ -1,42 +1,52 @@
 [
     {
-      "job_id": "17779f48-48a8-4b2d-9b7d-efd00d8953d4",
-      "status": "AWAITING_APPROVAL",
-      "question": "Califica la respuesta del 'agus_de_nicola@demo.pda.local' para el desafio 'eje del riesgo'",
-      "result": "",
-      "error": "",
-      "interrupt": "{\"type\": \"approve_appreciation\", \"reason\": \"Human must approve the Appreciation before it is marked approved.\", \"response_id\": 5, \"appreciation_id\": 3, \"score\": 6, \"preview\": \"### Score: 6\\nTu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más claridad y precisión.\\n\\n- **Define el eje**: Asegúrate de incluir la idea de proactividad en entornos desfavorables. Esto es fundamental para entender el Eje del Riesgo.\\n- **Lectura por tendencia**: Aunque mencionas características del Riesgo alto y bajo, es importante que evites confundir Riesgo bajo con falta de seguridad. Recuerda que no se trata de autoestima, sino de un enfoqu\"}",
-      "created_at": "2026-11-27T21:50:06Z",
-      "updated_at": "2026-11-27T21:50:35Z"
-    },
-    {
-      "job_id": "2034d327-0f98-408d-ab4d-fbaeee3fc06a",
+      "job_id": "a1c82aee-46b4-4e11-b489-3579010525d0",
       "status": "DONE",
-      "question": "Califica la respuesta del alumno 'maximo_zarza@demo.pda.local' para el desafio 'fundamentos del PDA'",
-      "result": "",
-      "error": "Response 2 already has an appreciation (id=2, score=9) waiting for approval. No new grade was generated.",
-      "interrupt": "",
-      "created_at": "2026-11-27T21:47:53Z",
-      "updated_at": "2026-11-27T21:47:58Z"
-    },
-    {
-      "job_id": "69ace8f1-9d28-4d97-8dca-60c5cd5f10f9",
-      "status": "DONE",
-      "question": "que es el nivel de energia de un individuo?'",
-      "result": "El nivel de energía de un individuo se refiere a la cantidad de energía o intensidad que posee para ejecutar su estilo de conducta en un período de tiempo. Este nivel de energía actúa como una fuerza motivacional que influye en las conductas de la persona. Se mide a través de un indicador que se basa en la cantidad de palabras marcadas en un formulario específico, donde una mayor cantidad de palabras indica un mayor nivel de energía disponible. Este indicador refleja tanto la energía física como mental del individuo, lo que le permite responder a las situaciones que se le presentan (Manual de Analista 2023.pdf).",
-      "error": "",
-      "interrupt": "",
-      "created_at": "2026-11-27T20:53:38Z",
-      "updated_at": "2026-11-27T20:53:44Z"
-    },
-    {
-      "job_id": "62fedcf0-7b55-45bb-b5a2-40b89f3062b7",
-      "status": "DONE",
-      "question": "cuantos estudiantes hay?'",
+      "question": "cuantos estudiantes hay?",
       "result": "Hay un total de 2 estudiantes que tienen un informe PDA no vacío.",
       "error": "",
       "interrupt": "",
-      "created_at": "2026-11-27T20:51:29Z",
-      "updated_at": "2026-11-27T20:51:32Z"
+      "created_at": "2026-11-27T22:46:14Z",
+      "updated_at": "2026-11-27T22:46:17Z"
+    },
+    {
+      "job_id": "8909af31-1934-43eb-b211-d760bef94212",
+      "status": "DONE",
+      "question": "que es el nivel de energia de un individuo?'",
+      "result": "El nivel de energía de un individuo se refiere a la cantidad de energía o intensidad que posee para ejecutar su estilo de conducta en un período de tiempo. Este nivel de energía actúa como una fuerza motivacional que influye en las conductas de la persona. Se mide a través de un indicador que se basa en la cantidad de palabras marcadas en un formulario específico, donde una mayor cantidad de palabras indica un mayor nivel de energía disponible. Este indicador refleja tanto la energía física como mental que el individuo tiene para responder a las situaciones que se le presentan (Manual de Analista 2023.pdf).",
+      "error": "",
+      "interrupt": "",
+      "created_at": "2026-11-27T22:44:19Z",
+      "updated_at": "2026-11-27T22:44:24Z"
+    },
+    {
+      "job_id": "58801175-009d-487d-ad99-49e15b36332c",
+      "status": "AWAITING_APPROVAL",
+      "question": "Califica la respuesta del alumno 'maximo_zarza@demo.pda.local' para el desafio 'fundamentos del PDA'",
+      "result": "",
+      "error": "",
+      "interrupt": "{\"type\": \"approve_appreciation\", \"reason\": \"Human must approve the Appreciation before it is marked approved.\", \"response_id\": 2, \"appreciation_id\": 3, \"score\": 9, \"preview\": \"### Apreciación\\n\\n¡Excelente trabajo! Has logrado explicar de manera clara y precisa la base teórica del PDA Assessment, mencionando correctamente a William M. Marston y su obra *Emotions of Normal People*. La forma en que presentaste las tres proposiciones del modelo y cómo se relacionan con los cuadrantes es muy efectiva. \\n\\nAdemás, has hecho un buen trabajo al diferenciar entre rasgos de superficie y de origen, lo cual es fundamental para entender la fiabilidad del PDA. También es notable que h\"}",
+      "created_at": "2026-11-27T22:40:41Z",
+      "updated_at": "2026-11-27T22:41:10Z"
+    },
+    {
+      "job_id": "d06d6fe5-85b7-4b43-a3eb-b8fff25e7b59",
+      "status": "DONE",
+      "question": "Califica la respuesta del 'agus_de_nicola@demo.pda.local' para el desafio 'eje del riesgo'",
+      "result": "[APPROVED]\nAppreciation draft ready (id=2, score=6, validation_passed=True). Waiting for human approval.\n\n### Score: 6\nTu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más profundidad y precisión.\n\n- **Define claramente el eje**: Aunque mencionas que el Riesgo alto se relaciona con el control y los resultados, falta una definición más completa que incluya la proactividad en entornos desfavorables. \n- **Describí las tendencias**: La descripción del Riesgo bajo como \"poca seguridad en sí mismo\" es confusa y no refleja correctamente la tendencia. Necesitás incluir los descriptores y la necesidad crítica de dirección explícita. \n- **Motivadores y consecuencias**: No relacionaste adecuadamente los motivadores de cada tendencia con sus comportamientos. Es importante mencionar cómo el Riesgo bajo evita situaciones de presión y cómo el Riesgo alto busca desafíos.\n\nPara la próxima entrega, te desafío a que profundices en la intensidad del Riesgo y cómo se relaciona con la Toma de Decisiones. Esto enriquecerá tu análisis y te permitirá abordar el tema con mayor claridad.",
+      "error": "",
+      "interrupt": "",
+      "created_at": "2026-11-27T22:37:02Z",
+      "updated_at": "2026-11-27T22:41:06Z"
+    },
+    {
+      "job_id": "9e031235-d491-41ef-beb1-fa79bb2c960e",
+      "status": "AWAITING_APPROVAL",
+      "question": "Corregí la respuesta id 10 del alumno según la rúbrica del desafío.",
+      "result": "",
+      "error": "",
+      "interrupt": "{\"type\": \"approve_appreciation\", \"reason\": \"Human must approve the Appreciation before it is marked approved.\", \"response_id\": 10, \"appreciation_id\": 1, \"score\": 9, \"preview\": \"### Apreciación\\n\\n¡Excelente trabajo! Has demostrado una comprensión clara del Eje de la Paciencia y sus diferentes tendencias. Tu definición inicial es precisa y refleja bien la idea de receptividad en un entorno favorable. Además, has logrado distinguir claramente entre las tendencias baja y alta, lo que es fundamental para entender cómo se manifiestan en el comportamiento de las personas.\\n\\nMe gusta cómo has descrito los motivadores y lo que evita cada tendencia. Has captado la esencia de la ne\"}",
+      "created_at": "2026-11-27T22:28:27Z",
+      "updated_at": "2026-11-27T22:29:05Z"
     }
   ]
