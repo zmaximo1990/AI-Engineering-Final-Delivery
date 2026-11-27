@@ -23,8 +23,6 @@ Intents:
 - tool_query: needs database lookup (students, responses, challenges, coaching styles lists).
 - grade_response: grade / correct / appreciate a student's ChallengeResponse.
 
-If the user mentions a numeric response id (e.g. response 3, ChallengeResponse #2),
-set response_id to that integer for grade_response.
 Prefer grade_response when the user asks to calificar / corregir / grade / appreciate.
 Prefer tool_query for listar / list / mostrar estudiantes / respuestas pendientes.
 Otherwise semantic_query.
@@ -34,34 +32,27 @@ _RESPONSE_ID = re.compile(
     r"(?:response|respuesta|challenge\s*response)\s*(?:id\s*)?#?\s*(\d+)",
     re.IGNORECASE,
 )
-_BARE_ID = re.compile(r"\bid\s*[:=]?\s*(\d+)\b", re.IGNORECASE)
 
 
 def _heuristic_intent(question: str) -> IntentClassification:
     q = question.lower()
-    rid = None
-    match = _RESPONSE_ID.search(question) or _BARE_ID.search(question)
-    if match:
-        rid = int(match.group(1))
+    names_response = _RESPONSE_ID.search(question) is not None
 
     grade_words = ("calific", "correg", "grade", "appreciate", "devoluci", "feedback al alumno")
     tool_words = ("listar", "lista", "mostrar estudiante", "sin appreciation", "pending", "pendiente")
-    if any(w in q for w in grade_words) or (rid is not None and "response" in q):
+    if any(w in q for w in grade_words) or names_response:
         return IntentClassification(
             intent=Intent.GRADE_RESPONSE,
-            reason="Heuristic: grading keywords or response id",
-            response_id=rid,
+            reason="Heuristic: grading keywords or a named response",
         )
     if any(w in q for w in tool_words):
         return IntentClassification(
             intent=Intent.TOOL_QUERY,
             reason="Heuristic: database listing keywords",
-            response_id=rid,
         )
     return IntentClassification(
         intent=Intent.SEMANTIC_QUERY,
         reason="Heuristic: default conceptual query",
-        response_id=rid,
     )
 
 
@@ -86,22 +77,12 @@ def make_intent_classifier(get_model: Callable[[], BaseChatModel]):
             parsed = IntentClassification(
                 intent=parsed.intent,
                 reason=f"{parsed.reason} ({public_error(exc)})",
-                response_id=parsed.response_id,
             )
 
-        # Prefer explicit id in the question text.
-        match = _RESPONSE_ID.search(question) or _BARE_ID.search(question)
-        response_id = parsed.response_id
-        if match:
-            response_id = int(match.group(1))
-        if state.get("response_id") and not response_id:
-            response_id = state.get("response_id")
-
         intent = parsed.intent.value if isinstance(parsed.intent, Intent) else str(parsed.intent)
-        logger.info("Intent=%s response_id=%s", intent, response_id)
+        logger.info("Intent=%s", intent)
         return {
             "intent": intent,
-            "response_id": response_id,
             "contributions": [
                 {
                     "agent": "intent_classifier",

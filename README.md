@@ -120,7 +120,7 @@ sequenceDiagram
 
 ## Intent classifier + tools
 
-El classifier (structured output + heurística de respaldo) elige el intent.
+El classifier (structured output + heurística de respaldo) solo elige el intent. El id de la respuesta lo resuelve el retriever con `get_grade_context`.
 
 Tools Postgres: `list_students`, `get_student`, `get_response`, `list_responses`, `get_challenge`, `list_coaching_styles`, `get_coaching_style`.
 

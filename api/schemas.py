@@ -36,10 +36,6 @@ class IntentClassification(BaseModel):
 
     intent: Intent
     reason: str = Field(..., min_length=1)
-    response_id: int | None = Field(
-        default=None,
-        description="ChallengeResponse id when grading, if mentioned.",
-    )
 
 
 class SupervisorDecision(BaseModel):

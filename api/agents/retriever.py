@@ -21,13 +21,14 @@ SYSTEM_PROMPT = """\
 You load grading context from Postgres. You have one tool: get_grade_context.
 
 Order:
-1. Read the user request and copy only values that are written there:
+1. If Known response_id is an integer, pass that response_id. It came from the initial state or a previous load, not from reading the request.
+2. If Known response_id is none, copy only values written in the user request:
    - response_id if a response id is present, otherwise user_id or email
    - challenge_id or the challenge name fragment, when the request names a challenge
-2. Call get_grade_context once with those values. Do not invent ids. Do not pick the first row of a list.
-3. If the tool returns not_found, ambiguous, or user_mismatch, stop and say so. Do not call the tool again with a different student.
+   Do not invent ids.
+3. Call get_grade_context once with those values. Do not pick the first row of a list.
+4. If the tool returns not_found, ambiguous, or user_mismatch, stop and say so. Do not call the tool again with a different student.
 
-If Known response_id is an integer, pass that response_id. It is already identified.
 Do not invent rubric or PDA text.
 """
 
