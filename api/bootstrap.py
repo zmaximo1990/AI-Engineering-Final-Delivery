@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import logging
-import re
 from pathlib import Path
 from typing import Any
 
@@ -57,26 +56,64 @@ def _load_users_from_csv() -> list[tuple[str, str, str, str]]:
     return rows
 
 
-def _demo_response_body(challenge_name: str, user_name: str) -> str:
-    return (
-        f"# Respuesta de demo — {challenge_name}\n\n"
-        f"Estudiante: {user_name}\n\n"
-        "## Interpretación\n\n"
-        "El eje se interpreta según los umbrales del Manual de Analista "
-        "(bajo 0–33, situacional 34–66, alto 67–100). "
-        "En el Perfil Natural se observa la tendencia dominante y se contrastan "
-        "intensidad del eje e indicadores situacionales.\n\n"
-        "## Evidencia\n\n"
-        "- Se cita el nivel del eje y su intensidad.\n"
-        "- Se distingue Perfil Natural vs Adaptado.\n"
-        "- Se evita extrapolar ética u honestidad.\n"
-    )
+def _read_csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        logger.warning("CSV missing: %s", path)
+        return []
+    with path.open(encoding="utf-8", newline="") as handle:
+        return [dict(row) for row in csv.DictReader(handle)]
+
+
+def _load_challenges_from_csv() -> list[tuple[str, str, str, str]]:
+    """Return rubric filename, description, challenge name, and rubric body."""
+    rows: list[tuple[str, str, str, str]] = []
+    for raw in _read_csv_rows(settings.challenges_csv):
+        rubric_name = Path((raw.get("rubric") or "").strip()).name
+        description = (raw.get("description") or "").strip()
+        if not rubric_name or not description:
+            logger.warning("Skipping challenge row missing rubric or description")
+            continue
+        rubric_path = settings.rubrics_dir / rubric_name
+        if not rubric_path.is_file():
+            logger.warning("Rubric file missing: %s", rubric_path)
+            continue
+        raw_text = rubric_path.read_text(encoding="utf-8")
+        front, body = _strip_frontmatter(raw_text)
+        title = str(front.get("title") or rubric_path.stem).strip()
+        name = title[:200] or rubric_path.stem
+        rows.append((rubric_name, description, name, body.strip() or raw_text))
+    return rows
+
+
+def _load_responses_from_csv() -> list[tuple[str, str, str]]:
+    """Return email, rubric filename, and response body. Skips duplicate pairs."""
+    rows: list[tuple[str, str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for raw in _read_csv_rows(settings.responses_csv):
+        email = (raw.get("user") or "").strip()
+        rubric_name = Path((raw.get("challenge") or "").strip()).name
+        response_name = Path((raw.get("response") or "").strip()).name
+        if not email or not rubric_name or not response_name:
+            logger.warning("Skipping response row missing user, challenge, or response")
+            continue
+        key = (email, rubric_name)
+        if key in seen:
+            logger.warning("Skipping duplicate response for %s / %s", email, rubric_name)
+            continue
+        response_path = settings.responses_dir / response_name
+        if not response_path.is_file():
+            logger.warning("Response file missing for %s: %s", email, response_path)
+            continue
+        seen.add(key)
+        rows.append((email, rubric_name, response_path.read_text(encoding="utf-8")))
+    return rows
 
 
 async def seed_domain() -> dict[str, int]:
     """Load users, challenges, coaching styles, and responses if DB is empty."""
     logger.info("Seeding domain")
     await create_tables()
+    logger.info("Tables created")
     counts = {
         "users": 0,
         "challenges": 0,
@@ -87,9 +124,11 @@ async def seed_domain() -> dict[str, int]:
     async with session_scope() as session:
         existing_users = (await session.execute(select(User.id))).scalars().all()
         existing_challenges = (await session.execute(select(Challenge.id))).scalars().all()
+        existing_responses = (await session.execute(select(ChallengeResponse.id))).scalars().all()
         existing_styles = (await session.execute(select(CoachingStyle.id))).scalars().all()
 
         if not existing_styles:
+            logger.info("Seeding coaching styles")
             for path in sorted(settings.coaching_styles_dir.glob("*.md")):
                 if path.name.lower() == "readme.md":
                     continue
@@ -117,6 +156,7 @@ async def seed_domain() -> dict[str, int]:
                 counts["coaching_styles"] += 1
 
         if not existing_users:
+            logger.info("Seeding users")
             for first, last, email, pda_text in _load_users_from_csv():
                 session.add(
                     User(
@@ -128,29 +168,18 @@ async def seed_domain() -> dict[str, int]:
                 )
                 counts["users"] += 1
 
+        challenge_rows: list[tuple[str, str, str, str]] = []
+        if not existing_challenges or not existing_responses:
+            challenge_rows = _load_challenges_from_csv()
+
         if not existing_challenges:
-            rubric_files = sorted(
-                p
-                for p in settings.rubrics_dir.glob("*.md")
-                if p.name.lower() != "readme.md"
-            )
-            limit = settings.fixtures_challenges_count
-            for path in rubric_files[:limit]:
-                raw = path.read_text(encoding="utf-8")
-                front, body = _strip_frontmatter(raw)
-                title = str(front.get("title") or path.stem)
-                theme = str(front.get("theme") or path.stem)
-                name = re.sub(r"[^a-zA-Z0-9_\- ]+", "", title).strip() or theme
-                description = (
-                    f"Desafío práctico: {title}.\n\n"
-                    f"Tema: {theme}.\n"
-                    "Respondé en markdown interpretando el concepto con evidencia del Manual."
-                )
+            logger.info("Seeding challenges")
+            for _rubric_name, description, name, rubric_body in challenge_rows:
                 session.add(
                     Challenge(
-                        name=name[:200],
+                        name=name,
                         description=description,
-                        rubric=body.strip() or raw,
+                        rubric=rubric_body,
                     )
                 )
                 counts["challenges"] += 1
@@ -159,21 +188,39 @@ async def seed_domain() -> dict[str, int]:
 
         users = list((await session.execute(select(User))).scalars().all())
         challenges = list((await session.execute(select(Challenge))).scalars().all())
-        existing_responses = (await session.execute(select(ChallengeResponse.id))).scalars().all()
         if not existing_responses and users and challenges:
-            for challenge in challenges:
-                for user in users:
-                    session.add(
-                        ChallengeResponse(
-                            body=_demo_response_body(
-                                challenge.name,
-                                f"{user.first_name} {user.last_name}",
-                            ),
-                            challenge_id=challenge.id,
-                            user_id=user.id,
-                        )
+            logger.info("Seeding responses")
+            by_email = {user.email: user for user in users}
+            by_name = {challenge.name: challenge for challenge in challenges}
+            by_rubric: dict[str, Challenge] = {}
+            for rubric_name, _description, name, _body in challenge_rows:
+                challenge = by_name.get(name)
+                if challenge is None:
+                    logger.warning(
+                        "Challenge %s not in database for rubric %s",
+                        name,
+                        rubric_name,
                     )
-                    counts["responses"] += 1
+                    continue
+                by_rubric[rubric_name] = challenge
+            for email, rubric_name, body in _load_responses_from_csv():
+                user = by_email.get(email)
+                challenge = by_rubric.get(rubric_name)
+                if user is None or challenge is None:
+                    logger.warning(
+                        "Skipping response; unknown user or challenge: %s / %s",
+                        email,
+                        rubric_name,
+                    )
+                    continue
+                session.add(
+                    ChallengeResponse(
+                        body=body,
+                        challenge_id=challenge.id,
+                        user_id=user.id,
+                    )
+                )
+                counts["responses"] += 1
 
     logger.info("Domain bootstrap counts=%s", counts)
     return counts

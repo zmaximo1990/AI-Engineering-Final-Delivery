@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     default_provider: str = Field(default="openai", validation_alias="LLM_PROVIDER")
 
     database_url: str = Field(
-        default="postgresql+asyncpg://pda:pda@localhost:5433/pda_mentor",
+        default="postgresql+asyncpg://pda:pda@localhost:5433/pda_teacher",
         validation_alias="DATABASE_URL",
     )
     redis_url: str = Field(default="redis://localhost:6381/0", validation_alias="REDIS_URL")
@@ -49,7 +49,6 @@ class Settings(BaseSettings):
         validation_alias="PHOENIX_COLLECTOR_ENDPOINT",
     )
 
-    fixtures_challenges_count: int = Field(default=3, validation_alias="FIXTURES_CHALLENGES_COUNT")
     rag_index_coaching_styles: bool = Field(
         default=False,
         validation_alias="RAG_INDEX_COACHING_STYLES",
@@ -118,11 +117,6 @@ class Settings(BaseSettings):
             path = PROJECT_DIR / path
         return path
 
-    @field_validator("fixtures_challenges_count")
-    @classmethod
-    def _challenges_bounds(cls, value: int) -> int:
-        return min(16, max(1, value))
-
     @field_validator("style_mapper_max_playbooks")
     @classmethod
     def _playbooks_floor(cls, value: int) -> int:
@@ -177,6 +171,18 @@ class Settings(BaseSettings):
     @property
     def users_csv(self) -> Path:
         return self.data_dir / "users.csv"
+
+    @property
+    def challenges_csv(self) -> Path:
+        return self.data_dir / "challenges.csv"
+
+    @property
+    def responses_csv(self) -> Path:
+        return self.data_dir / "responses.csv"
+
+    @property
+    def responses_dir(self) -> Path:
+        return self.data_dir / "responses"
 
 
 @lru_cache

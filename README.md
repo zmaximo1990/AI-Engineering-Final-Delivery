@@ -90,7 +90,7 @@ api/                 # FastAPI + agents + RAG + jobs
   rag/               # extraction, chunking, ingest, vectorstore, retriever
   tools/             # domain + search_knowledge
 app/                 # frontend placeholder
-data/                # theory, rubrics (desafío + cómo calificarlo), coaching_styles, pdas, users.csv
+data/                # theory, rubrics, coaching_styles, pdas, responses, users.csv, challenges.csv, responses.csv
 scripts/             # sample_mixed_intents, evaluate_rag
 docker-compose.yml
 ```
@@ -99,10 +99,10 @@ docker-compose.yml
 
 Al arrancar `api`, si la DB/índice están vacíos:
 
-- `data/rubrics/` es el catálogo de desafíos posibles del dominio (un `.md` por tema). Cada archivo define el desafío y las instrucciones para calificar una respuesta del mismo (criterios, niveles y errores frecuentes); ese cuerpo queda en `Challenge.rubric`. El bootstrap materializa hasta `FIXTURES_CHALLENGES_COUNT` (default 3) como filas `Challenge`.
+- `data/rubrics/` es el catálogo de desafíos (un `.md` por tema: consigna implícita en el objetivo y criterios para calificar). `data/challenges.csv` lista los 16 archivos; el bootstrap guarda el `title` del frontmatter en `Challenge.name`, la columna `description` en `Challenge.description` y el cuerpo del markdown en `Challenge.rubric`.
 - Un `CoachingStyle` por `data/coaching_styles/*.md`.
 - Users desde `data/users.csv`; `User.pda` es el markdown de `data/pdas/<archivo>` indicado en la columna `pda`.
-- 1 `ChallengeResponse` por par challenge × user.
+- `ChallengeResponse` desde `data/responses.csv`: email, archivo de rúbrica y markdown en `data/responses/`. Cubre a los dos usuarios en las rúbricas 01 a 05 con respuestas mixtas para el mismo desafío; el resto de los desafíos queda sin respuesta.
 - Ingest Chroma: `theory` siempre; `coaching_styles` solo si `RAG_INDEX_COACHING_STYLES=true`.
 
 ## Setup / Docker
@@ -203,14 +203,13 @@ LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). L
 
 | Variable | Default | Rol |
 |----------|---------|-----|
-| `DATABASE_URL` | `postgresql+asyncpg://pda:pda@localhost:5433/pda_mentor` | Postgres dominio + checkpoints |
+| `DATABASE_URL` | `postgresql+asyncpg://pda:pda@localhost:5433/pda_teacher` | Postgres dominio + checkpoints |
 | `REDIS_URL` | `redis://localhost:6381/0` | JobStore |
 | `CHROMA_HOST` / `CHROMA_PORT` | localhost / 8001 | Vector store |
 | `CHROMA_COLLECTION` | `pda_theory` | Colección |
 | `LLM_PROVIDER` | openai | Chat model |
 | `OPENAI_API_KEY` | — | Chat + embeddings |
 | `LANGSMITH_API_KEY` | — | Tracing |
-| `FIXTURES_CHALLENGES_COUNT` | 3 (max 16) | Cuántos desafíos de `data/rubrics/` se seedean |
 | `RAG_INDEX_COACHING_STYLES` | **false** | Indexar playbooks para semantic_query |
 | `STYLE_MAPPER_MAX_PLAYBOOKS` | 3 | Tope de estilos al calificar |
 | `MAX_SUPERVISOR_STEPS` | 8 | Tope del supervisor |

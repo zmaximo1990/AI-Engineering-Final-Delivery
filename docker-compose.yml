@@ -4,13 +4,13 @@ services:
     environment:
       POSTGRES_USER: pda
       POSTGRES_PASSWORD: pda
-      POSTGRES_DB: pda_mentor
+      POSTGRES_DB: pda_teacher
     ports:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pda -d pda_mentor"]
+      test: ["CMD-SHELL", "pg_isready -U pda -d pda_teacher"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -44,7 +44,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://pda:pda@postgres:5432/pda_mentor
+      DATABASE_URL: postgresql+asyncpg://pda:pda@postgres:5432/pda_teacher
       REDIS_URL: redis://redis:6379/0
       CHROMA_HOST: chromadb
       CHROMA_PORT: "8000"
