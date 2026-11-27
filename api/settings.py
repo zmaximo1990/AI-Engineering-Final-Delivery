@@ -144,13 +144,24 @@ class Settings(BaseSettings):
 
     @property
     def checkpoint_database_url(self) -> str:
-        """psycopg-compatible URI for LangGraph AsyncPostgresSaver."""
+        """psycopg URI for the LangGraph checkpointer, with TCP keepalives.
+
+        Keepalives let the client notice a half-open socket after Postgres
+        restarts. The checkpointer pool still validates the connection on
+        checkout; these parameters only shorten detection.
+        """
         url = self.database_url
         if url.startswith("postgresql+asyncpg://"):
-            return "postgresql://" + url.removeprefix("postgresql+asyncpg://")
-        if url.startswith("postgres+asyncpg://"):
-            return "postgresql://" + url.removeprefix("postgres+asyncpg://")
-        return url
+            url = "postgresql://" + url.removeprefix("postgresql+asyncpg://")
+        elif url.startswith("postgres+asyncpg://"):
+            url = "postgresql://" + url.removeprefix("postgres+asyncpg://")
+        if "keepalives=" in url:
+            return url
+        separator = "&" if "?" in url else "?"
+        return (
+            f"{url}{separator}"
+            "keepalives=1&keepalives_idle=30&keepalives_interval=10&keepalives_count=5"
+        )
 
     @property
     def theory_dir(self) -> Path:
