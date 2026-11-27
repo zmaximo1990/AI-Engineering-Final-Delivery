@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Callable
+from typing import Callable, Literal
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -12,7 +12,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from api.agents.context import public_error
 from api.db import session_scope
 from api import repository as repo
-from api.schemas import CoachingStyleOut, ToneBrief
+from api.schemas import AxisReading, CoachingStyleOut, ToneAxes, ToneBrief
 from api.settings import settings
 from api.state import MentorState
 
@@ -40,7 +40,7 @@ AXIS_NAMES = {
 }
 
 
-def band(value: int) -> str:
+def band(value: int) -> Literal["bajo", "situacional", "alto"]:
     if value <= 33:
         return "bajo"
     if value <= 66:
@@ -144,7 +144,13 @@ def _template_brief(axes: dict[str, int], playbooks: list[CoachingStyleOut]) -> 
     return ToneBrief(
         style_ids=[p.style_id for p in playbooks],
         summary="\n".join(lines).strip(),
-        axes={k: {"value": v, "band": band(v)} for k, v in axes.items()},
+        axes=ToneAxes(
+            R=AxisReading(value=axes["R"], band=band(axes["R"])),
+            E=AxisReading(value=axes["E"], band=band(axes["E"])),
+            P=AxisReading(value=axes["P"], band=band(axes["P"])),
+            N=AxisReading(value=axes["N"], band=band(axes["N"])),
+            A=AxisReading(value=axes["A"], band=band(axes["A"])),
+        ),
     )
 
 

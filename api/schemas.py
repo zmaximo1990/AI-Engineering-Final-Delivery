@@ -5,7 +5,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.settings import settings
 
@@ -50,12 +50,35 @@ class SupervisorDecision(BaseModel):
     reason: str = Field(..., min_length=1)
 
 
+class AxisReading(BaseModel):
+    """Score and band for one REPNA axis. Closed so OpenAI structured output accepts it."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    value: int = Field(..., ge=0, le=100)
+    band: Literal["bajo", "situacional", "alto"]
+
+
+class ToneAxes(BaseModel):
+    """Natural REPNA profile. Fixed keys: free-form dicts are rejected by OpenAI."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    R: AxisReading
+    E: AxisReading
+    P: AxisReading
+    N: AxisReading
+    A: AxisReading
+
+
 class ToneBrief(BaseModel):
     """Tone instructions for the teacher agent."""
 
-    style_ids: list[str] = Field(default_factory=list)
+    model_config = ConfigDict(extra="forbid")
+
+    style_ids: list[str]
     summary: str = Field(..., min_length=1)
-    axes: dict[str, Any] = Field(default_factory=dict)
+    axes: ToneAxes
 
 
 class TeacherDraft(BaseModel):
