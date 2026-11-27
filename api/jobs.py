@@ -13,11 +13,18 @@ from api.settings import settings
 
 
 class JobStatus(str, Enum):
+    """Status of a job."""
+    
     PENDING = "PENDING"
+    """The job is pending to run."""
     RUNNING = "RUNNING"
+    """The job is running."""
     AWAITING_APPROVAL = "AWAITING_APPROVAL"
+    """The job is awaiting approval for Human Review (HITL)."""
     DONE = "DONE"
+    """The job is done (success or failure)."""
     FAILED = "FAILED"
+    """The job failed (error or exception caught)."""
 
 
 def _now() -> str:

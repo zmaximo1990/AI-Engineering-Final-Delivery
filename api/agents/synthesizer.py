@@ -12,6 +12,9 @@ from api.state import MentorState
 logger = logging.getLogger(__name__)
 
 
+_INCOMPLETE = "A full refund could not be generated."
+
+
 async def synthesizer_node(state: MentorState) -> dict:
     body = (state.get("draft_body") or "").strip()
     score = state.get("draft_score")
@@ -19,9 +22,19 @@ async def synthesizer_node(state: MentorState) -> dict:
     validation_passed = bool(state.get("validation_passed"))
 
     if not body or score is None:
-        body = body or "No se pudo generar una devolución completa."
-        score = int(score) if score is not None else 1
-        validation_passed = False
+        message = (state.get("last_error") or "").strip() or _INCOMPLETE
+        return {
+            "last_error": message,
+            "final_answer": "",
+            "task_completed": True,
+            "contributions": [
+                {
+                    "agent": "synthesizer",
+                    "kind": "error",
+                    "content": message,
+                }
+            ],
+        }
 
     appreciation_id = None
     try:
@@ -64,3 +77,12 @@ async def synthesizer_node(state: MentorState) -> dict:
             }
         ],
     }
+
+
+def route_from_synthesizer(state: MentorState) -> str:
+    """HITL only after a real Appreciation row exists."""
+    if state.get("appreciation_id") is not None:
+        return "hitl_gate"
+    if (state.get("final_answer") or "").strip():
+        return "hitl_gate"
+    return "end"

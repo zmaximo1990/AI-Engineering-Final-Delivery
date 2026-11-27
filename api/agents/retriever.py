@@ -172,3 +172,10 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
         return updates
 
     return retriever_node
+
+
+def route_from_retriever(state: MentorState) -> str:
+    """Stop the grade path when context cannot be loaded."""
+    if (state.get("last_error") or "").strip():
+        return "end"
+    return "supervisor"

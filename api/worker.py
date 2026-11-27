@@ -44,6 +44,12 @@ async def _finalize_or_pause(job_id: str, graph, config: dict) -> None:
 
     values = snapshot.values or {}
     answer = final_answer_from_state(values)
+    error = (values.get("last_error") or "").strip()
+    if error and not values.get("appreciation_id") and not answer:
+        await jobs.set_status(job_id, JobStatus.DONE, result="", error=error, interrupt="")
+        logger.info("Job %s done with error", job_id)
+        return
+
     await jobs.set_status(job_id, JobStatus.DONE, result=answer, interrupt="")
     logger.info("Job %s done", job_id)
 

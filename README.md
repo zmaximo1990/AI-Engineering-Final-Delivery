@@ -56,19 +56,23 @@ flowchart TD
   supervisor -->|retriever| retrieverNode
   supervisor -->|style_mapper| styleMapper
   styleMapper --> teacher
-  retrieverNode --> supervisor
+  retrieverNode -->|contexto| supervisor
+  retrieverNode -->|last_error| endNode
   teacher --> supervisor
   supervisor -->|validator| validator
   validator -->|rechazado| supervisor
   validator -->|ok_o_agotado| synthesizer
   supervisor -->|tope| synthesizer
-  synthesizer --> hitlGate
-  hitlGate -->|approved| endNode
+  synthesizer -->|appreciation| hitlGate
+  synthesizer -->|sin_borrador| endNode
+  hitlGate --> endNode
 ```
 
 - Edge fija `style_mapper` **→** `teacher` (el supervisor no elige `teacher` directo) ya que el teacher requiere del tone brief antes de armar el borrador.
+- Si el retriever deja `last_error` (`user_mismatch`, `not_found` o `ambiguous`), el grafo termina. La tarea queda `DONE` con el motivo en `error`, sin `Appreciation` y sin HITL.
 - Validator: fail → supervisor hasta `MAX_SPECIALIST_RUNS`; si agota → synthesizer con `validation_passed=false`.
-- HITL al final del camino de calificación.
+- Sin `draft_body` y `draft_score`, el synthesizer también termina sin insertar.
+- HITL solo después de persistir la `Appreciation`.
 
 ### Corrida feliz para `grade_response`
 

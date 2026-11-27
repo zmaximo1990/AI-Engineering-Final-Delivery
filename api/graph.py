@@ -13,10 +13,10 @@ from langgraph.graph.state import CompiledStateGraph
 from api.agents.hitl_gate import hitl_gate_node
 from api.agents.intent_classifier import make_intent_classifier, route_from_intent
 from api.agents.rag_direct import make_rag_direct_node
-from api.agents.retriever import make_retriever_node
+from api.agents.retriever import make_retriever_node, route_from_retriever
 from api.agents.style_mapper import make_style_mapper_node
 from api.agents.supervisor import make_supervisor_node, route_from_supervisor
-from api.agents.synthesizer import synthesizer_node
+from api.agents.synthesizer import route_from_synthesizer, synthesizer_node
 from api.agents.teacher import make_teacher_node
 from api.agents.tool_agent import make_tool_agent_node
 from api.agents.validator import route_from_validator, validator_node
@@ -74,7 +74,11 @@ def compile_graph(
             "synthesizer": "synthesizer",
         },
     )
-    workflow.add_edge("retriever", "supervisor")
+    workflow.add_conditional_edges(
+        "retriever",
+        route_from_retriever,
+        {"supervisor": "supervisor", "end": END},
+    )
     # Fixed edge: style_mapper always produces tone_brief then teacher drafts.
     workflow.add_edge("style_mapper", "teacher")
     workflow.add_edge("teacher", "supervisor")
@@ -83,7 +87,11 @@ def compile_graph(
         route_from_validator,
         {"supervisor": "supervisor", "synthesizer": "synthesizer"},
     )
-    workflow.add_edge("synthesizer", "hitl_gate")
+    workflow.add_conditional_edges(
+        "synthesizer",
+        route_from_synthesizer,
+        {"hitl_gate": "hitl_gate", "end": END},
+    )
     workflow.add_edge("hitl_gate", END)
 
     return workflow.compile(checkpointer=checkpointer)
