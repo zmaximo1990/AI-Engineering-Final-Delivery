@@ -142,6 +142,8 @@ api/                 # FastAPI + agents + RAG + jobs
 app/                 # frontend placeholder
 data/                # theory, rubrics, coaching_styles, pdas, responses, users.csv, challenges.csv, responses.csv
 scripts/             # sample_mixed_intents, evaluate_rag
+examples/            # capturas de corridas; no las genera el runtime
+  traces_langsmith/  # screenshots de traces en LangSmith
 docker-compose.yml
 ```
 
@@ -192,7 +194,7 @@ uvicorn api.main:app --reload --port 8000
 
 ### API
 
-Ingresando a http://127.0.0.1:8000/docs se podran ver la documentacion de los endpoints disponibles a traves de `Swagger` y que sirve como interfaz desde donde se puede probar la aplicacion facilmente.
+Ingresando a http://127.0.0.1:8000/docs (`Swagger`) o a http://localhost:8000/redoc (`Redocs`) se podran ver la documentacion de los endpoints disponibles y que sirve como interfaz desde donde se puede probar la aplicacion facilmente.
 
 | Método | Ruta | Qué hace |
 |--------|------|----------|
@@ -228,9 +230,7 @@ Hechos que están en los dos PDFs listan ambos archivos. Hechos de un solo PDF l
 
 [scripts/unanswerable_set.json](scripts/unanswerable_set.json) (8 preguntas) pasa por el mismo prompt que `semantic_query`. Una pregunta pasa si la respuesta dice que el contexto no alcanza y no matchea un patrón de alucinación. `-p` elige el proveedor de ese bloque (`openai`, `anthropic`, `gemini`). Si falta la API key, ese bloque se corta. Abstención y pass son aceptables desde 0.80. Una señal de alucinación solo es aceptable en 0.00.
 
-### RAG metrics example
-
-En el archivo `rag_metrics.example` se encuenta un log de una ejecucion ejemplo.
+Una corrida de ejemplo de estas métricas está en [Ejemplos de evidencia](#ejemplos-de-evidencia).
 
 ### Sync vía `to_thread`
 
@@ -256,6 +256,17 @@ Con `RAG_INDEX_COACHING_STYLES=false` (default) la pregunta de feedback puede de
 LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). Las corridas del grafo y tools aparecen como traces.
 
 Además, cada job se agrega a `api/trace.log` (`TRACE_LOG_PATH`, default `api/trace.log`). El archivo anota la pregunta, las contribuciones de cada nodo, los tool calls de `tool_agent` y `retriever`, la respuesta o el interrupt HITL, y el error si la corrida falla. Un approve escribe un segundo bloque (`phase=resume`) con la decisión y la respuesta final. Está en `.gitignore`. Compose lo escribe en el host porque `./api` ya está montado.
+
+## Ejemplos de evidencia
+
+El directorio [examples/](examples) guarda demostraciones de ejecuciones de evidencia. No las genera el runtime: son capturas para revisar sin levantar el stack. `api/trace.log` sigue en `.gitignore`; la muestra versionada es [examples/trace.log.example](examples/trace.log.example).
+
+| Ruta | Qué demuestra |
+|------|----------------|
+| [examples/rag_evaluation.txt](examples/rag_evaluation.txt) | Salida de `scripts/evaluate_rag.py`: cobertura de Chroma, golden set (18 preguntas) y unanswerable set (8). |
+| [examples/tasks.json](examples/tasks.json) | Listado tipo `GET /tasks`: jobs `DONE` (consulta semántica y tool), `DONE` con `already_appreciated` y uno en `AWAITING_APPROVAL`. |
+| [examples/trace.log.example](examples/trace.log.example) | Bloque de `api/trace.log` de un `grade_response` que corta porque la apreciación ya estaba aprobada (`get_grade_context` y el error del job). |
+| [examples/traces_langsmith/](examples/traces_langsmith) | Screenshots de los traces en LangSmith. |
 
 ## Variables de entorno
 
