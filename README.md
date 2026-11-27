@@ -203,7 +203,10 @@ LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). L
 
 | Variable | Default | Rol |
 |----------|---------|-----|
-| `DATABASE_URL` | `postgresql+asyncpg://pda:pda@localhost:5433/pda_teacher` | Postgres dominio + checkpoints |
+| `POSTGRES_USER` | `pda` | Usuario de Postgres; tiene que coincidir con `DATABASE_URL` |
+| `POSTGRES_PASSWORD` | `pda` | Contraseña de Postgres; tiene que coincidir con `DATABASE_URL` |
+| `POSTGRES_DB` | `pda_teacher` | Base de Postgres; tiene que coincidir con `DATABASE_URL` |
+| `DATABASE_URL` | `postgresql+asyncpg://pda:pda@localhost:5433/pda_teacher` | Postgres dominio + checkpoints (host). Dentro de Compose se arma con las tres variables y `postgres:5432` |
 | `REDIS_URL` | `redis://localhost:6381/0` | JobStore |
 | `CHROMA_HOST` / `CHROMA_PORT` | localhost / 8001 | Vector store |
 | `CHROMA_COLLECTION` | `pda_theory` | Colección |
