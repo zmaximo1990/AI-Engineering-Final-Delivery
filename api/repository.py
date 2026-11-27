@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -228,10 +229,8 @@ async def approve_appreciation(session: AsyncSession, response_id: int) -> Appre
     return row
 
 
-async def load_grade_context(session: AsyncSession, response_id: int) -> dict[str, Any] | None:
-    """Load challenge + response + user/pda package for the grade path."""
-    out = await get_response(session, response_id)
-    if out is None or out.challenge is None or out.user is None:
+def _grade_package(out: ChallengeResponseOut) -> dict[str, Any] | None:
+    if out.challenge is None or out.user is None:
         return None
     return {
         "response_id": out.id,
@@ -244,3 +243,85 @@ async def load_grade_context(session: AsyncSession, response_id: int) -> dict[st
         "user_email": out.user.email,
         "user_pda": out.user.pda,
     }
+
+
+def _name_tokens(name: str) -> list[str]:
+    """Words of 4+ characters. Short tokens like 'PDA' or 'del' are too broad."""
+    return [token for token in re.findall(r"[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", name) if len(token) >= 4]
+
+
+def _ilike_pattern(token: str) -> str:
+    escaped = token.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+async def load_grade_context(session: AsyncSession, response_id: int) -> dict[str, Any] | None:
+    """Load challenge + response + user/pda package for the grade path."""
+    out = await get_response(session, response_id)
+    if out is None:
+        return None
+    return _grade_package(out)
+
+
+async def find_grade_context(
+    session: AsyncSession,
+    *,
+    response_id: int | None = None,
+    user_id: int | None = None,
+    email: str | None = None,
+    challenge_id: int | None = None,
+    challenge_name: str | None = None,
+) -> dict[str, Any]:
+    """Resolve one grade package from identifiers. Never picks an arbitrary row."""
+    email_norm = (email or "").strip()
+    if response_id is not None:
+        out = await get_response(session, response_id)
+        if out is None or out.user is None:
+            return {"error": "not_found"}
+        if user_id is not None and out.user.id != user_id:
+            return {"error": "user_mismatch"}
+        if email_norm and out.user.email.strip().casefold() != email_norm.casefold():
+            return {"error": "user_mismatch"}
+        package = _grade_package(out)
+        return package if package is not None else {"error": "not_found"}
+
+    if user_id is None and not email_norm:
+        return {"error": "not_found"}
+
+    stmt = (
+        select(ChallengeResponse)
+        .join(User, ChallengeResponse.user_id == User.id)
+        .join(Challenge, ChallengeResponse.challenge_id == Challenge.id)
+        .options(
+            selectinload(ChallengeResponse.challenge),
+            selectinload(ChallengeResponse.user),
+        )
+        .order_by(ChallengeResponse.id)
+    )
+    if user_id is not None:
+        stmt = stmt.where(User.id == user_id)
+    if email_norm:
+        stmt = stmt.where(func.lower(User.email) == email_norm.casefold())
+    if challenge_id is not None:
+        stmt = stmt.where(Challenge.id == challenge_id)
+    for token in _name_tokens(challenge_name or ""):
+        stmt = stmt.where(Challenge.name.ilike(_ilike_pattern(token), escape="\\"))
+
+    result = await session.execute(stmt)
+    rows = list(result.scalars().unique().all())
+    if not rows:
+        return {"error": "not_found"}
+    if len(rows) > 1:
+        return {
+            "error": "ambiguous",
+            "matches": [
+                {
+                    "id": row.id,
+                    "email": row.user.email if row.user is not None else "",
+                    "challenge_name": row.challenge.name if row.challenge is not None else "",
+                }
+                for row in rows
+            ],
+        }
+    package = _grade_package(response_to_out(rows[0]))
+    return package if package is not None else {"error": "not_found"}

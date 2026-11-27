@@ -22,6 +22,32 @@ class ResponseIdArgs(BaseModel):
     response_id: int = Field(..., ge=1)
 
 
+class GradeContextArgs(BaseModel):
+    response_id: int | None = Field(
+        default=None,
+        ge=1,
+        description="ChallengeResponse id when the user request names one.",
+    )
+    user_id: int | None = Field(
+        default=None,
+        ge=1,
+        description="User id when the user request names one.",
+    )
+    email: str | None = Field(
+        default=None,
+        description="Student email when the user request names one.",
+    )
+    challenge_id: int | None = Field(
+        default=None,
+        ge=1,
+        description="Challenge id when the user request names one.",
+    )
+    challenge_name: str | None = Field(
+        default=None,
+        description="Challenge name or fragment copied from the user request.",
+    )
+
+
 class ListResponsesArgs(BaseModel):
     without_appreciation: bool = False
     pending_approval: bool = False
@@ -50,6 +76,24 @@ async def _get_student(user_id: int | None = None, email: str | None = None) -> 
     if row is None:
         return {"error": "student_not_found"}
     return row.model_dump()
+
+
+async def _get_grade_context(
+    response_id: int | None = None,
+    user_id: int | None = None,
+    email: str | None = None,
+    challenge_id: int | None = None,
+    challenge_name: str | None = None,
+) -> dict:
+    async with session_scope() as session:
+        return await repo.find_grade_context(
+            session,
+            response_id=response_id,
+            user_id=user_id,
+            email=email,
+            challenge_id=challenge_id,
+            challenge_name=challenge_name,
+        )
 
 
 async def _get_response(response_id: int) -> dict:
@@ -101,28 +145,15 @@ def get_grade_tools() -> list[StructuredTool]:
     """Tools for the grade-path retriever node (Postgres only — no RAG)."""
     return [
         StructuredTool.from_function(
-            coroutine=_get_response,
-            name="get_response",
-            description="Load a ChallengeResponse by id, including Challenge and User/pda.",
-            args_schema=ResponseIdArgs,
-        ),
-        StructuredTool.from_function(
-            coroutine=_get_challenge,
-            name="get_challenge",
-            description="Load a Challenge by id or name (includes rubric and description).",
-            args_schema=ChallengeLookupArgs,
-        ),
-        StructuredTool.from_function(
-            coroutine=_get_student,
-            name="get_student",
-            description="Load a User by id or email (includes pda text).",
-            args_schema=StudentLookupArgs,
-        ),
-        StructuredTool.from_function(
-            coroutine=_list_responses,
-            name="list_responses",
-            description="List responses with optional without_appreciation / pending_approval filters.",
-            args_schema=ListResponsesArgs,
+            coroutine=_get_grade_context,
+            name="get_grade_context",
+            description=(
+                "Load the single ChallengeResponse to grade. Pass only identifiers written "
+                "in the user request: response_id, or user_id/email, plus challenge_id or "
+                "challenge_name when a challenge is named. Returns the response, rubric, and "
+                "PDA, or an error of not_found, ambiguous, or user_mismatch."
+            ),
+            args_schema=GradeContextArgs,
         ),
     ]
 

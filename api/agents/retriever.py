@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import logging
-import re
-from typing import Callable
+from typing import Any, Callable
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.prebuilt import create_react_agent
 
 from api.agents.context import public_error, user_question
-from api.db import session_scope
-from api import repository as repo
 from api.settings import settings
 from api.state import MentorState
 from api.tools.domain import get_grade_tools
@@ -20,20 +18,88 @@ from api.tools.domain import get_grade_tools
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """\
-You load grading context from Postgres tools only.
-Prefer get_response(response_id) when an id is known.
-Do not invent rubric or PDA text. Summarize what you loaded.
+You load grading context from Postgres. You have one tool: get_grade_context.
+
+Order:
+1. Read the user request and copy only values that are written there:
+   - response_id if a response id is present, otherwise user_id or email
+   - challenge_id or the challenge name fragment, when the request names a challenge
+2. Call get_grade_context once with those values. Do not invent ids. Do not pick the first row of a list.
+3. If the tool returns not_found, ambiguous, or user_mismatch, stop and say so. Do not call the tool again with a different student.
+
+If Known response_id is an integer, pass that response_id. It is already identified.
+Do not invent rubric or PDA text.
 """
 
-_RESPONSE_ID = re.compile(
-    r"(?:response|respuesta|challenge\s*response)\s*(?:id\s*)?#?\s*(\d+)",
-    re.IGNORECASE,
+_GRADE_FIELDS = (
+    "response_id",
+    "response_body",
+    "challenge_id",
+    "challenge_name",
+    "challenge_description",
+    "challenge_rubric",
+    "user_id",
+    "user_pda",
 )
 
+_TOOL_ERRORS = {
+    "not_found": "No challenge response matched the identifiers in the request.",
+    "ambiguous": "More than one challenge response matched. A response id or a challenge name is required.",
+    "user_mismatch": "The response id does not belong to the requested student.",
+}
 
-async def _load_direct(response_id: int) -> dict | None:
-    async with session_scope() as session:
-        return await repo.load_grade_context(session, response_id)
+
+def _parse_tool_content(content: Any) -> dict | None:
+    if isinstance(content, dict):
+        return content
+    if isinstance(content, list):
+        texts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                texts.append(block)
+            elif isinstance(block, dict) and isinstance(block.get("text"), str):
+                texts.append(block["text"])
+        return _parse_tool_content("".join(texts))
+    if not isinstance(content, str) or not content.strip():
+        return None
+    try:
+        data = json.loads(content)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _tool_payloads(messages: list[Any]) -> list[dict]:
+    payloads: list[dict] = []
+    for message in messages:
+        if getattr(message, "type", "") != "tool":
+            continue
+        if getattr(message, "name", "") != "get_grade_context":
+            continue
+        data = _parse_tool_content(getattr(message, "content", None))
+        if data is not None:
+            payloads.append(data)
+    return payloads
+
+
+def _grade_payload(payloads: list[dict]) -> dict | None:
+    found: dict | None = None
+    for data in payloads:
+        if data.get("error"):
+            continue
+        if data.get("response_id") and "user_pda" in data:
+            found = data
+    return found
+
+
+def _last_tool_error(payloads: list[dict]) -> str:
+    code = ""
+    for data in payloads:
+        if isinstance(data.get("error"), str):
+            code = data["error"]
+    if not code:
+        return "Grade context was not loaded."
+    return _TOOL_ERRORS.get(code, "Grade context was not loaded.")
 
 
 def make_retriever_node(get_model: Callable[[], BaseChatModel]):
@@ -41,41 +107,9 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
         runs = int(state.get("retriever_runs") or 0) + 1
         question = user_question(state)
         response_id = state.get("response_id")
-        if response_id is None:
-            match = _RESPONSE_ID.search(question)
-            if match:
-                response_id = int(match.group(1))
-
+        known = response_id if response_id is not None else "none"
         updates: dict = {"retriever_runs": runs}
         try:
-            if response_id is not None:
-                ctx = await _load_direct(int(response_id))
-                if ctx:
-                    updates.update(
-                        {
-                            "response_id": ctx["response_id"],
-                            "response_body": ctx["response_body"],
-                            "challenge_id": ctx["challenge_id"],
-                            "challenge_name": ctx["challenge_name"],
-                            "challenge_description": ctx["challenge_description"],
-                            "challenge_rubric": ctx["challenge_rubric"],
-                            "user_id": ctx["user_id"],
-                            "user_pda": ctx["user_pda"],
-                            "contributions": [
-                                {
-                                    "agent": "retriever",
-                                    "kind": "retrieve",
-                                    "content": (
-                                        f"Loaded response={ctx['response_id']} "
-                                        f"challenge={ctx['challenge_name']} user={ctx['user_email']}"
-                                    ),
-                                }
-                            ],
-                        }
-                    )
-                    return updates
-
-            # Fallback: ReAct with tools (may discover response ids).
             agent = create_react_agent(get_model(), get_grade_tools())
             instruction = state.get("instruction") or "Load the challenge response to grade."
             result = await agent.ainvoke(
@@ -86,32 +120,13 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
                             content=(
                                 f"User request: {question}\n"
                                 f"Instruction: {instruction}\n"
-                                f"Known response_id: {response_id}"
+                                f"Known response_id: {known}"
                             )
                         ),
                     ]
                 },
                 {"recursion_limit": settings.specialist_recursion_limit},
             )
-            # If still no context, try listing responses without appreciation and pick first.
-            if not updates.get("response_body"):
-                async with session_scope() as session:
-                    rows = await repo.list_responses(session, without_appreciation=True)
-                if rows:
-                    ctx = await _load_direct(rows[0].id)
-                    if ctx:
-                        updates.update(
-                            {
-                                "response_id": ctx["response_id"],
-                                "response_body": ctx["response_body"],
-                                "challenge_id": ctx["challenge_id"],
-                                "challenge_name": ctx["challenge_name"],
-                                "challenge_description": ctx["challenge_description"],
-                                "challenge_rubric": ctx["challenge_rubric"],
-                                "user_id": ctx["user_id"],
-                                "user_pda": ctx["user_pda"],
-                            }
-                        )
             messages = result.get("messages") or []
             summary = ""
             for message in reversed(messages):
@@ -119,11 +134,29 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
                 if isinstance(content, str) and content.strip() and getattr(message, "type", "") != "tool":
                     summary = content.strip()
                     break
+            payloads = _tool_payloads(messages)
+            ctx = _grade_payload(payloads)
+            if ctx is None:
+                updates["last_error"] = _last_tool_error(payloads)
+                updates["contributions"] = [
+                    {
+                        "agent": "retriever",
+                        "kind": "error",
+                        "content": summary[:1500] or updates["last_error"],
+                    }
+                ]
+                return updates
+            updates.update({key: ctx[key] for key in _GRADE_FIELDS})
+            updates["last_error"] = ""
             updates["contributions"] = [
                 {
                     "agent": "retriever",
                     "kind": "retrieve",
-                    "content": summary[:1500] or f"retriever run {runs}",
+                    "content": summary[:1500]
+                    or (
+                        f"Loaded response={ctx['response_id']} "
+                        f"challenge={ctx['challenge_name']} user={ctx['user_email']}"
+                    ),
                 }
             ]
         except Exception as exc:
