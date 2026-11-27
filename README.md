@@ -287,7 +287,7 @@ Con `RAG_INDEX_COACHING_STYLES=false` (default) la pregunta de feedback puede de
 
 LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). Las corridas del grafo y tools aparecen como traces.
 
-Además, cada job se agrega a `api/trace.log` (`TRACE_LOG_PATH`, default `api/trace.log`). El archivo anota la pregunta, las contribuciones de cada nodo, los tool calls de `tool_agent` y `retriever`, la respuesta o el interrupt HITL, y el error si la corrida falla. Un approve escribe un segundo bloque (`phase=resume`) con la decisión y la respuesta final. Está en `.gitignore`. Compose lo escribe en el host porque `./api` ya está montado.
+Además, cada job se agrega a `api/trace.log` (`TRACE_LOG_PATH`, default `api/trace.log`). El archivo anota la pregunta, las contribuciones de cada nodo, los tool calls de `tool_agent` y `retriever`, la respuesta o el interrupt HITL, y el error si la corrida falla. Un approve escribe un segundo bloque (`phase=resume`) con la decisión y la respuesta final. Está en `.gitignore`. Compose lo escribe en el host porque `./api` ya está montado. En este archivo de log figuran todas las llamadas (semantic_query, tool_query, grade_response).
 
 ## Ejemplos de evidencia
 
