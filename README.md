@@ -70,6 +70,48 @@ flowchart TD
 - Validator: fail → supervisor hasta `MAX_SPECIALIST_RUNS`; si agota → synthesizer con `validation_passed=false`.
 - HITL al final del camino de calificación.
 
+### Corrida feliz para `grade_response`
+
+Pregunta de ejemplo: calificar la respuesta de Máximo Zarza al desafío de fundamentos. El Perfil Natural de su PDA es `R 3 bajo · E 3 bajo · P 94 alto · N 100 alto · A 10 bajo` ([data/pdas/pda_maximo_zarza.md](data/pdas/pda_maximo_zarza.md)).
+
+```mermaid
+sequenceDiagram
+  participant IC as intent_classifier
+  participant SV as supervisor
+  participant RT as retriever
+  participant SM as style_mapper
+  participant TC as teacher
+  participant VA as validator
+  participant SY as synthesizer
+  participant HT as hitl_gate
+
+  IC->>SV: grade_response
+  SV->>RT: sin rubrica respuesta PDA
+  RT->>SV: contexto Postgres
+  SV->>SM: hay contexto sin ToneBrief
+  Note over SM: parse REPNA y playbooks
+  SM->>TC: ToneBrief
+  Note over TC: TeacherDraft borrador
+  TC->>SV: draft_body y draft_score
+  SV->>VA: hay TeacherDraft y ToneBrief
+  VA->>SY: validation_passed
+  Note over SY: Appreciation approved false
+  SY->>HT: interrupt
+  HT->>HT: approve true
+```
+
+1. `intent_classifier` clasifica `grade_response` y entra al supervisor.
+2. Paso 1 del supervisor: no hay contexto → `retriever` llama `get_grade_context` y carga rúbrica, respuesta y PDA. Vuelve al supervisor.
+3. Paso 2: hay contexto y no hay brief → `style_mapper`. `parse_repna` lee el Perfil Natural; `select_playbooks` rankea `CoachingStyle` (el combinado `perfil_receptivo_analitico_estable` puntúa 100 en este PDA; tope `STYLE_MAPPER_MAX_PLAYBOOKS`, default 3). Arma el `ToneBrief` y, si el LLM responde, pule solo el `summary`. Edge fija hacia `teacher`.
+4. `teacher` redacta el borrador con rúbrica, respuesta y `ToneBrief.summary`. Vuelve al supervisor con `draft_body` y `draft_score`.
+5. Paso 3: hay draft y brief → `validator`. `ToneBrief` y `TeacherDraft` válidos → `synthesizer`.
+6. `synthesizer` inserta la `Appreciation` (`approved=false`) y deja `appreciation_id` + `final_answer`.
+7. `hitl_gate` interrumpe. `POST /tasks/{id}/approve` con `{"approved": true}` marca `approved=true`, prefija `[APPROVED]` y termina.
+
+- Borrador: `teacher` (`TeacherDraft` → `draft_body` / `draft_score`).
+- ToneBrief: `style_mapper`, después de que el retriever cargó el PDA.
+- Appreciation: `synthesizer` (`approved=false`). La aprobación la hace el HITL.
+
 ## Intent classifier + tools
 
 El classifier (structured output + heurística de respaldo) elige el intent.
@@ -100,7 +142,7 @@ docker-compose.yml
 Al arrancar `api`, si la DB/índice están vacíos:
 
 - `data/rubrics/` es el catálogo de desafíos (un `.md` por tema: consigna implícita en el objetivo y criterios para calificar). `data/challenges.csv` lista los 16 archivos; el bootstrap guarda el `title` del frontmatter en `Challenge.name`, la columna `description` en `Challenge.description` y el cuerpo del markdown en `Challenge.rubric`.
-- Un `CoachingStyle` por `data/coaching_styles/*.md`.
+- Un `CoachingStyle` por `data/coaching_styles/*.md`. Un coaching style es un playbook que describe como dar feedback segun el perfil PDA de la persona.
 - Users desde `data/users.csv`; `User.pda` es el markdown de `data/pdas/<archivo>` indicado en la columna `pda`.
 - `ChallengeResponse` desde `data/responses.csv`: email, archivo de rúbrica y markdown en `data/responses/`. Cubre a los dos usuarios en las rúbricas 01 a 05 con respuestas mixtas para el mismo desafío; el resto de los desafíos queda sin respuesta.
 - Ingest Chroma: `theory` siempre; `coaching_styles` solo si `RAG_INDEX_COACHING_STYLES=true`.

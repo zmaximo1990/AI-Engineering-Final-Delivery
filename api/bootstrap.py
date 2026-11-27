@@ -113,7 +113,6 @@ async def seed_domain() -> dict[str, int]:
     """Load users, challenges, coaching styles, and responses if DB is empty."""
     logger.info("Seeding domain")
     await create_tables()
-    logger.info("Tables created")
     counts = {
         "users": 0,
         "challenges": 0,

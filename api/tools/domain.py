@@ -142,7 +142,11 @@ async def _get_coaching_style(style_id: str | None = None, row_id: int | None = 
 
 
 def get_grade_tools() -> list[StructuredTool]:
-    """Tools for the grade-path retriever node (Postgres only — no RAG)."""
+    """
+    Tools for the grade-path retriever node (Postgres only — no RAG).
+    As an alternative for addressing the specific challenge mentioned by the user, RAG could be implemented.
+    """
+    
     return [
         StructuredTool.from_function(
             coroutine=_get_grade_context,
