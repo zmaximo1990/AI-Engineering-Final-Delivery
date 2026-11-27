@@ -48,6 +48,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       CHROMA_HOST: chromadb
       CHROMA_PORT: "8000"
+      WATCHFILES_FORCE_POLLING: "true"
     depends_on:
       postgres:
         condition: service_healthy
@@ -56,8 +57,9 @@ services:
       chromadb:
         condition: service_started
     volumes:
+      - ./api:/app/api
       - ./data:/app/data:ro
-    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/api"]
 
 volumes:
   postgres_data:
