@@ -8,12 +8,14 @@ from typing import Any, Callable
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.prebuilt import create_react_agent
 
 from api.agents.context import public_error, user_question
 from api.settings import settings
 from api.state import MentorState
 from api.tools.domain import get_grade_tools
+from api.trace_log import append_react, append_trace, format_failure, thread_id_from_config
 
 logger = logging.getLogger(__name__)
 
@@ -129,9 +131,10 @@ def _last_tool_error(payloads: list[dict]) -> str:
 
 
 def make_retriever_node(get_model: Callable[[], BaseChatModel]):
-    async def retriever_node(state: MentorState) -> dict:
+    async def retriever_node(state: MentorState, config: RunnableConfig) -> dict:
         runs = int(state.get("retriever_runs") or 0) + 1
         question = user_question(state)
+        thread_id = thread_id_from_config(config)
         response_id = state.get("response_id")
         known = response_id if response_id is not None else "none"
         updates: dict = {"retriever_runs": runs}
@@ -154,6 +157,7 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
                 {"recursion_limit": settings.specialist_recursion_limit},
             )
             messages = result.get("messages") or []
+            append_react(thread_id, messages, node="retriever")
             summary = ""
             for message in reversed(messages):
                 content = getattr(message, "content", None)
@@ -200,6 +204,7 @@ def make_retriever_node(get_model: Callable[[], BaseChatModel]):
             ]
         except Exception as exc:
             logger.exception("Retriever failed")
+            append_trace(format_failure(thread_id, question, exc, node="retriever"))
             updates["last_error"] = public_error(exc)
             updates["contributions"] = [
                 {

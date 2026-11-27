@@ -7,12 +7,14 @@ from typing import Callable
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.prebuilt import create_react_agent
 
 from api.agents.context import public_error, user_question
 from api.settings import settings
 from api.state import MentorState
 from api.tools.domain import get_tool_query_tools
+from api.trace_log import append_react, append_trace, format_failure, thread_id_from_config
 
 logger = logging.getLogger(__name__)
 
@@ -24,8 +26,9 @@ Summarize tool results clearly in the user's language. Do not invent ids.
 
 
 def make_tool_agent_node(get_model: Callable[[], BaseChatModel]):
-    async def tool_agent(state: MentorState) -> dict:
+    async def tool_agent(state: MentorState, config: RunnableConfig) -> dict:
         question = user_question(state)
+        thread_id = thread_id_from_config(config)
         try:
             agent = create_react_agent(get_model(), get_tool_query_tools())
             result = await agent.ainvoke(
@@ -38,6 +41,7 @@ def make_tool_agent_node(get_model: Callable[[], BaseChatModel]):
                 {"recursion_limit": settings.specialist_recursion_limit},
             )
             messages = result.get("messages") or []
+            append_react(thread_id, messages, node="tool_agent")
             text = ""
             for message in reversed(messages):
                 content = getattr(message, "content", None)
@@ -51,6 +55,7 @@ def make_tool_agent_node(get_model: Callable[[], BaseChatModel]):
                 text = "Tools ran but produced no textual answer."
         except Exception as exc:
             logger.exception("Tool agent failed")
+            append_trace(format_failure(thread_id, question, exc, node="tool_agent"))
             text = f"Tool query failed: {public_error(exc)}"
 
         return {

@@ -9,3 +9,4 @@ __pycache__/
 vectorstore/
 data/graph_checkpoints.sqlite
 *.log
+api/trace.log

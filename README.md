@@ -178,16 +178,6 @@ docker compose up --build
 1. Crear tablas + fixtures (users, challenges, coaching styles, responses).
 2. Ingerir Chroma si `collection_count == 0` (`theory`; y coaching styles solo si `RAG_INDEX_COACHING_STYLES=true`).
 
-API: http://127.0.0.1:8000 — Swagger: `/docs` — Health: `/health`.
-
-| Método | Ruta | Qué hace |
-|--------|------|----------|
-| `GET` | `/health` | Postgres + Redis + Chroma |
-| `POST` | `/tasks` | Encola job y devuelve `job_id` |
-| `GET` | `/tasks` | Lista jobs (`?status=` opcional, `?limit=` default 100) |
-| `GET` | `/tasks/{id}` | Estado / resultado de un job |
-| `POST` | `/tasks/{id}/approve` | Reanuda HITL (`{"approved": true}`) |
-
 Puertos publicados en el host: Postgres **5433**, Redis **6381**, Chroma **8001**, API **8000**.
 
 Local (servicios en Compose, API en host):
@@ -199,6 +189,18 @@ pip install -r requirements.txt
 export PYTHONPATH=.
 uvicorn api.main:app --reload --port 8000
 ```
+
+### API
+
+Ingresando a http://127.0.0.1:8000/docs se podran ver la documentacion de los endpoints disponibles a traves de `Swagger` y que sirve como interfaz desde donde se puede probar la aplicacion facilmente.
+
+| Método | Ruta | Qué hace |
+|--------|------|----------|
+| `GET` | `/health` | Postgres + Redis + Chroma |
+| `POST` | `/tasks` | Encola job y devuelve `job_id` |
+| `GET` | `/tasks` | Lista jobs (`?status=` opcional, `?limit=` default 100) |
+| `GET` | `/tasks/{id}` | Estado / resultado de un job |
+| `POST` | `/tasks/{id}/approve` | Reanuda HITL (`{"approved": true}`) |
 
 ## Métricas RAG
 
@@ -253,6 +255,8 @@ Con `RAG_INDEX_COACHING_STYLES=false` (default) la pregunta de feedback puede de
 
 LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). Las corridas del grafo y tools aparecen como traces.
 
+Además, cada job se agrega a `api/trace.log` (`TRACE_LOG_PATH`, default `api/trace.log`). El archivo anota la pregunta, las contribuciones de cada nodo, los tool calls de `tool_agent` y `retriever`, la respuesta o el interrupt HITL, y el error si la corrida falla. Un approve escribe un segundo bloque (`phase=resume`) con la decisión y la respuesta final. Está en `.gitignore`. Compose lo escribe en el host porque `./api` ya está montado.
+
 ## Variables de entorno
 
 | Variable | Default | Rol |
@@ -266,7 +270,8 @@ LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). L
 | `CHROMA_COLLECTION` | `pda_theory` | Colección |
 | `LLM_PROVIDER` | openai | Chat model |
 | `OPENAI_API_KEY` | — | Chat + embeddings |
-| `LANGSMITH_API_KEY` | — | Tracing |
+| `LANGSMITH_API_KEY` | — | Tracing en LangSmith |
+| `TRACE_LOG_PATH` | `api/trace.log` | Trace local por job. Gitignored. |
 | `RAG_INDEX_COACHING_STYLES` | **false** | Indexar playbooks para semantic_query |
 | `STYLE_MAPPER_MAX_PLAYBOOKS` | 3 | Tope de estilos al calificar |
 | `MAX_SUPERVISOR_STEPS` | 8 | Tope del supervisor |

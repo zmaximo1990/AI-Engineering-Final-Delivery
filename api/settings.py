@@ -24,6 +24,7 @@ class Settings(BaseSettings):
 
     project_dir: Path = PROJECT_DIR
     data_dir: Path = PROJECT_DIR / "data"
+    trace_log_path: Path = PROJECT_DIR / "api" / "trace.log"
 
     default_max_tokens: int = 2048
     default_temperature: float = 0.0
@@ -109,9 +110,9 @@ class Settings(BaseSettings):
             raise ValueError(f"OBSERVABILITY_PROVIDER must be one of: {allowed}")
         return lowered
 
-    @field_validator("data_dir", mode="before")
+    @field_validator("data_dir", "trace_log_path", mode="before")
     @classmethod
-    def _resolve_data_dir(cls, value: object) -> Path:
+    def _resolve_project_path(cls, value: object) -> Path:
         path = value if isinstance(value, Path) else Path(str(value).strip())
         if not path.is_absolute():
             path = PROJECT_DIR / path
