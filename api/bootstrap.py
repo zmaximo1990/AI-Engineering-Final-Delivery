@@ -31,28 +31,27 @@ def _strip_frontmatter(raw: str) -> tuple[dict[str, Any], str]:
     return meta if isinstance(meta, dict) else {}, body
 
 
-def _load_users_from_csv() -> list[tuple[str, str, str, str]]:
+def _load_users_from_csv() -> list[tuple[str, str, str]]:
     """Read personal data from data/users.csv and the PDA body from data/pdas/."""
     path = settings.users_csv
     if not path.is_file():
         logger.warning("Users CSV missing: %s", path)
         return []
 
-    rows: list[tuple[str, str, str, str]] = []
+    rows: list[tuple[str, str, str]] = []
     with path.open(encoding="utf-8", newline="") as handle:
         for raw in csv.DictReader(handle):
-            first = (raw.get("first_name") or "").strip()
-            last = (raw.get("last_name") or "").strip()
+            name = (raw.get("name") or "").strip()
             email = (raw.get("email") or "").strip()
             pda_name = Path((raw.get("pda") or "").strip()).name
-            if not first or not email or not pda_name:
-                logger.warning("Skipping user row missing first_name, email, or pda")
+            if not name or not email or not pda_name:
+                logger.warning("Skipping user row missing name, email, or pda")
                 continue
             pda_path = settings.pdas_dir / pda_name
             if not pda_path.is_file():
                 logger.warning("PDA file missing for %s: %s", email, pda_path)
                 continue
-            rows.append((first, last, email, pda_path.read_text(encoding="utf-8")))
+            rows.append((name, email, pda_path.read_text(encoding="utf-8")))
     return rows
 
 
@@ -156,11 +155,10 @@ async def seed_domain() -> dict[str, int]:
 
         if not existing_users:
             logger.info("Seeding users")
-            for first, last, email, pda_text in _load_users_from_csv():
+            for name, email, pda_text in _load_users_from_csv():
                 session.add(
                     User(
-                        first_name=first,
-                        last_name=last,
+                        name=name,
                         email=email,
                         pda=pda_text,
                     )

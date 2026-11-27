@@ -19,8 +19,7 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    first_name: Mapped[str] = mapped_column(String(120), nullable=False)
-    last_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    name: Mapped[str] = mapped_column(String(240), nullable=False)
     email: Mapped[str] = mapped_column(String(200), unique=True, nullable=False)
     pda: Mapped[str] = mapped_column(Text, nullable=False, default="")
 

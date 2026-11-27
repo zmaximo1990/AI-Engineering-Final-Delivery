@@ -123,8 +123,7 @@ class ToolError(BaseModel):
 
 class UserOut(BaseModel):
     id: int
-    first_name: str
-    last_name: str
+    name: str
     email: str
     pda: str = ""
 
