@@ -1,0 +1,42 @@
+[
+    {
+      "job_id": "17779f48-48a8-4b2d-9b7d-efd00d8953d4",
+      "status": "AWAITING_APPROVAL",
+      "question": "Califica la respuesta del 'agus_de_nicola@demo.pda.local' para el desafio 'eje del riesgo'",
+      "result": "",
+      "error": "",
+      "interrupt": "{\"type\": \"approve_appreciation\", \"reason\": \"Human must approve the Appreciation before it is marked approved.\", \"response_id\": 5, \"appreciation_id\": 3, \"score\": 6, \"preview\": \"### Score: 6\\nTu respuesta muestra un entendimiento básico del Eje del Riesgo, pero hay áreas clave que necesitan más claridad y precisión.\\n\\n- **Define el eje**: Asegúrate de incluir la idea de proactividad en entornos desfavorables. Esto es fundamental para entender el Eje del Riesgo.\\n- **Lectura por tendencia**: Aunque mencionas características del Riesgo alto y bajo, es importante que evites confundir Riesgo bajo con falta de seguridad. Recuerda que no se trata de autoestima, sino de un enfoqu\"}",
+      "created_at": "2026-11-27T21:50:06Z",
+      "updated_at": "2026-11-27T21:50:35Z"
+    },
+    {
+      "job_id": "2034d327-0f98-408d-ab4d-fbaeee3fc06a",
+      "status": "DONE",
+      "question": "Califica la respuesta del alumno 'maximo_zarza@demo.pda.local' para el desafio 'fundamentos del PDA'",
+      "result": "",
+      "error": "Response 2 already has an appreciation (id=2, score=9) waiting for approval. No new grade was generated.",
+      "interrupt": "",
+      "created_at": "2026-11-27T21:47:53Z",
+      "updated_at": "2026-11-27T21:47:58Z"
+    },
+    {
+      "job_id": "69ace8f1-9d28-4d97-8dca-60c5cd5f10f9",
+      "status": "DONE",
+      "question": "que es el nivel de energia de un individuo?'",
+      "result": "El nivel de energía de un individuo se refiere a la cantidad de energía o intensidad que posee para ejecutar su estilo de conducta en un período de tiempo. Este nivel de energía actúa como una fuerza motivacional que influye en las conductas de la persona. Se mide a través de un indicador que se basa en la cantidad de palabras marcadas en un formulario específico, donde una mayor cantidad de palabras indica un mayor nivel de energía disponible. Este indicador refleja tanto la energía física como mental del individuo, lo que le permite responder a las situaciones que se le presentan (Manual de Analista 2023.pdf).",
+      "error": "",
+      "interrupt": "",
+      "created_at": "2026-11-27T20:53:38Z",
+      "updated_at": "2026-11-27T20:53:44Z"
+    },
+    {
+      "job_id": "62fedcf0-7b55-45bb-b5a2-40b89f3062b7",
+      "status": "DONE",
+      "question": "cuantos estudiantes hay?'",
+      "result": "Hay un total de 2 estudiantes que tienen un informe PDA no vacío.",
+      "error": "",
+      "interrupt": "",
+      "created_at": "2026-11-27T20:51:29Z",
+      "updated_at": "2026-11-27T20:51:32Z"
+    }
+  ]
