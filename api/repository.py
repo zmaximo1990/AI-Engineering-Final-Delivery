@@ -304,6 +304,7 @@ async def find_grade_context(
         stmt = stmt.where(func.lower(User.email) == email_norm.casefold())
     if challenge_id is not None:
         stmt = stmt.where(Challenge.id == challenge_id)
+    # TODO: Alternatively, RAG could be implemented to search for the challenge by name (pgvector or vectorstore like Chroma/Pinecone).
     for token in _name_tokens(challenge_name or ""):
         stmt = stmt.where(Challenge.name.ilike(_ilike_pattern(token), escape="\\"))
 

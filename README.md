@@ -6,11 +6,11 @@ Sistema de IA que actúa como **mentor virtual** de un curso de **Analista PDA**
 
 Mentor del tópico **Analista PDA** (teoría de análisis conductual). Tres intents:
 
-| Intent | Comportamiento |
-|--------|----------------|
-| `semantic_query` | RAG híbrido (vector + BM25) sobre teoría PDA. **Único camino que usa Chroma.** |
-| `tool_query` | Agente ReAct con tools Postgres (estudiantes, respuestas, desafíos, playbooks). |
-| `grade_response` | Supervisor → retriever → `style_mapper` → `teacher` → validator → synthesizer → HITL. **Sin RAG.** |
+| Intent           | Comportamiento                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------- |
+| `semantic_query` | RAG híbrido (vector + BM25) sobre teoría PDA. **Único camino que usa Chroma.**        |
+| `tool_query`     | Agente ReAct con tools Postgres (estudiantes, respuestas, desafíos, playbooks).       |
+| `grade_response` | Supervisor → retriever → `style_mapper` → `teacher` → validator → synthesizer → HITL. |
 
 La calificación produce una `Appreciation` (`approved=false`) y espera `POST /tasks/{id}/approve` de un mentor humano (HITL).
 
@@ -35,9 +35,11 @@ flowchart LR
 - **Chroma**: índice vectorial para `semantic_query`.
 - Sync inevitable (PDF / Chroma client / BM25): encapsulado en `asyncio.to_thread` (ingesta, construcción del híbrido, conteos).
 
-### Por qué grade no usa RAG
+### Por qué el flujo/intent `grade` no usa RAG "inline"
 
 Forzar retrieve de playbooks por similitud generaba falsos matches entre ejes alto/bajo. El mapeo REPNA → `CoachingStyle` es **reglas + Postgres** (`style_mapper`). La spec exige RAG en el sistema; lo cubre `semantic_query`.
+
+Hoy el nombre del desafío se resuelve en Postgres: `find_grade_context` parte el fragmento en palabras de 4 caracteres o más y las busca con `ILIKE` sobre `challenges.name` (por ejemplo, "fundamentos del PDA" queda en `fundamentos`). El TODO en ese método deja anotado que, en su lugar, se podría buscar el nombre por RAG con pgvector o un vectorstore como Chroma o Pinecone.
 
 ### Servicios Docker
 
