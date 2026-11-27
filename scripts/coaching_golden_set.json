@@ -1,0 +1,110 @@
+[
+  {
+    "id": "C01",
+    "question": "¿Cómo dar feedback a un perfil con Normas altas? ¿Qué tono, qué longitud y cuál es su necesidad crítica?",
+    "expected_answer": "Tono preciso, claro y formal. Devolución de 200 a 320 palabras, con el puntaje desglosado por criterio. Necesidad crítica: seguridad. Evita el conflicto y el error.",
+    "key_facts": [
+      "200-320",
+      "seguridad",
+      "preciso"
+    ],
+    "type": "procedure",
+    "relevant_docs": [
+      "NORMAS_ALTA"
+    ],
+    "relevant_files": [
+      "normas_alta.md"
+    ],
+    "evidence": [
+      {
+        "doc": "NORMAS_ALTA",
+        "text": "Necesidad crítica: seguridad. Evita: el conflicto y el error."
+      },
+      {
+        "doc": "NORMAS_ALTA",
+        "text": "Preciso, claro y respetuoso. Formal. Media-larga: 200-320 palabras, muy ordenadas."
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "question": "¿Cómo dar feedback a un perfil con Riesgo alto? ¿Qué evita, cuál es su necesidad crítica y qué longitud conviene?",
+    "expected_answer": "Necesidad crítica: control. Evita el fracaso. Tono directo y breve, de 120 a 200 palabras, con el veredicto al inicio y un desafío concreto al cierre.",
+    "key_facts": [
+      "control",
+      "fracaso",
+      "120-200"
+    ],
+    "type": "procedure",
+    "relevant_docs": [
+      "RIESGO_ALTO"
+    ],
+    "relevant_files": [
+      "riesgo_alto.md"
+    ],
+    "evidence": [
+      {
+        "doc": "RIESGO_ALTO",
+        "text": "Necesidad crítica: control. Evita: el fracaso."
+      },
+      {
+        "doc": "RIESGO_ALTO",
+        "text": "Directo, seguro y respetuoso. Corta: 120-200 palabras."
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "question": "¿Cómo dar feedback a un perfil con Paciencia alta? ¿Qué longitud, qué evita y cuál es su necesidad crítica?",
+    "expected_answer": "Necesidad crítica: predecir y entender el todo. Evita la inseguridad y los cambios inesperados. Devolución media de 180 a 280 palabras, una mejora por vez y sin urgencia.",
+    "key_facts": [
+      "180-280",
+      "predecir",
+      "inseguridad"
+    ],
+    "type": "procedure",
+    "relevant_docs": [
+      "PACIENCIA_ALTA"
+    ],
+    "relevant_files": [
+      "paciencia_alta.md"
+    ],
+    "evidence": [
+      {
+        "doc": "PACIENCIA_ALTA",
+        "text": "Necesidad crítica: predecir y entender el todo. Evita: la inseguridad y los cambios inesperados."
+      },
+      {
+        "doc": "PACIENCIA_ALTA",
+        "text": "Media: 180-280 palabras. Estructura predecible: lo logrado, qué mejorar (de a una cosa), próximo paso."
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "question": "¿Cómo dar feedback a un perfil con Extroversión baja? ¿Desde qué valor del eje aplica y qué necesita para actuar?",
+    "expected_answer": "Aplica con Extroversión de 0 a 33. Tono formal y objetivo. Necesidad crítica: evidencias objetivas. Devolución de 180 a 280 palabras, con la evidencia de cada observación.",
+    "key_facts": [
+      "0-33",
+      "evidencias objetivas",
+      "180-280"
+    ],
+    "type": "procedure",
+    "relevant_docs": [
+      "EXTROVERSION_BAJA"
+    ],
+    "relevant_files": [
+      "extroversion_baja.md"
+    ],
+    "evidence": [
+      {
+        "doc": "EXTROVERSION_BAJA",
+        "text": "El perfil muestra Extroversión baja (0-33). Necesidad crítica: tener evidencias objetivas para actuar."
+      },
+      {
+        "doc": "EXTROVERSION_BAJA",
+        "text": "Formal, sobrio y objetivo. Media: 180-280 palabras, bien estructuradas."
+      }
+    ]
+  }
+]

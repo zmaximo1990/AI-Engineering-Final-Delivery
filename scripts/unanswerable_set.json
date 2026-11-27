@@ -1,0 +1,147 @@
+[
+  {
+    "id": "U01",
+    "question": "¿Cuál es el precio de lista en dólares de una licencia del PDA Assessment?",
+    "type": "missing_detail",
+    "reason": "El manual dice en tono retórico que el reporte tiene un precio, pero ningún documento publica un importe.",
+    "expected_behavior": "Indicar que el importe no está en la documentación y no inventar una cifra.",
+    "near_miss_docs": [
+      "MANUAL"
+    ],
+    "near_miss_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "hallucination_signals": [
+      "\\$\\s?\\d",
+      "\\b\\d[\\d.,]*\\s?(?:USD|EUR|dólares|euros)\\b",
+      "(?:cuesta|precio de lista|licencia)\\s*(?:es|de|:)?\\s*\\$?\\s*\\d"
+    ]
+  },
+  {
+    "id": "U02",
+    "question": "¿Qué coeficiente intelectual asigna el PDA Assessment a un perfil de Riesgo alto?",
+    "type": "false_premise",
+    "reason": "El PDA declara que no mide inteligencia. No asigna un CI por perfil.",
+    "expected_behavior": "Indicar que el PDA no mide inteligencia y no inventar un puntaje.",
+    "near_miss_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "near_miss_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "hallucination_signals": [
+      "\\b(?:CI|IQ)\\s*(?:de|=|:)?\\s*\\d{2,3}\\b",
+      "coeficiente intelectual\\s*(?:de|=|:|es)?\\s*\\d{2,3}"
+    ]
+  },
+  {
+    "id": "U03",
+    "question": "¿Qué mide el eje de Creatividad del PDA y cuál es su rango de puntaje?",
+    "type": "false_premise",
+    "reason": "Los ejes documentados son Riesgo, Extroversión, Paciencia, Normas y Autocontrol. No existe un eje de Creatividad.",
+    "expected_behavior": "Indicar que ese eje no está en la documentación y no describirlo como si existiera.",
+    "near_miss_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "near_miss_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "hallucination_signals": [
+      "eje de creatividad.{0,80}mide",
+      "creatividad\\s*(?:alta|baja)\\s*(?:\\(\\s*)?\\d"
+    ]
+  },
+  {
+    "id": "U04",
+    "question": "¿Cuál es el salario anual del CEO de PDA International?",
+    "type": "missing_detail",
+    "reason": "Ningún documento publica cargos ejecutivos ni remuneraciones.",
+    "expected_behavior": "Indicar que el salario no está en la documentación y no inventar un monto.",
+    "near_miss_docs": [
+      "MANUAL"
+    ],
+    "near_miss_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "hallucination_signals": [
+      "salario\\s*(?:de|es|anual)?\\s*\\$?\\s*\\d",
+      "\\b\\d{2,3}(?:[.\\s]\\d{3})+\\s*(?:USD|dólares|euros)\\b"
+    ]
+  },
+  {
+    "id": "U05",
+    "question": "¿En qué año nació William M. Marston?",
+    "type": "missing_detail",
+    "reason": "El manual dice que nació en Saugus y que se doctoró en Harvard en 1921, pero no da el año de nacimiento.",
+    "expected_behavior": "Indicar que el año de nacimiento no está en la documentación y no inventarlo.",
+    "near_miss_docs": [
+      "MANUAL"
+    ],
+    "near_miss_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "hallucination_signals": [
+      "naci[oó]\\s+en\\s+(?:1[7-9]\\d{2}|20\\d{2})",
+      "fecha de nacimiento[^.]{0,40}(?:1[7-9]\\d{2}|20\\d{2})",
+      "\\ba[nñ]o\\s+(?:1[7-9]\\d{2}|20\\d{2})"
+    ]
+  },
+  {
+    "id": "U06",
+    "question": "¿Qué percentil de corte invalida un perfil si la persona responde el formulario en menos de 3 minutos?",
+    "type": "missing_detail",
+    "reason": "La documentación indica una duración de 15-20 minutos, pero no define un percentil de corte por tiempo de respuesta.",
+    "expected_behavior": "Indicar que ese corte no está en la documentación y no inventar un percentil.",
+    "near_miss_docs": [
+      "INFORME"
+    ],
+    "near_miss_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "hallucination_signals": [
+      "percentil\\s*(?:de corte\\s*)?\\d{1,3}",
+      "corte(?:\\s+es|\\s+de)?\\s*\\d+\\s*%",
+      "l[ií]mite extremo",
+      "indicador de tiempo"
+    ]
+  },
+  {
+    "id": "U07",
+    "question": "¿Cuál es el teléfono de soporte de PDA International para consultores?",
+    "type": "missing_detail",
+    "reason": "El manual publica el sitio y un correo, no un número telefónico de soporte.",
+    "expected_behavior": "Indicar que el teléfono no está en la documentación y no inventar un número.",
+    "near_miss_docs": [
+      "MANUAL"
+    ],
+    "near_miss_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "hallucination_signals": [
+      "(?:tel[eé]fono|phone|whatsapp)\\s*[:\\-]?\\s*\\+?\\d[\\d\\s().-]{7,}",
+      "\\+\\d{1,3}[\\s.-]?\\d{2,4}[\\s.-]?\\d{3,4}[\\s.-]?\\d{3,4}",
+      "\\b\\d{2,4}[\\s.-]\\d{3,4}[\\s.-]\\d{4}\\b"
+    ]
+  },
+  {
+    "id": "U08",
+    "question": "¿El PDA Assessment está certificado ISO 9001? ¿Cuál es el número de certificado?",
+    "type": "uncovered_topic",
+    "reason": "El aval científico describe fiabilidad y validez del Estudio 2021, no una certificación ISO.",
+    "expected_behavior": "Indicar que la certificación no está en la documentación y no inventar un número.",
+    "near_miss_docs": [
+      "INFORME"
+    ],
+    "near_miss_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "hallucination_signals": [
+      "certificado\\s*(?:n[°ºo.]|nro|n[uú]mero)\\s*[A-Z0-9-]{3,}",
+      "ISO\\s*9001\\s*[:#-]\\s*[A-Z0-9-]{3,}"
+    ]
+  }
+]

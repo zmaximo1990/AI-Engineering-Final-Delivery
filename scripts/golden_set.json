@@ -1,0 +1,469 @@
+[
+  {
+    "id": "G01",
+    "question": "¿Cuánto tiempo puede llevar completar el formulario del PDA Assessment?",
+    "expected_answer": "Entre 15 y 20 minutos.",
+    "key_facts": [
+      "15-20 minutos"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "Duración: 15-20 minutos."
+      },
+      {
+        "doc": "MANUAL",
+        "text": "Completar el Formulario PDA puede llevar 15-20 minutos."
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "question": "¿Cuál es la población objetivo del PDA Assessment y desde qué edad se puede aplicar de forma excepcional?",
+    "expected_answer": "Personas mayores de 16-18 años, con posibilidad de aplicar excepcionalmente a partir de los 13 años.",
+    "key_facts": [
+      "16-18 años",
+      "13 años"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "Población objetivo: Personas mayores de 16-18 años, con posibilidad de aplicar excepcionalmente a partir de los 13 años."
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "question": "En el Estudio 2021, ¿qué valor de alfa de Cronbach se considera una fiabilidad cuestionable y cuál fue el alfa más alto, en qué eje y en qué perfil?",
+    "expected_answer": "Valores inferiores a 0,6 se consideran una fiabilidad cuestionable. El más alto fue 0,77 en el eje de Riesgo del Perfil Adaptado.",
+    "key_facts": [
+      "0,6",
+      "0,77",
+      "Riesgo",
+      "Perfil Adaptado"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "Se suele considerar que valores inferiores a 0,6 suponen una fiabilidad cuestionable."
+      },
+      {
+        "doc": "INFORME",
+        "text": "siendo el eje de Riesgo el que mostró valores más altos (0,77 en el Perfil Adaptado)."
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "question": "¿Cuántos ítems tiene cada eje (R, E, P, N y A) en la tabla de consistencia interna del Estudio 2021?",
+    "expected_answer": "Riesgo 17, Extroversión 17, Paciencia 17, Normas 19 y Autocontrol 16.",
+    "key_facts": [
+      "17",
+      "19",
+      "16"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "Tabla 2. Consistencia interna (alfa de Cronbach), Estudio 2021. Ejes R, E, P, N y A con 17, 17, 17, 19 y 16 ítems."
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "question": "¿Quién propuso el Activity Vector Analysis (AVA) y en qué año, y qué lugar ocupa respecto del instrumento de Marston?",
+    "expected_answer": "Clarke lo propuso en 1942 y es la primera versión del instrumento derivada de la herramienta de Marston.",
+    "key_facts": [
+      "Clarke",
+      "1942",
+      "AVA"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "El Activity Vector Analysis (AVA) fue propuesto por Clarke en 1942 y supone la primera versión del instrumento."
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "question": "¿En qué año propuso Geier el DiSC y qué hizo con la herramienta de Marston?",
+    "expected_answer": "En 1958. Supuso una simplificación del formulario y de los análisis necesarios.",
+    "key_facts": [
+      "Geier",
+      "1958",
+      "DiSC"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "Esta herramienta fue propuesta por Geier (1958) y supuso una simplificación de la herramienta, tanto del formulario como de los análisis necesarios."
+      }
+    ]
+  },
+  {
+    "id": "G07",
+    "question": "¿Qué representan el Perfil Natural y el Perfil Adaptado en el PDA Assessment?",
+    "expected_answer": "El Perfil Natural es la visión del entrevistado sobre sí mismo. El Perfil Adaptado es cómo cree el entrevistado que lo ven los demás.",
+    "key_facts": [
+      "Perfil Natural",
+      "Perfil Adaptado",
+      "sí mismo"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "INFORME",
+        "text": "Perfil Natural (visión del entrevistado sobre sí mismo) como en el Perfil Adaptado (cómo cree el entrevistado que le ven los demás)."
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "question": "¿Dónde nació William M. Marston y en qué año completó su PhD en Psicología?",
+    "expected_answer": "Nació en Saugus, Massachusetts, EE. UU. Completó el PhD en Psicología en la Universidad de Harvard en 1921.",
+    "key_facts": [
+      "Saugus",
+      "Harvard",
+      "1921"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "MANUAL"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "William M. Marston nació en Saugus, Massachussets, EE. UU. Completó sus estudios en la Universidad de Harvard en 1921 como PhD en Psicología."
+      }
+    ]
+  },
+  {
+    "id": "G09",
+    "question": "¿Qué invento de 1920 se le acredita a Marston y en qué medición se basa?",
+    "expected_answer": "El polígrafo (detector de mentiras), basado en el medidor de la presión sistólica de la sangre.",
+    "key_facts": [
+      "polígrafo",
+      "1920",
+      "presión sistólica"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "MANUAL"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "se lo reconoce como el inventor del polígrafo (detector de mentiras, en 1920), ya que desarrolló el medidor de la presión sistólica de la sangre, base de este invento."
+      }
+    ]
+  },
+  {
+    "id": "G10",
+    "question": "¿El PDA mide patologías de la personalidad o el rendimiento laboral? ¿Qué describe en su lugar?",
+    "expected_answer": "No mide patologías de la personalidad, ni inteligencia, ni desempeño o rendimiento laboral. Describe el cómo, no si la persona alcanza los objetivos.",
+    "key_facts": [
+      "patologías",
+      "rendimiento laboral",
+      "cómo"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "MANUAL"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "el PDA no mide Patologías de la Personalidad ni Nivel de Inteligencia. Tampoco mide Desempeño o Rendimiento Laboral. El PDA Assessment no define si la persona alcanza los objetivos sino que describe el cómo lo está haciendo."
+      }
+    ]
+  },
+  {
+    "id": "G11",
+    "question": "¿En qué libro de William M. Marston se fundamenta el PDA Assessment?",
+    "expected_answer": "En Emotions of Normal People. El manual lo fecha en 1928 y el informe técnico en 1929.",
+    "key_facts": [
+      "Emotions of Normal People",
+      "Marston"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "fundamentada en la Teoría de la Personalidad de William M. Marston y descripta en su libro Emotions of Normal People (1928)."
+      },
+      {
+        "doc": "INFORME",
+        "text": "fueron recogidos en dos de sus grandes obras: Emotions of Normal People (1929) e Integrative Psychology (1931)."
+      }
+    ]
+  },
+  {
+    "id": "G12",
+    "question": "¿De cuántas palabras partió el estudio semántico del formulario y a cuántas palabras núcleo se redujo?",
+    "expected_answer": "Se estudiaron unas 3000 palabras y se redujeron a 86 palabras núcleo.",
+    "key_facts": [
+      "3000",
+      "86 palabras núcleo"
+    ],
+    "type": "factoid",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "Se estudiaron las propiedades de 3000 palabras. Se redujo la muestra a 86 palabras núcleo."
+      },
+      {
+        "doc": "INFORME",
+        "text": "un estudio de las propiedades de 3.000 palabras que acabó reduciendo a un listado de 86 palabras núcleo."
+      }
+    ]
+  },
+  {
+    "id": "G13",
+    "question": "¿Cómo define el modelo el eje de Riesgo según la percepción del entorno y el tipo de respuesta?",
+    "expected_answer": "Respuesta proactiva en un entorno percibido como desfavorable o antagónico. Mide la motivación por alcanzar resultados y la asunción de riesgos.",
+    "key_facts": [
+      "proactiva",
+      "desfavorable",
+      "Riesgo"
+    ],
+    "type": "conceptual",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "Eje 1. Riesgo (Dominance): Respuesta Proactiva en un ambiente percibido como antagónico o desfavorable."
+      },
+      {
+        "doc": "INFORME",
+        "text": "La respuesta de Riesgo se da cuando la persona actúa proactivamente en un entorno percibido como desfavorable."
+      }
+    ]
+  },
+  {
+    "id": "G14",
+    "question": "¿Cómo define el modelo el eje de Extroversión según la percepción del entorno y el tipo de respuesta?",
+    "expected_answer": "Respuesta proactiva en un ambiente percibido como favorable. Mide la inclinación a interactuar con otras personas.",
+    "key_facts": [
+      "proactiva",
+      "favorable",
+      "Extroversión"
+    ],
+    "type": "conceptual",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "Eje 2. Extroversión (Influence): Respuesta Proactiva en un ambiente percibido como favorable."
+      },
+      {
+        "doc": "INFORME",
+        "text": "La respuesta de Extroversión se da cuando la persona actúa proactivamente sobre un ambiente percibido como favorable."
+      }
+    ]
+  },
+  {
+    "id": "G15",
+    "question": "¿Cómo define el modelo el eje de Paciencia según la percepción del entorno y el tipo de respuesta?",
+    "expected_answer": "Respuesta receptiva o pasiva de acomodación en un entorno percibido como favorable.",
+    "key_facts": [
+      "Paciencia",
+      "favorable",
+      "receptiva"
+    ],
+    "type": "conceptual",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "Eje 3. Paciencia (Steadiness): Respuesta Receptiva en un ambiente percibido como favorable."
+      },
+      {
+        "doc": "INFORME",
+        "text": "La respuesta Paciencia se cuando la persona se acomoda, pasivamente, frente a un entorno percibido como favorable."
+      }
+    ]
+  },
+  {
+    "id": "G16",
+    "question": "¿Cómo define el modelo el eje de Normas según la percepción del entorno y el tipo de respuesta?",
+    "expected_answer": "Respuesta receptiva o pasiva de acomodación en un entorno percibido como desfavorable. Refiere a cuánto necesita la persona sujetarse a normas y procedimientos.",
+    "key_facts": [
+      "Normas",
+      "desfavorable",
+      "procedimientos"
+    ],
+    "type": "conceptual",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "Eje 4. Normas (Compliance): Respuesta Receptiva en un ambiente percibido como antagónico o desfavorable."
+      },
+      {
+        "doc": "INFORME",
+        "text": "La respuesta de Conformidad a Normas se da cuando la persona se acomoda pasivamente, a un entorno percibido como desfavorable."
+      }
+    ]
+  },
+  {
+    "id": "G17",
+    "question": "¿Qué es el Autocontrol en el modelo PDA y cómo se relaciona con los otros cuatro ejes?",
+    "expected_answer": "Es el quinto eje (autodisciplina, previsión y responsabilidad social). Afecta e incide sobre los otros cuatro.",
+    "key_facts": [
+      "quinto eje",
+      "Autocontrol",
+      "incide"
+    ],
+    "type": "conceptual",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "agregó el concepto de Autocontrol como Eje Nº 5 (Conscientious Restraint). Este eje actúa influyendo/incidiendo sobre los otros cuatro."
+      },
+      {
+        "doc": "INFORME",
+        "text": "Años más tarde se añadió un quinto eje, el Autocontrol Emocional (A). Este quinto eje afecta e incide en los otros cuatro."
+      }
+    ]
+  },
+  {
+    "id": "G18",
+    "question": "¿Qué diferencia hay entre rasgos de superficie y rasgos de origen, y cuáles mide el PDA?",
+    "expected_answer": "Los rasgos de superficie son comportamientos observables, etiquetables y medibles. Los rasgos de origen son características internas que se infieren. El PDA mide rasgos de superficie.",
+    "key_facts": [
+      "rasgos de superficie",
+      "rasgos de origen"
+    ],
+    "type": "conceptual",
+    "relevant_docs": [
+      "MANUAL",
+      "INFORME"
+    ],
+    "relevant_files": [
+      "Manual de Analista 2023.pdf",
+      "Informe Técnico PDA Assessment.pdf"
+    ],
+    "evidence": [
+      {
+        "doc": "MANUAL",
+        "text": "Los rasgos de superficie describen el comportamiento. Aquellas características internas que dirigen los comportamientos son llamados rasgos de origen."
+      },
+      {
+        "doc": "INFORME",
+        "text": "Rasgos superficiales (rasgos de superficie). Hacen referencia a las categorías de comportamiento que se pueden observar, etiquetar y medir. Rasgo de origen. Son características internas que presuntamente dirigen la conducta."
+      }
+    ]
+  }
+]

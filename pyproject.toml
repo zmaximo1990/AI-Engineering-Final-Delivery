@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "end-delivery"
+version = "0.1.0"
+description = "PDA Analyst mentor: RAG + hierarchical agents + FastAPI + HITL"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+[tool.setuptools]
+packages = []

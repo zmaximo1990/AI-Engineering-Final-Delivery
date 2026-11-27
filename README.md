@@ -1,0 +1,218 @@
+# Entrega final | Mentor virtual Analista PDA
+
+Sistema de IA que actúa como **mentor virtual** de un curso de **Analista PDA**: clasifica la intención del usuario y resuelve consultas semánticas (RAG híbrido), consultas con tools sobre Postgres, o calificación de respuestas de desafio (texto + score de 1..10) utilizando un grafo jerárquico + HITL.
+
+## Qué es el proyecto
+
+Mentor del tópico **Analista PDA** (teoría de análisis conductual). Tres intents:
+
+| Intent | Comportamiento |
+|--------|----------------|
+| `semantic_query` | RAG híbrido (vector + BM25) sobre teoría PDA. **Único camino que usa Chroma.** |
+| `tool_query` | Agente ReAct con tools Postgres (estudiantes, respuestas, desafíos, playbooks). |
+| `grade_response` | Supervisor → retriever → `style_mapper` → `teacher` → validator → synthesizer → HITL. **Sin RAG.** |
+
+La calificación produce una `Appreciation` (`approved=false`) y espera `POST /tasks/{id}/approve` de un mentor humano (HITL).
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  client[HTTP_client] --> api[FastAPI_api]
+  api -->|JobStore| redis[(Redis)]
+  api -->|create_task| task_loop["asyncio.create_task @task"]
+  task_loop --> lg[LangGraph]
+  lg --> pg[(Postgres_dominio_y_checkpoints)]
+  lg -->|solo_semantic_query| chroma[(Chroma)]
+  lg --> llm[LLM_LangSmith]
+```
+
+### Runtime
+
+- **FastAPI** acepta HTTP, crea el job en Redis y agenda `run_job` / `resume_job` con `@task` (`asyncio.create_task`) en el **mismo event loop**. Sin Celery.
+- **Postgres**: dominio (`User`, `Challenge`, `ChallengeResponse`, `Appreciation`, `CoachingStyle`) + checkpoints LangGraph (`AsyncPostgresSaver`, `thread_id=job_id`).
+- **Redis**: solo JobStore efímero (`PENDING` / `RUNNING` / `AWAITING_APPROVAL` / `DONE` / `FAILED`) con TTL.
+- **Chroma**: índice vectorial para `semantic_query`.
+- Sync inevitable (PDF / Chroma client / BM25): encapsulado en `asyncio.to_thread` (ingesta, construcción del híbrido, conteos).
+
+### Por qué grade no usa RAG
+
+Forzar retrieve de playbooks por similitud generaba falsos matches entre ejes alto/bajo. El mapeo REPNA → `CoachingStyle` es **reglas + Postgres** (`style_mapper`). La spec exige RAG en el sistema; lo cubre `semantic_query`.
+
+### Servicios Docker
+
+`api`, `postgres:16`, `redis`, `chromadb`.
+
+## Grafo
+
+```mermaid
+flowchart TD
+  startNode([START]) --> intentClassifier
+  intentClassifier -->|semantic_query| ragDirect
+  intentClassifier -->|tool_query| toolAgent
+  intentClassifier -->|grade_response| supervisor
+  ragDirect --> endNode([END])
+  toolAgent --> endNode
+  supervisor -->|retriever| retrieverNode
+  supervisor -->|style_mapper| styleMapper
+  styleMapper --> teacher
+  retrieverNode --> supervisor
+  teacher --> supervisor
+  supervisor -->|validator| validator
+  validator -->|rechazado| supervisor
+  validator -->|ok_o_agotado| synthesizer
+  supervisor -->|tope| synthesizer
+  synthesizer --> hitlGate
+  hitlGate -->|approved| endNode
+```
+
+- Edge fija `style_mapper` **→** `teacher` (el supervisor no elige `teacher` directo) ya que el teacher requiere del tone brief antes de armar el borrador.
+- Validator: fail → supervisor hasta `MAX_SPECIALIST_RUNS`; si agota → synthesizer con `validation_passed=false`.
+- HITL al final del camino de calificación.
+
+## Intent classifier + tools
+
+El classifier (structured output + heurística de respaldo) elige el intent.
+
+Tools Postgres: `list_students`, `get_student`, `get_response`, `list_responses`, `get_challenge`, `list_coaching_styles`, `get_coaching_style`.
+
+Tool RAG: `search_knowledge` (híbrido; `coaching_style` solo si fueron indexados).
+
+## Pydantic
+
+Validación en API (`TaskCreate`, `TaskView`, `ApproveBody`, `HealthResponse`), tools, `IntentClassification`, `SupervisorDecision`, `ToneBrief`, `TeacherDraft` (`score` 1..10), HITL `{approved: bool}`.
+
+## Estructura
+
+```text
+api/                 # FastAPI + agents + RAG + jobs
+  agents/            # intent, supervisor, retriever, style_mapper, teacher, ...
+  rag/               # extraction, chunking, ingest, vectorstore, retriever
+  tools/             # domain + search_knowledge
+app/                 # frontend placeholder
+data/                # theory, rubrics (desafío + cómo calificarlo), coaching_styles, pdas, users.csv
+scripts/             # sample_mixed_intents, evaluate_rag
+docker-compose.yml
+```
+
+## Bootstrap / fixtures
+
+Al arrancar `api`, si la DB/índice están vacíos:
+
+- `data/rubrics/` es el catálogo de desafíos posibles del dominio (un `.md` por tema). Cada archivo define el desafío y las instrucciones para calificar una respuesta del mismo (criterios, niveles y errores frecuentes); ese cuerpo queda en `Challenge.rubric`. El bootstrap materializa hasta `FIXTURES_CHALLENGES_COUNT` (default 3) como filas `Challenge`.
+- Un `CoachingStyle` por `data/coaching_styles/*.md`.
+- Users desde `data/users.csv`; `User.pda` es el markdown de `data/pdas/<archivo>` indicado en la columna `pda`.
+- 1 `ChallengeResponse` por par challenge × user.
+- Ingest Chroma: `theory` siempre; `coaching_styles` solo si `RAG_INDEX_COACHING_STYLES=true`.
+
+## Setup / Docker
+
+```bash
+cd deliveries/endDelivery
+cp .env.dist .env   # completar OPENAI_API_KEY y LANGSMITH_API_KEY
+docker compose up --build
+```
+
+### Clean + reinicio
+
+El bootstrap solo seed/ingiere si Postgres o Chroma están vacíos. Para partir de cero (borrar volúmenes e ingerir de nuevo):
+
+```bash
+cd deliveries/endDelivery
+docker compose down -v
+docker compose up --build
+```
+
+`-v` borra `postgres_data`, `redis_data` y `chroma_data`. Al levantar `api`, el bootstrap vuelve a:
+
+1. Crear tablas + fixtures (users, challenges, coaching styles, responses).
+2. Ingerir Chroma si `collection_count == 0` (`theory`; y coaching styles solo si `RAG_INDEX_COACHING_STYLES=true`).
+
+API: http://127.0.0.1:8000 — Swagger: `/docs` — Health: `/health`.
+
+| Método | Ruta | Qué hace |
+|--------|------|----------|
+| `GET` | `/health` | Postgres + Redis + Chroma |
+| `POST` | `/tasks` | Encola job y devuelve `job_id` |
+| `GET` | `/tasks` | Lista jobs (`?status=` opcional, `?limit=` default 100) |
+| `GET` | `/tasks/{id}` | Estado / resultado de un job |
+| `POST` | `/tasks/{id}/approve` | Reanuda HITL (`{"approved": true}`) |
+
+Puertos publicados en el host: Postgres **5433**, Redis **6381**, Chroma **8001**, API **8000**.
+
+Local (servicios en Compose, API en host):
+
+```bash
+docker compose up -d postgres redis chromadb
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export PYTHONPATH=.
+uvicorn api.main:app --reload --port 8000
+```
+
+## Métricas RAG
+
+```bash
+PYTHONPATH=. python scripts/evaluate_rag.py
+PYTHONPATH=. python scripts/evaluate_rag.py -k 5
+PYTHONPATH=. python scripts/evaluate_rag.py -p openai
+```
+
+El índice tiene que existir (bootstrap o ingest). El script no reingesta. Si Chroma está vacío, corta con un error.
+
+Al inicio imprime cobertura: `collection_count`, documentos cargados, counts por `doc_type` y top sources. Después puntúa el golden set de teoría ([scripts/golden_set.json](scripts/golden_set.json), 18 preguntas) contra el retriever híbrido. Un chunk cuenta si su `source` está en `relevant_files`. La latencia es la media de esas búsquedas.
+
+| Métrica | Qué mide | Aceptable |
+|---------|----------|-----------|
+| Precision@k | Chunks del top-k que vienen de un archivo esperado / k | 0.50–1.00 |
+| Recall@k | Documentos esperados que aparecen en el top-k / esperados | 0.80–1.00 |
+| F1@k | Media armónica de Precision@k y Recall@k de cada pregunta | 0.60–1.00 |
+| MRR@k | Media de 1/rank del primer chunk relevante (0 si no hay) | 0.50–1.00 |
+| Hit@k | Preguntas con al menos un documento esperado | 0.80–1.00 |
+
+Hechos que están en los dos PDFs listan ambos archivos. Hechos de un solo PDF listan solo ese archivo. `k` default es `hybrid_k` (5). El golden set no llama al chat model; la búsqueda vectorial sí usa `OPENAI_API_KEY`.
+
+[scripts/coaching_golden_set.json](scripts/coaching_golden_set.json) (feedback a normas altas, riesgo alto, paciencia alta y extroversión baja) se puntúa solo si `RAG_INDEX_COACHING_STYLES=true`. Con el default `false` se omite.
+
+[scripts/unanswerable_set.json](scripts/unanswerable_set.json) (8 preguntas) pasa por el mismo prompt que `semantic_query`. Una pregunta pasa si la respuesta dice que el contexto no alcanza y no matchea un patrón de alucinación. `-p` elige el proveedor de ese bloque (`openai`, `anthropic`, `gemini`). Si falta la API key, ese bloque se corta. Abstención y pass son aceptables desde 0.80. Una señal de alucinación solo es aceptable en 0.00.
+
+### Sync vía `to_thread`
+
+| Llamada | Motivo |
+|---------|--------|
+| Extracción PDF / MarkItDown / pdfminer | APIs sync |
+| Upsert / count Chroma HTTP client | cliente sync |
+| Construcción BM25 + carga corpus | CPU sync |
+| `HybridRetriever` primera build | envuelve lo anterior |
+
+## Sample test
+
+```bash
+PYTHONPATH=. python scripts/sample_mixed_intents.py --base-url http://127.0.0.1:8000
+```
+
+Cinco solicitudes: teoría PDA; **“Cómo dar feedback a normas altas?”**; listar estudiantes/respuestas; dos calificaciones con auto-approve HITL.
+
+Con `RAG_INDEX_COACHING_STYLES=false` (default) la pregunta de feedback puede devolver poco de playbooks; para evidencia completa: flag `true` y re-ingest (colección vacía o forzada).
+
+## Observabilidad
+
+LangSmith por defecto (`LANGSMITH_API_KEY`, `LANGCHAIN_PROJECT=end-delivery`). Las corridas del grafo y tools aparecen como traces.
+
+## Variables de entorno
+
+| Variable | Default | Rol |
+|----------|---------|-----|
+| `DATABASE_URL` | `postgresql+asyncpg://pda:pda@localhost:5433/pda_mentor` | Postgres dominio + checkpoints |
+| `REDIS_URL` | `redis://localhost:6381/0` | JobStore |
+| `CHROMA_HOST` / `CHROMA_PORT` | localhost / 8001 | Vector store |
+| `CHROMA_COLLECTION` | `pda_theory` | Colección |
+| `LLM_PROVIDER` | openai | Chat model |
+| `OPENAI_API_KEY` | — | Chat + embeddings |
+| `LANGSMITH_API_KEY` | — | Tracing |
+| `FIXTURES_CHALLENGES_COUNT` | 3 (max 16) | Cuántos desafíos de `data/rubrics/` se seedean |
+| `RAG_INDEX_COACHING_STYLES` | **false** | Indexar playbooks para semantic_query |
+| `STYLE_MAPPER_MAX_PLAYBOOKS` | 3 | Tope de estilos al calificar |
+| `MAX_SUPERVISOR_STEPS` | 8 | Tope del supervisor |
+| `MAX_SPECIALIST_RUNS` | 2 | Reintentos |
+| `JOB_TTL_SECONDS` | 86400 | TTL Redis jobs |
