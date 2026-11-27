@@ -224,6 +224,10 @@ Hechos que están en los dos PDFs listan ambos archivos. Hechos de un solo PDF l
 
 [scripts/unanswerable_set.json](scripts/unanswerable_set.json) (8 preguntas) pasa por el mismo prompt que `semantic_query`. Una pregunta pasa si la respuesta dice que el contexto no alcanza y no matchea un patrón de alucinación. `-p` elige el proveedor de ese bloque (`openai`, `anthropic`, `gemini`). Si falta la API key, ese bloque se corta. Abstención y pass son aceptables desde 0.80. Una señal de alucinación solo es aceptable en 0.00.
 
+### RAG metrics example
+
+En el archivo `rag_metrics.example` se encuenta un log de una ejecucion ejemplo.
+
 ### Sync vía `to_thread`
 
 | Llamada | Motivo |
