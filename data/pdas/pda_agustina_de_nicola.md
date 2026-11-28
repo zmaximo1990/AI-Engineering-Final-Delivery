@@ -1,4 +1,4 @@
-# PDA de demo: Agus De Nicola
+# PDA de demo: Agustina De Nicola
 
 Texto pensado para el campo `User.pda` de una segunda alumna de demo. Es un extracto traducido al español del
 Behavioral Profile Report (PDA International, 05.01.2026); no forma parte del corpus RAG.
