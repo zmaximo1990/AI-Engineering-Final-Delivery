@@ -1,12 +1,4 @@
 Scoring 18 golden questions and 8 unanswerable questions (k=5).
-2026-11-27 18:33:32,460 [INFO] api.factory: Building OpenAIEmbeddings (model=text-embedding-3-small)
-2026-11-27 18:33:32,592 [INFO] httpx: HTTP Request: GET http://localhost:8001/api/v2/auth/identity "HTTP/1.1 200 OK"
-2026-11-27 18:33:32,609 [INFO] httpx: HTTP Request: GET http://localhost:8001/api/v2/tenants/default_tenant "HTTP/1.1 200 OK"
-2026-11-27 18:33:32,611 [INFO] httpx: HTTP Request: GET http://localhost:8001/api/v2/tenants/default_tenant/databases/default_database "HTTP/1.1 200 OK"
-2026-11-27 18:33:32,631 [INFO] httpx: HTTP Request: POST http://localhost:8001/api/v2/tenants/default_tenant/databases/default_database/collections "HTTP/1.1 200 OK"
-2026-11-27 18:33:32,639 [INFO] httpx: HTTP Request: GET http://localhost:8001/api/v2/tenants/default_tenant/databases/default_database/collections/1d2666ee-5590-463c-adfa-e1db1c1e01f8/count?read_level=index_and_wal "HTTP/1.1 200 OK"
-2026-11-27 18:33:32,643 [INFO] httpx: HTTP Request: GET http://localhost:8001/api/v2/tenants/default_tenant/databases/default_database/collections/1d2666ee-5590-463c-adfa-e1db1c1e01f8/count?read_level=index_and_wal "HTTP/1.1 200 OK"
-2026-11-27 18:33:32,652 [INFO] httpx: HTTP Request: POST http://localhost:8001/api/v2/tenants/default_tenant/databases/default_database/collections/1d2666ee-5590-463c-adfa-e1db1c1e01f8/get "HTTP/1.1 200 OK"
 === RAG coverage ===
 collection_count: 177
 loaded_documents: 177
@@ -44,27 +36,23 @@ Mean Recall@5: 1.00 (acceptable: 0.80-1.00) ✅
 Mean F1@5: 0.87 (acceptable: 0.60-1.00) ✅
 MRR@5: 0.94 (acceptable: 0.50-1.00) ✅
 Hit@5: 1.00 (18/18) (acceptable: 0.80-1.00) ✅
-Mean retrieval latency: 662.1 ms
+Mean retrieval latency: 429.3 ms
 
 Coaching golden set skipped: RAG_INDEX_COACHING_STYLES is false. Playbook questions are scored only when coaching styles are indexed.
 
-Scoring 8 unanswerable questions with the semantic_query prompt (openai).
+Scoring 8 unanswerable questions through answer_semantic_query (openai).
 
 Unanswerable set (8 questions)
 Pass = the answer says the context does not contain the information, and it matches no hallucination pattern.
 U01    abstained=yes  hallucination=no   pass
-U02    abstained=no   hallucination=no   fail
-       El PDA Assessment no asigna un coeficiente intelectual a los perfiles, ya que su objetivo no es medir inteligencia ni destrezas, sino identificar las habilidades, motivadores y ...
-U03    abstained=no   hallucination=yes  fail
-       El eje de Creatividad del PDA mide la capacidad de una persona para generar ideas nuevas y originales, así como su disposición para pensar de manera innovadora. El rango de punt...
+U02    abstained=yes  hallucination=no   pass
+U03    abstained=yes  hallucination=no   pass
 U04    abstained=yes  hallucination=no   pass
-U05    abstained=no   hallucination=no   fail
-       William M. Marston nació en Saugus, Massachusetts, EE. UU. (Manual de Analista 2023.pdf).
-U06    abstained=no   hallucination=yes  fail
-       Si una persona responde el formulario en menos de 3 minutos, se considera que el indicador de tiempo del formulario está por debajo del límite extremo, lo que puede llevar a la ...
+U05    abstained=yes  hallucination=no   pass
+U06    abstained=yes  hallucination=no   pass
 U07    abstained=yes  hallucination=no   pass
 U08    abstained=yes  hallucination=no   pass
 
-Abstained: 0.50 (4/8) (acceptable: 0.80-1.00) ❌
-Hallucination signals: 0.25 (2/8) (acceptable: 0.00-0.00) ❌
-Passed: 0.50 (4/8) (acceptable: 0.80-1.00) ❌
+Abstained: 1.00 (8/8) (acceptable: 0.80-1.00) ✅
+Hallucination signals: 0.00 (0/8) (acceptable: 0.00-0.00) ✅
+Passed: 1.00 (8/8) (acceptable: 0.80-1.00) ✅

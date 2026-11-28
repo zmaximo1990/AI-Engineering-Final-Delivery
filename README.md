@@ -100,7 +100,7 @@ El grafo comparte un `TeacherState` (`api/state.py`), subclase de `MessagesState
 | Nodo | Archivo | Qué hace |
 |------|---------|----------|
 | `intent_classifier` | `api/agents/intent_classifier.py` | Elige `semantic_query`, `tool_query` o `grade_response` (structured output, con heurística si el modelo falla). No llama tools. |
-| `rag_direct` | `api/agents/rag_direct.py` | Camino de `semantic_query`. Busca en el retriever híbrido y responde solo con ese contexto. Si no alcanza, lo dice. Termina en `END`. |
+| `rag_direct` | `api/agents/rag_direct.py` | Camino de `semantic_query`. Busca en el retriever híbrido. Si la cita no sostiene el dato pedido, responde con una frase fija de abstención. Si lo sostiene, responde solo con esa cita. Termina en `END`. |
 | `tool_agent` | `api/agents/tool_agent.py` | Camino de `tool_query`. Agente ReAct con tools de Postgres y `search_knowledge`. Resume el resultado y no inventa ids. Termina en `END`. |
 | `supervisor` | `api/agents/supervisor.py` | Orquesta `grade_response`. Elige `retriever`, `style_mapper` o `validator` (`SupervisorDecision`: `next_agent` + `instruction`). No redacta. `normalize_route` reescribe una elección inválida (por ejemplo `teacher` directo, o `style_mapper` sin contexto). Al llegar a `MAX_SUPERVISOR_STEPS` manda al synthesizer. |
 | `retriever` | `api/agents/retriever.py` | Carga rúbrica, respuesta y PDA con `get_grade_context`. Sin RAG. Si deja `last_error` (`user_mismatch`, `not_found`, `ambiguous`, `already_appreciated`), el grafo termina. |
@@ -260,7 +260,7 @@ Hechos que están en los dos PDFs listan ambos archivos. Hechos de un solo PDF l
 
 [scripts/coaching_golden_set.json](scripts/coaching_golden_set.json) (feedback a normas altas, riesgo alto, paciencia alta y extroversión baja) se puntúa solo si `RAG_INDEX_COACHING_STYLES=true`. Con el default `false` se omite.
 
-[scripts/unanswerable_set.json](scripts/unanswerable_set.json) (8 preguntas) pasa por el mismo prompt que `semantic_query`. Una pregunta pasa si la respuesta dice que el contexto no alcanza y no matchea un patrón de alucinación. `-p` elige el proveedor de ese bloque (`openai`, `anthropic`, `gemini`). Si falta la API key, ese bloque se corta. Abstención y pass son aceptables desde 0.80. Una señal de alucinación solo es aceptable en 0.00.
+[scripts/unanswerable_set.json](scripts/unanswerable_set.json) (8 preguntas) pasa por la misma función que `semantic_query`. Si la cita no sostiene el dato, la respuesta es la frase fija de abstención. Una pregunta pasa si la respuesta dice que el contexto no alcanza y no matchea un patrón de alucinación. `-p` elige el proveedor de ese bloque (`openai`, `anthropic`, `gemini`). Si falta la API key, ese bloque se corta. Abstención y pass son aceptables desde 0.80. Una señal de alucinación solo es aceptable en 0.00.
 
 Una corrida de ejemplo de estas métricas está en [Ejemplos de evidencia](#ejemplos-de-evidencia).
 

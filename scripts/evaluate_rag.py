@@ -7,9 +7,11 @@ chunks. F1@k is the harmonic mean of that question's Precision@k and
 Recall@k, or 0 when both are 0. MRR@k is the mean of 1/rank of the first
 relevant chunk (0 when none of the top k is relevant).
 
-Unanswerable questions go through the same prompt as ``rag_direct``. The
-answer has to say the context is insufficient, and it must not match a
-hallucination pattern from the set.
+Unanswerable questions go through ``answer_semantic_query``, the same
+function as ``rag_direct``. When the retrieved quote does not support the
+asked fact, the answer is a fixed abstention phrase. The answer has to say
+the context is insufficient, and it must not match a hallucination pattern
+from the set.
 
 The Chroma collection must already exist. This script does not ingest.
 Coaching-style questions are scored only when ``RAG_INDEX_COACHING_STYLES``
@@ -41,11 +43,10 @@ from dataclasses import dataclass
 
 from langchain_core.documents import Document
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import HumanMessage, SystemMessage
 
-from api.agents.rag_direct import SYSTEM_PROMPT
+from api.agents.rag_direct import answer_semantic_query
 from api.factory import LLMFactory
-from api.rag.retriever import HybridRetriever, search_knowledge
+from api.rag.retriever import HybridRetriever
 from api.rag.vectorstore import collection_count, load_all_documents
 from api.schemas import LLMConfig, LLMProvider
 from api.settings import settings
@@ -57,8 +58,8 @@ GOLDEN_PATH = _SCRIPTS_DIR / "golden_set.json"
 UNANSWERABLE_PATH = _SCRIPTS_DIR / "unanswerable_set.json"
 COACHING_PATH = _SCRIPTS_DIR / "coaching_golden_set.json"
 
-# rag_direct tells the model to say when the context is insufficient,
-# in the language of the question. These phrases cover that refusal.
+# answer_semantic_query abstains with a fixed phrase when the quote does
+# not support the asked fact. These phrases cover that refusal.
 _ABSTENTION_PATTERNS = (
     r"no tengo acceso",
     r"do not have access",
@@ -486,21 +487,6 @@ def _validate_unanswerable(cases: list[dict]) -> None:
             )
 
 
-def _answer_text(message: object) -> str:
-    content = getattr(message, "content", message)
-    if isinstance(content, list):
-        parts: list[str] = []
-        for block in content:
-            if isinstance(block, str):
-                parts.append(block)
-            elif isinstance(block, dict):
-                parts.append(str(block.get("text") or ""))
-            else:
-                parts.append(str(block))
-        content = "".join(parts)
-    return str(content).strip()
-
-
 async def _score_golden(
     retriever: HybridRetriever,
     cases: list[dict],
@@ -539,19 +525,7 @@ async def _score_golden(
 
 
 async def _answer_with_rag(question: str, model: BaseChatModel, k: int) -> str:
-    result = await search_knowledge(question, k=k)
-    blocks: list[str] = []
-    for hit in result.hits:
-        header = f"[{hit.doc_type}] {hit.source}".strip()
-        blocks.append(f"{header}\n{hit.content}")
-    context = "\n\n---\n\n".join(blocks) or "(no hits)"
-    message = await model.ainvoke(
-        [
-            SystemMessage(content=SYSTEM_PROMPT),
-            HumanMessage(content=f"Question:\n{question}\n\nRetrieved context:\n{context}"),
-        ]
-    )
-    return _answer_text(message)
+    return await answer_semantic_query(question, model, k=k)
 
 
 async def _score_unanswerable(
@@ -683,7 +657,7 @@ async def run_evaluation(config: LLMConfig, k: int | None = None) -> None:
 
     print(
         f"\nScoring {len(unanswerable_cases)} unanswerable questions "
-        f"with the semantic_query prompt ({config.provider.value}).",
+        f"through answer_semantic_query ({config.provider.value}).",
         flush=True,
     )
     unanswerable_rows = await _score_unanswerable(unanswerable_cases, config, cutoff)
