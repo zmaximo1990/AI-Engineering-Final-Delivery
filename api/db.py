@@ -48,11 +48,14 @@ async def session_scope() -> AsyncIterator[AsyncSession]:
 
 
 async def create_tables() -> None:
-    """Create domain tables if they do not exist."""
+    """Create the unaccent extension and domain tables if they do not exist."""
+    from sqlalchemy import text
+
     from api.models import Base
 
     engine = get_engine()
     async with engine.begin() as conn:
+        await conn.execute(text("CREATE EXTENSION IF NOT EXISTS unaccent"))
         await conn.run_sync(Base.metadata.create_all)
 
 

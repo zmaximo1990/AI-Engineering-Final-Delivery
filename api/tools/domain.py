@@ -37,6 +37,10 @@ class GradeContextArgs(BaseModel):
         default=None,
         description="Student email when the user request names one.",
     )
+    user_name: str | None = Field(
+        default=None,
+        description="Student name copied from the user request when no id or email is written.",
+    )
     challenge_id: int | None = Field(
         default=None,
         ge=1,
@@ -84,6 +88,7 @@ async def _get_grade_context(
     email: str | None = None,
     challenge_id: int | None = None,
     challenge_name: str | None = None,
+    user_name: str | None = None,
 ) -> dict:
     async with session_scope() as session:
         return await repo.find_grade_context(
@@ -93,6 +98,7 @@ async def _get_grade_context(
             email=email,
             challenge_id=challenge_id,
             challenge_name=challenge_name,
+            user_name=user_name,
         )
 
 
@@ -142,18 +148,15 @@ async def _get_coaching_style(style_id: str | None = None, row_id: int | None = 
 
 
 def get_grade_tools() -> list[StructuredTool]:
-    """
-    Tools for the grade-path retriever node (Postgres only — no RAG).
-    As an alternative for addressing the specific challenge mentioned by the user, RAG could be implemented.
-    """
-    
+    """Tools for the grade-path retriever node (Postgres only)."""
     return [
         StructuredTool.from_function(
             coroutine=_get_grade_context,
             name="get_grade_context",
             description=(
                 "Load the single ChallengeResponse to grade. Pass only identifiers written "
-                "in the user request: response_id, or user_id/email, plus challenge_id or "
+                "in the user request: response_id, or user_id/email, or user_name when the "
+                "request names a student without an id or email, plus challenge_id or "
                 "challenge_name when a challenge is named. Returns the response, rubric, and "
                 "PDA, or an error of not_found, ambiguous, user_mismatch, or already_appreciated."
             ),

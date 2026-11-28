@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from api.models import Appreciation, Challenge, ChallengeResponse, CoachingStyle, User
+from api.settings import settings
 from api.schemas import (
     ChallengeOut,
     ChallengeResponseOut,
@@ -258,6 +259,13 @@ def _ilike_pattern(token: str) -> str:
     return f"%{escaped}%"
 
 
+def _fulltext_name(column, phrase: str):
+    """Spanish full-text match. unaccent runs on the stored name and the phrase."""
+    document = func.to_tsvector("spanish", func.unaccent(column))
+    query = func.plainto_tsquery("spanish", func.unaccent(phrase))
+    return document.bool_op("@@")(query)
+
+
 def _already_appreciated(row: Appreciation, response_id: int) -> dict[str, Any]:
     return {
         "error": "already_appreciated",
@@ -289,11 +297,15 @@ async def find_grade_context(
     response_id: int | None = None,
     user_id: int | None = None,
     email: str | None = None,
+    user_name: str | None = None,
     challenge_id: int | None = None,
     challenge_name: str | None = None,
 ) -> dict[str, Any]:
     """Resolve one grade package from identifiers. Never picks an arbitrary row."""
     email_norm = (email or "").strip()
+    user_name_norm = (user_name or "").strip()
+    challenge_name_norm = (challenge_name or "").strip()
+    use_fulltext = settings.use_fulltext_search
     if response_id is not None:
         out = await get_response(session, response_id)
         if out is None or out.user is None:
@@ -308,7 +320,7 @@ async def find_grade_context(
         package = _grade_package(out)
         return package if package is not None else {"error": "not_found"}
 
-    if user_id is None and not email_norm:
+    if user_id is None and not email_norm and not user_name_norm:
         return {"error": "not_found"}
 
     stmt = (
@@ -327,9 +339,18 @@ async def find_grade_context(
         stmt = stmt.where(func.lower(User.email) == email_norm.casefold())
     if challenge_id is not None:
         stmt = stmt.where(Challenge.id == challenge_id)
-    # TODO: Alternatively, RAG could be implemented to search for the challenge by name (pgvector or vectorstore like Chroma/Pinecone).
-    for token in _name_tokens(challenge_name or ""):
-        stmt = stmt.where(Challenge.name.ilike(_ilike_pattern(token), escape="\\"))
+    # Use fulltext search for name matching on User and Challenge.
+    if use_fulltext:
+        if user_name_norm:
+            stmt = stmt.where(_fulltext_name(User.name, user_name_norm))
+        if challenge_name_norm:
+            stmt = stmt.where(_fulltext_name(Challenge.name, challenge_name_norm))
+    else:
+        # Use ILIKE for name matching on User and Challenge.
+        for token in _name_tokens(user_name_norm):
+            stmt = stmt.where(User.name.ilike(_ilike_pattern(token), escape="\\"))
+        for token in _name_tokens(challenge_name_norm):
+            stmt = stmt.where(Challenge.name.ilike(_ilike_pattern(token), escape="\\"))
 
     result = await session.execute(stmt)
     rows = list(result.scalars().unique().all())

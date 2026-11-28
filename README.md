@@ -39,9 +39,9 @@ flowchart LR
 
 Forzar retrieve de playbooks por similitud generaba falsos matches entre ejes alto/bajo. El mapeo REPNA → `CoachingStyle` es **reglas + Postgres** (`style_mapper`). La spec exige RAG en el sistema; lo cubre `semantic_query`.
 
-Hoy el nombre del desafío se resuelve en Postgres: `find_grade_context` parte el fragmento en palabras de 4 caracteres o más y las busca con `ILIKE` sobre `challenges.name` (por ejemplo, "fundamentos del PDA" queda en `fundamentos`). El TODO en ese método deja anotado que, en su lugar, se podría buscar el nombre por RAG con pgvector o un vectorstore como Chroma o Pinecone.
+Buscar un usuario o un desafío por nombre es un match léxico sobre una columna corta. Un retrieve por similitud acercaría nombres parecidos ("Eje del riesgo" vs "Eje de la norma") sin identificar el registro, el mismo tipo de falso match que el de playbooks entre ejes alto y bajo.
 
-Para `user.name` tambien se podria aplicar.
+`USE_FULLTEXT_SEARCH` arranca en `true`. `find_grade_context` busca `users.name` y `challenges.name` en la consulta con `to_tsvector` / `plainto_tsquery` (diccionario `spanish`) y `unaccent` de los dos lados. "fundamentos del PDA" exige el lexema de fundamentos. "eje del riesgo" exige las dos palabras y no arrastra los otros ejes. Cero filas es `not_found`. Más de una es `ambiguous`. `user_id`, `email` y `challenge_id` exactos siguen ganando. Con `USE_FULLTEXT_SEARCH=false` vuelve el `ILIKE`: la frase se parte en palabras de 4 caracteres o más y cada una se exige sobre `users.name` y sobre `challenges.name` ("fundamentos del PDA" queda en `fundamentos`; "Maximo Zarza" queda en `Maximo` y `Zarza`).
 
 ### Servicios Docker
 

@@ -54,6 +54,10 @@ class Settings(BaseSettings):
         default=False,
         validation_alias="RAG_INDEX_COACHING_STYLES",
     )
+    use_fulltext_search: bool = Field(
+        default=True,
+        validation_alias="USE_FULLTEXT_SEARCH",
+    )
     style_mapper_max_playbooks: int = Field(
         default=3,
         validation_alias="STYLE_MAPPER_MAX_PLAYBOOKS",
