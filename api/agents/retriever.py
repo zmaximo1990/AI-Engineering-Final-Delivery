@@ -48,7 +48,7 @@ _GRADE_FIELDS = (
 )
 
 _TOOL_ERRORS = {
-    "not_found": "No challenge response matched the identifiers in the request.",
+    "not_found": "No challenge response matched the identifiers in the request. Please, check the challenge name/id, user name/email/id, or the response id.",
     "ambiguous": "More than one challenge response matched. A response id or a challenge name is required.",
     "user_mismatch": "The response id does not belong to the requested student.",
     "already_appreciated": "This response already has an appreciation. No new grade was generated.",
