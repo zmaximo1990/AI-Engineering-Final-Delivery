@@ -84,6 +84,15 @@ class TeacherDraft(BaseModel):
     score: int = Field(..., ge=1, le=10)
 
 
+class ContextVerdict(BaseModel):
+    """Whether retrieved context states the fact a semantic query asks for."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    asked_fact_present: bool
+    evidence_quote: str
+
+
 class ApproveBody(BaseModel):
     approved: bool = True
 
