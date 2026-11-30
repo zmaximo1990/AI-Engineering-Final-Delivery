@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -339,10 +339,21 @@ async def find_grade_context(
         stmt = stmt.where(func.lower(User.email) == email_norm.casefold())
     if challenge_id is not None:
         stmt = stmt.where(Challenge.id == challenge_id)
-    # Use fulltext search for name matching on User and Challenge.
+    # Fulltext on both names. The student name also accepts a trigram match,
+    # so a short form like "Maxi" reaches "Maximo" after stemming fails.
+    # Challenge names stay lexeme-only: "eje del riesgo" must not pull other ejes.
     if use_fulltext:
         if user_name_norm:
-            stmt = stmt.where(_fulltext_name(User.name, user_name_norm))
+            stmt = stmt.where(
+                or_(
+                    _fulltext_name(User.name, user_name_norm),
+                    func.word_similarity(
+                        func.unaccent(user_name_norm),
+                        func.unaccent(User.name),
+                    )
+                    > settings.name_fuzzy_threshold,
+                )
+            )
         if challenge_name_norm:
             stmt = stmt.where(_fulltext_name(Challenge.name, challenge_name_norm))
     else:

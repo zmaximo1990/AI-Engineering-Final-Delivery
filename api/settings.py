@@ -58,6 +58,12 @@ class Settings(BaseSettings):
         default=True,
         validation_alias="USE_FULLTEXT_SEARCH",
     )
+    name_fuzzy_threshold: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        validation_alias="NAME_FUZZY_THRESHOLD",
+    )
     style_mapper_max_playbooks: int = Field(
         default=3,
         validation_alias="STYLE_MAPPER_MAX_PLAYBOOKS",
